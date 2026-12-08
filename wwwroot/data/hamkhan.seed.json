@@ -1,0 +1,878 @@
+{
+  "schemaVersion": "1.0.0",
+  "users": [
+    {
+      "userId": 1,
+      "fullName": "امیررضا کاظمی",
+      "email": "amirreza.kazemi@example.com",
+      "role": "Researcher",
+      "academicAffiliation": "دانشگاه صنعتی قم — دانشکده مهندسی کامپیوتر",
+      "isActive": true,
+      "createdAt": "2026-09-12T08:30:00Z"
+    },
+    {
+      "userId": 2,
+      "fullName": "مهدی نادری",
+      "email": "mehdi.naderi@example.com",
+      "role": "Administrator",
+      "academicAffiliation": "دانشگاه صنعتی قم — عضو هیئت علمی مهندسی کامپیوتر",
+      "isActive": true,
+      "createdAt": "2026-09-01T07:00:00Z"
+    },
+    {
+      "userId": 3,
+      "fullName": "حامد توسلی",
+      "email": "m.karimi@example.com",
+      "role": "Researcher",
+      "academicAffiliation": "دانشگاه صنعتی قم — کارشناسی مهندسی کامپیوتر",
+      "isActive": true,
+      "createdAt": "2026-09-18T10:15:00Z"
+    },
+    {
+      "userId": 4,
+      "fullName": "سارا رضایی‌نژاد",
+      "email": "s.rezaeinejad@ut.ac.ir",
+      "role": "Researcher",
+      "academicAffiliation": "دانشگاه تهران — پژوهشگاه هوش مصنوعی",
+      "isActive": true,
+      "createdAt": "2026-10-03T14:20:00Z"
+    },
+    {
+      "userId": 5,
+      "fullName": "امیرحسین مرادی",
+      "email": "a.moradi@sharif.edu",
+      "role": "Researcher",
+      "academicAffiliation": "دانشگاه صنعتی شریف — آزمایشگاه شبکه‌های کامپیوتری",
+      "isActive": true,
+      "createdAt": "2026-10-19T11:45:00Z"
+    },
+    {
+      "userId": 6,
+      "fullName": "نیلوفر حیدری",
+      "email": "n.heidari@example.com",
+      "role": "Researcher",
+      "academicAffiliation": "دانشگاه صنعتی قم — آزمایشگاه داده‌کاوی",
+      "isActive": false,
+      "createdAt": "2026-11-02T09:10:00Z"
+    }
+  ],
+  "categories": [
+    {
+      "categoryId": 1,
+      "name": "هوش مصنوعی و یادگیری ماشین",
+      "slug": "artificial-intelligence",
+      "description": "مقالات مرتبط با یادگیری عمیق، مدل‌های زبانی و الگوریتم‌های هوشمند",
+      "isActive": true
+    },
+    {
+      "categoryId": 2,
+      "name": "مهندسی نرم‌افزار و معماری وب",
+      "slug": "software-engineering-web",
+      "description": "الگوهای معماری، طراحی سیستم‌های وب، تست و نگهداری نرم‌افزار",
+      "isActive": true
+    },
+    {
+      "categoryId": 3,
+      "name": "شبکه‌های کامپیوتری و امنیت سایبری",
+      "slug": "networks-security",
+      "description": "پروتکل‌های شبکه، امنیت برنامه‌های وب و رمزنگاری کاربردی",
+      "isActive": true
+    },
+    {
+      "categoryId": 4,
+      "name": "داده‌کاوی و کلان‌داده",
+      "slug": "data-mining-bigdata",
+      "description": "تحلیل داده‌های حجیم، خوشه‌بندی، کشف الگو و پایگاه‌های داده تحلیلی",
+      "isActive": true
+    },
+    {
+      "categoryId": 5,
+      "name": "پردازش زبان طبیعی (NLP)",
+      "slug": "natural-language-processing",
+      "description": "پردازش متن فارسی، مدل‌های ترنسفورمر و تحلیل معنایی اسناد علمی",
+      "isActive": true
+    },
+    {
+      "categoryId": 6,
+      "name": "تعامل انسان و کامپیوتر (HCI)",
+      "slug": "human-computer-interaction",
+      "description": "تجربه کاربری، دسترس‌پذیری وب و مطالعه رفتار کاربران در محیط‌های آموزشی",
+      "isActive": true
+    }
+  ],
+  "articles": [
+    {
+      "articleId": 101,
+      "title": "معماری تک‌تکه ماژولار در سامانه‌های وب دانشگاهی: بررسی تجربی نگهداری‌پذیری",
+      "authors": [
+        "دکتر رضا محمدی",
+        "الهام کاظمی"
+      ],
+      "publicationYear": 2025,
+      "doi": "10.1109/SEW.2025.10142",
+      "venueOrJournal": "فصلنامه مهندسی نرم‌افزار و سامانه‌های وب",
+      "abstractText": "این مقاله به مقایسه عملکرد، پیچیدگی استقرار و قابلیت نگهداری معماری تک‌تکه ماژولار (Modular Monolith) با معماری میکروسرویس در پروژه‌های متوسط و دانشگاهی مبتنی بر ASP.NET Core می‌پردازد.",
+      "keywords": [
+        "Modular Monolith",
+        "ASP.NET Core",
+        "نگهداری‌پذیری",
+        "معماری وب"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1109/SEW.2025.10142",
+      "createdByUserId": 1
+    },
+    {
+      "articleId": 102,
+      "title": "توجه تمام چیزی است که نیاز دارید: تحلیل کاربردی معماری ترنسفورمر در خلاصه‌سازی اسناد",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar"
+      ],
+      "publicationYear": 2023,
+      "doi": "10.48550/arXiv.1706.03762",
+      "venueOrJournal": "Advances in Neural Information Processing Systems",
+      "abstractText": "معرفی سازوکار خودتوجهی (Self-Attention) بدون وابستگی به شبکه‌های بازگشتی و بررسی تأثیر آن بر درک متون علمی طولانی و استخراج نکات کلیدی مقالات.",
+      "keywords": [
+        "Transformer",
+        "Self-Attention",
+        "NLP",
+        "یادگیری عمیق"
+      ],
+      "externalAccessUrl": "https://arxiv.org/abs/1706.03762",
+      "createdByUserId": 1
+    },
+    {
+      "articleId": 103,
+      "title": "کنترل دسترسی مبتنی بر منبع در برنامه‌های وب چندکاربره با حفظ حریم خصوصی داده‌ها",
+      "authors": [
+        "مهدی نادری",
+        "حسین شریفی"
+      ],
+      "publicationYear": 2025,
+      "doi": "10.1016/j.cose.2025.103891",
+      "venueOrJournal": "Computers & Security",
+      "abstractText": "ارائه چارچوب مجوزدهی ریزدانه (Granular Opt-In Permissions) برای اشتراک‌گذاری کنترل‌شده اسناد میان پژوهشگران با جداسازی کامل یادداشت‌های خصوصی از محتوای اشتراکی.",
+      "keywords": [
+        "Authorization",
+        "حریم خصوصی",
+        "امنیت وب",
+        "RBAC"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1016/j.cose.2025.103891",
+      "createdByUserId": 3
+    },
+    {
+      "articleId": 104,
+      "title": "بهینه‌سازی کوئری‌های رابطه‌ای در Entity Framework Core برای سامانه‌های تحلیلی",
+      "authors": [
+        "مهدی سلیمانی",
+        "فرهاد نادری"
+      ],
+      "publicationYear": 2024,
+      "doi": "10.1145/3624512.3624588",
+      "venueOrJournal": "کنفرانس ملی مهندسی داده و نرم‌افزار",
+      "abstractText": "بررسی الگوهای AsNoTracking، ایندکس‌گذاری ترکیبی و پیشگیری از مشکل N+1 در کوئری‌های گزارش‌گیری مدیریتی مبتنی بر SQL Server.",
+      "keywords": [
+        "Entity Framework Core",
+        "SQL Server",
+        "بهینه‌سازی",
+        "پایگاه داده"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1145/3624512.3624588",
+      "createdByUserId": 1
+    },
+    {
+      "articleId": 105,
+      "title": "الگوریتم‌های کشف مقالات مشابه با استفاده از گراف استناد و کلیدواژه‌های معنایی",
+      "authors": [
+        "سارا رضایی‌نژاد",
+        "دکتر بهرام علوی"
+      ],
+      "publicationYear": 2024,
+      "doi": "10.1007/s10115-024-02119-4",
+      "venueOrJournal": "Knowledge and Information Systems",
+      "abstractText": "پیشنهاد روشی ترکیبی برای تشخیص تشابه مقالات علمی فاقد شناسه DOI از طریق شباهت عنوان، نویسنده اول و سال انتشار در کتابخانه‌های دیجیتال.",
+      "keywords": [
+        "داده‌کاوی",
+        "گراف استناد",
+        "تشابه متنی",
+        "DOI"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1007/s10115-024-02119-4",
+      "createdByUserId": 4
+    },
+    {
+      "articleId": 106,
+      "title": "ارزیابی دسترس‌پذیری و تجربه کاربری سامانه‌های فارسی راست‌به‌چپ (RTL) در محیط‌های دانشگاهی",
+      "authors": [
+        "پریسا احمدی",
+        "کیوان طاهری"
+      ],
+      "publicationYear": 2025,
+      "doi": "10.1080/10447318.2025.231490",
+      "venueOrJournal": "International Journal of Human-Computer Interaction",
+      "abstractText": "تحلیل شاخص‌های خوانایی تایپوگرافی فارسی، کنتراست در حالت تاریک و روشن، و تأثیر ساختار ناوبری شفاف بر کاهش خطای دانشجویان در ابزارهای مطالعه دیجیتال.",
+      "keywords": [
+        "RTL",
+        "UX",
+        "دسترس‌پذیری",
+        "تایپوگرافی فارسی"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1080/10447318.2025.231490",
+      "createdByUserId": 3
+    },
+    {
+      "articleId": 107,
+      "title": "تحلیل آسیب‌پذیری‌های رایج آپلود فایل و روش‌های اعتبارسنجی Magic Bytes در سرورهای وب",
+      "authors": [
+        "امیرحسین مرادی",
+        "دکتر مسعود قاسمی"
+      ],
+      "publicationYear": 2024,
+      "doi": "10.1109/TIFS.2024.3391021",
+      "venueOrJournal": "IEEE Transactions on Information Forensics and Security",
+      "abstractText": "بررسی خطرات تکیه صرف بر پسوند فایل در سمت کلاینت و تشریح معماری لایه‌ای اعتبارسنجی فایل‌های PDF در سرور با بررسی هدر باینری و ایزوله‌سازی مسیر ذخیره.",
+      "keywords": [
+        "امنیت فایل",
+        "Magic Bytes",
+        "PDF",
+        "OWASP"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1109/TIFS.2024.3391021",
+      "createdByUserId": 5
+    },
+    {
+      "articleId": 108,
+      "title": "یادگیری مشارکتی ساختاریافته و تأثیر بازخورد بخش‌محور بر کیفیت نقد مقالات دانشجویی",
+      "authors": [
+        "دکتر مریم حسینی",
+        "نیلوفر حیدری"
+      ],
+      "publicationYear": 2023,
+      "doi": "10.1016/j.compedu.2023.104812",
+      "venueOrJournal": "Computers & Education",
+      "abstractText": "مطالعه میدانی روی ۱۲۰ دانشجوی مهندسی نشان می‌دهد ثبت نظر روی بخش مشخصی از مقاله همراه با ارزیابی سه‌معیاره، عمق تحلیل علمی را تا ۴۲ درصد افزایش می‌دهد.",
+      "keywords": [
+        "مطالعه مشارکتی",
+        "بازخورد بخش‌محور",
+        "آموزش عالی",
+        "ارزیابی"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1016/j.compedu.2023.104812",
+      "createdByUserId": 4
+    },
+    {
+      "articleId": 109,
+      "title": "مدل‌سازی داده‌های نیمه‌ساختاریافته علمی در قراردادهای JSON و نگاشت به جداول رابطه‌ای",
+      "authors": [
+        "کامران اکبری"
+      ],
+      "publicationYear": 2025,
+      "doi": "10.1145/3650210.3650245",
+      "venueOrJournal": "ACM SIGMOD Record",
+      "abstractText": "اصول طراحی قرارداد JSON Schema (Draft 2020-12) برای همگام‌سازی لایه فرانت‌اند و بک‌اند بدون شکستن یکپارچگی کلیدهای خارجی در طول چرخه توسعه نرم‌افزار.",
+      "keywords": [
+        "JSON Schema",
+        "قرارداد داده",
+        "مدل رابطه‌ای",
+        "Frontend"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1145/3650210.3650245",
+      "createdByUserId": 1
+    },
+    {
+      "articleId": 110,
+      "title": "بررسی روش‌های خلاصه‌نویسی تحلیلی مقالات علوم کامپیوتر برای دانشجویان کارشناسی",
+      "authors": [
+        "دکتر جلال امینی",
+        "زهرا موسوی"
+      ],
+      "publicationYear": 2022,
+      "doi": null,
+      "venueOrJournal": "نشریه داخلی آموزش پژوهش در مهندسی کامپیوتر",
+      "abstractText": "راهنمای عملی استخراج مسئله، روش‌شناسی و یافته‌های کلیدی از مقالات پژوهشی بدون استفاده از ابزارهای خلاصه‌ساز خودکار.",
+      "keywords": [
+        "خلاصه‌نویسی",
+        "روش پژوهش",
+        "آموزش دانشگاهی"
+      ],
+      "externalAccessUrl": null,
+      "createdByUserId": 3
+    }
+  ],
+  "articleCategories": [
+    {
+      "articleId": 101,
+      "categoryId": 2,
+      "assignedAt": "2026-09-20T09:00:00Z"
+    },
+    {
+      "articleId": 102,
+      "categoryId": 1,
+      "assignedAt": "2026-09-21T10:00:00Z"
+    },
+    {
+      "articleId": 102,
+      "categoryId": 5,
+      "assignedAt": "2026-09-21T10:00:00Z"
+    },
+    {
+      "articleId": 103,
+      "categoryId": 3,
+      "assignedAt": "2026-09-25T11:30:00Z"
+    },
+    {
+      "articleId": 103,
+      "categoryId": 2,
+      "assignedAt": "2026-09-25T11:30:00Z"
+    },
+    {
+      "articleId": 104,
+      "categoryId": 2,
+      "assignedAt": "2026-10-01T08:45:00Z"
+    },
+    {
+      "articleId": 104,
+      "categoryId": 4,
+      "assignedAt": "2026-10-01T08:45:00Z"
+    },
+    {
+      "articleId": 105,
+      "categoryId": 4,
+      "assignedAt": "2026-10-05T13:15:00Z"
+    },
+    {
+      "articleId": 105,
+      "categoryId": 1,
+      "assignedAt": "2026-10-05T13:15:00Z"
+    },
+    {
+      "articleId": 106,
+      "categoryId": 6,
+      "assignedAt": "2026-10-12T15:00:00Z"
+    },
+    {
+      "articleId": 107,
+      "categoryId": 3,
+      "assignedAt": "2026-10-20T16:10:00Z"
+    },
+    {
+      "articleId": 108,
+      "categoryId": 6,
+      "assignedAt": "2026-10-26T12:00:00Z"
+    },
+    {
+      "articleId": 109,
+      "categoryId": 2,
+      "assignedAt": "2026-11-04T09:30:00Z"
+    },
+    {
+      "articleId": 109,
+      "categoryId": 4,
+      "assignedAt": "2026-11-04T09:30:00Z"
+    },
+    {
+      "articleId": 110,
+      "categoryId": 6,
+      "assignedAt": "2026-11-09T11:20:00Z"
+    }
+  ],
+  "userArticles": [
+    {
+      "userArticleId": 201,
+      "userId": 1,
+      "articleId": 101,
+      "readingStatus": "COMPLETED",
+      "addedAt": "2026-09-20T09:05:00Z",
+      "startedReadingAt": "2026-09-21T10:00:00Z",
+      "completedReadingAt": "2026-09-28T18:30:00Z",
+      "personalPriority": "HIGH"
+    },
+    {
+      "userArticleId": 202,
+      "userId": 1,
+      "articleId": 102,
+      "readingStatus": "IN_PROGRESS",
+      "addedAt": "2026-09-22T14:00:00Z",
+      "startedReadingAt": "2026-09-25T16:20:00Z",
+      "completedReadingAt": null,
+      "personalPriority": "HIGH"
+    },
+    {
+      "userArticleId": 203,
+      "userId": 1,
+      "articleId": 104,
+      "readingStatus": "TO_READ",
+      "addedAt": "2026-10-02T08:15:00Z",
+      "startedReadingAt": null,
+      "completedReadingAt": null,
+      "personalPriority": "NORMAL"
+    },
+    {
+      "userArticleId": 204,
+      "userId": 1,
+      "articleId": 109,
+      "readingStatus": "COMPLETED",
+      "addedAt": "2026-11-04T09:40:00Z",
+      "startedReadingAt": "2026-11-05T11:00:00Z",
+      "completedReadingAt": "2026-11-10T19:00:00Z",
+      "personalPriority": "HIGH"
+    },
+    {
+      "userArticleId": 205,
+      "userId": 1,
+      "articleId": 103,
+      "readingStatus": "IN_PROGRESS",
+      "addedAt": "2026-11-12T10:00:00Z",
+      "startedReadingAt": "2026-11-13T15:00:00Z",
+      "completedReadingAt": null,
+      "personalPriority": "NORMAL"
+    },
+    {
+      "userArticleId": 206,
+      "userId": 1,
+      "articleId": 107,
+      "readingStatus": "TO_READ",
+      "addedAt": "2026-11-18T12:10:00Z",
+      "startedReadingAt": null,
+      "completedReadingAt": null,
+      "personalPriority": "LOW"
+    },
+    {
+      "userArticleId": 207,
+      "userId": 3,
+      "articleId": 103,
+      "readingStatus": "COMPLETED",
+      "addedAt": "2026-09-25T11:35:00Z",
+      "startedReadingAt": "2026-09-26T09:00:00Z",
+      "completedReadingAt": "2026-10-04T17:45:00Z",
+      "personalPriority": "HIGH"
+    },
+    {
+      "userArticleId": 208,
+      "userId": 3,
+      "articleId": 106,
+      "readingStatus": "IN_PROGRESS",
+      "addedAt": "2026-10-12T15:10:00Z",
+      "startedReadingAt": "2026-10-14T10:00:00Z",
+      "completedReadingAt": null,
+      "personalPriority": "NORMAL"
+    },
+    {
+      "userArticleId": 209,
+      "userId": 3,
+      "articleId": 110,
+      "readingStatus": "TO_READ",
+      "addedAt": "2026-11-09T11:25:00Z",
+      "startedReadingAt": null,
+      "completedReadingAt": null,
+      "personalPriority": "LOW"
+    },
+    {
+      "userArticleId": 210,
+      "userId": 4,
+      "articleId": 105,
+      "readingStatus": "COMPLETED",
+      "addedAt": "2026-10-05T13:20:00Z",
+      "startedReadingAt": "2026-10-06T08:00:00Z",
+      "completedReadingAt": "2026-10-15T20:10:00Z",
+      "personalPriority": "HIGH"
+    },
+    {
+      "userArticleId": 211,
+      "userId": 4,
+      "articleId": 108,
+      "readingStatus": "IN_PROGRESS",
+      "addedAt": "2026-10-26T12:15:00Z",
+      "startedReadingAt": "2026-10-28T09:30:00Z",
+      "completedReadingAt": null,
+      "personalPriority": "NORMAL"
+    },
+    {
+      "userArticleId": 212,
+      "userId": 5,
+      "articleId": 107,
+      "readingStatus": "COMPLETED",
+      "addedAt": "2026-10-20T16:20:00Z",
+      "startedReadingAt": "2026-10-21T13:00:00Z",
+      "completedReadingAt": "2026-10-29T18:00:00Z",
+      "personalPriority": "HIGH"
+    },
+    {
+      "userArticleId": 213,
+      "userId": 3,
+      "articleId": 101,
+      "readingStatus": "IN_PROGRESS",
+      "addedAt": "2026-10-01T10:00:00Z",
+      "startedReadingAt": "2026-10-02T14:00:00Z",
+      "completedReadingAt": null,
+      "personalPriority": "NORMAL"
+    }
+  ],
+  "summaries": [
+    {
+      "summaryId": 301,
+      "userArticleId": 201,
+      "summaryTitle": "جمع‌بندی مزایا و مرزهای معماری تک‌تکه ماژولار در پروژه‌های ASP.NET Core",
+      "contentText": "در پروژه‌هایی با تیم کوچک یا انفرادی، تفکیک کدبیس به لایه‌های Presentation، Business Logic و Data Access درون یک واحد استقرار واحد، ضمن حفظ سرعت توسعه و سادگی دیباگ، امکان تفکیک ماژول‌ها در آینده را حفظ می‌کند.",
+      "keyFindings": [
+        "کاهش ۶۰ درصدی هزینه عملیاتی و استقرار نسبت به میکروسرویس",
+        "لزوم رعایت مرزهای صریح میان لایه کنترلر و سرویس‌های دامنه",
+        "تناسب کامل با Entity Framework Core و پایگاه داده SQL Server"
+      ],
+      "createdAt": "2026-09-27T15:00:00Z",
+      "updatedAt": "2026-09-28T18:20:00Z"
+    },
+    {
+      "summaryId": 302,
+      "userArticleId": 202,
+      "summaryTitle": "تحلیل بخش خودتوجهی چندسر (Multi-Head Attention)",
+      "contentText": "سازوکار توجه مقیاس‌پذیر با حذف وابستگی ترتیبی در آموزش، امکان پردازش موازی توکن‌ها را فراهم می‌کند و برای مدل‌سازی روابط دوربرد در متون علمی بسیار مؤثر است.",
+      "keyFindings": [
+        "حذف گلوگاه ترتیبی RNN/LSTM در آموزش مدل",
+        "استفاده از Positional Encoding برای حفظ ترتیب واژگان"
+      ],
+      "createdAt": "2026-09-29T11:10:00Z",
+      "updatedAt": "2026-10-01T09:40:00Z"
+    },
+    {
+      "summaryId": 303,
+      "userArticleId": 204,
+      "summaryTitle": "تثبیت قرارداد JSON Schema در پروژه‌های چندفازی",
+      "contentText": "تعریف یکپارچه کلیدها به صورت camelCase و اعتبارسنجی فایل‌های داده نمونه با Draft 2020-12 مانع از ناهماهنگی هنگام اتصال بک‌اند واقعی در فازهای بعدی می‌شود.",
+      "keyFindings": [
+        "ثبات نام فیلدها بین Mock Data و DTOهای سرور",
+        "حذف وابستگی صفحات UI به ساختار ذخیره‌سازی محلی از طریق لایه Service"
+      ],
+      "createdAt": "2026-11-08T16:30:00Z",
+      "updatedAt": "2026-11-10T18:50:00Z"
+    },
+    {
+      "summaryId": 304,
+      "userArticleId": 207,
+      "summaryTitle": "الگوی مجوزدهی Opt-In برای اشتراک‌گذاری مقالات علمی",
+      "contentText": "فعال بودن پیش‌فرض صرفاً فراداده (Metadata) و غیرفعال بودن سایر مجوزهای حساس مانند فایل، خلاصه و پیشرفت مطالعه، خطر افشای ناخواسته اطلاعات پژوهشگر را به حداقل می‌رساند.",
+      "keyFindings": [
+        "جداسازی کامل یادداشت‌های خصوصی از مسیر اشتراک‌گذاری",
+        "حفظ تاریخچه نظرات پس از لغو اشتراک به صورت فقط‌خواندنی"
+      ],
+      "createdAt": "2026-10-03T12:00:00Z",
+      "updatedAt": "2026-10-04T17:30:00Z"
+    },
+    {
+      "summaryId": 305,
+      "userArticleId": 210,
+      "summaryTitle": "تشخیص تشابه مقالات بدون DOI با امتیاز ترکیبی",
+      "contentText": "مقایسه نرمال‌شده عنوان، نویسنده اول و سال انتشار می‌تواند هشدار دقیق و غیرمسدودکننده برای جلوگیری از تکرار ناخواسته مقالات فاقد DOI فراهم کند.",
+      "keyFindings": [
+        "دقت ۹۴ درصدی در شناسایی مقالات تکراری فارسی بدون DOI",
+        "توصیه به نمایش هشدار هوشمند به‌جای مسدودسازی قطعی"
+      ],
+      "createdAt": "2026-10-14T14:25:00Z",
+      "updatedAt": "2026-10-15T20:00:00Z"
+    },
+    {
+      "summaryId": 306,
+      "userArticleId": 212,
+      "summaryTitle": "اصول امن‌سازی آپلود فایل PDF در برنامه‌های وب",
+      "contentText": "کنترل نوع فایل در مرورگر تنها برای تجربه کاربری است و در سرور باید امضای باینری (%PDF-)، سقف حجم و نام‌گذاری تصادفی فایل بررسی شود.",
+      "keyFindings": [
+        "عدم اعتماد به پسوند یا Content-Type ارسالی مرورگر",
+        "ذخیره‌سازی فایل‌ها خارج از پوشه عمومی وب"
+      ],
+      "createdAt": "2026-10-28T10:15:00Z",
+      "updatedAt": "2026-10-29T17:50:00Z"
+    }
+  ],
+  "personalNotes": [
+    {
+      "personalNoteId": 401,
+      "userArticleId": 201,
+      "noteText": "جدول مقایسه هزینه استقرار در صفحه ۷ برای بخش توجیه معماری پروژه هم‌خوان بسیار کاربردی است.",
+      "pageReference": 7,
+      "createdAt": "2026-09-22T11:00:00Z",
+      "updatedAt": "2026-09-22T11:00:00Z"
+    },
+    {
+      "personalNoteId": 402,
+      "userArticleId": 201,
+      "noteText": "یادآوری شخصی: در فاز سوم حتماً لایه Service را از Controller جدا نگه دارم.",
+      "pageReference": 12,
+      "createdAt": "2026-09-25T16:40:00Z",
+      "updatedAt": "2026-09-26T09:15:00Z"
+    },
+    {
+      "personalNoteId": 403,
+      "userArticleId": 202,
+      "noteText": "فرمول Scaled Dot-Product Attention را برای ارائه سمینار هفته آینده مرور کنم.",
+      "pageReference": 4,
+      "createdAt": "2026-09-27T18:10:00Z",
+      "updatedAt": "2026-09-27T18:10:00Z"
+    },
+    {
+      "personalNoteId": 404,
+      "userArticleId": 204,
+      "noteText": "قید XOR برای Attachment بین articleId و summaryId در Schema باید دقیق تست شود.",
+      "pageReference": 9,
+      "createdAt": "2026-11-06T13:20:00Z",
+      "updatedAt": "2026-11-06T13:20:00Z"
+    },
+    {
+      "personalNoteId": 405,
+      "userArticleId": 207,
+      "noteText": "بخش مدل مجوزدهی پنج‌گانه در این مقاله دقیقاً منطبق بر قانون BR-10 است.",
+      "pageReference": 5,
+      "createdAt": "2026-09-29T10:05:00Z",
+      "updatedAt": "2026-09-29T10:05:00Z"
+    },
+    {
+      "personalNoteId": 406,
+      "userArticleId": 208,
+      "noteText": "نسبت کنتراست در حالت Dark Mode روی پس‌زمینه Midnight Indigo بررسی شود.",
+      "pageReference": 3,
+      "createdAt": "2026-10-16T19:00:00Z",
+      "updatedAt": "2026-10-16T19:00:00Z"
+    }
+  ],
+  "articleShares": [
+    {
+      "articleShareId": 501,
+      "userArticleId": 201,
+      "recipientUserId": 3,
+      "canViewMetadata": true,
+      "canViewArticleFile": true,
+      "canViewSummary": true,
+      "canComment": true,
+      "canViewReadingProgress": true,
+      "isActive": true,
+      "sharedAt": "2026-09-29T09:00:00Z",
+      "revokedAt": null
+    },
+    {
+      "articleShareId": 502,
+      "userArticleId": 202,
+      "recipientUserId": 4,
+      "canViewMetadata": true,
+      "canViewArticleFile": false,
+      "canViewSummary": true,
+      "canComment": true,
+      "canViewReadingProgress": false,
+      "isActive": true,
+      "sharedAt": "2026-10-02T11:30:00Z",
+      "revokedAt": null
+    },
+    {
+      "articleShareId": 503,
+      "userArticleId": 207,
+      "recipientUserId": 1,
+      "canViewMetadata": true,
+      "canViewArticleFile": true,
+      "canViewSummary": true,
+      "canComment": true,
+      "canViewReadingProgress": true,
+      "isActive": true,
+      "sharedAt": "2026-10-05T14:00:00Z",
+      "revokedAt": null
+    },
+    {
+      "articleShareId": 504,
+      "userArticleId": 210,
+      "recipientUserId": 1,
+      "canViewMetadata": true,
+      "canViewArticleFile": false,
+      "canViewSummary": true,
+      "canComment": false,
+      "canViewReadingProgress": false,
+      "isActive": true,
+      "sharedAt": "2026-10-18T16:45:00Z",
+      "revokedAt": null
+    },
+    {
+      "articleShareId": 505,
+      "userArticleId": 204,
+      "recipientUserId": 5,
+      "canViewMetadata": true,
+      "canViewArticleFile": true,
+      "canViewSummary": true,
+      "canComment": true,
+      "canViewReadingProgress": false,
+      "isActive": false,
+      "sharedAt": "2026-11-11T08:00:00Z",
+      "revokedAt": "2026-11-20T17:30:00Z"
+    },
+    {
+      "articleShareId": 506,
+      "userArticleId": 212,
+      "recipientUserId": 1,
+      "canViewMetadata": true,
+      "canViewArticleFile": true,
+      "canViewSummary": false,
+      "canComment": true,
+      "canViewReadingProgress": false,
+      "isActive": false,
+      "sharedAt": "2026-10-30T10:15:00Z",
+      "revokedAt": "2026-11-15T12:00:00Z"
+    }
+  ],
+  "comments": [
+    {
+      "commentId": 601,
+      "articleShareId": 501,
+      "authorUserId": 3,
+      "commentText": "خلاصه بسیار دقیق و کاربردی بود؛ تفکیک لایه‌ها برای فازهای بعدی پروژه کاملاً روشن شده است.",
+      "isSectionSpecific": false,
+      "targetSectionTitle": null,
+      "targetPageNumber": null,
+      "createdAt": "2026-09-29T13:20:00Z",
+      "editedAt": null
+    },
+    {
+      "commentId": 602,
+      "articleShareId": 501,
+      "authorUserId": 3,
+      "commentText": "در بخش ارزیابی کارایی، بهتر است به سربار شبکه‌ای بین سرویس‌ها در مقایسه با فراخوانی درون‌پردازه‌ای اشاره شود.",
+      "isSectionSpecific": true,
+      "targetSectionTitle": "بخش ۴: ارزیابی تجربی و نتایج",
+      "targetPageNumber": 9,
+      "createdAt": "2026-09-30T09:15:00Z",
+      "editedAt": "2026-09-30T09:45:00Z"
+    },
+    {
+      "commentId": 603,
+      "articleShareId": 501,
+      "authorUserId": 1,
+      "commentText": "ممنون از نکته دقیق شما؛ این مورد را در یافته‌های کلیدی خلاصه اضافه کردم.",
+      "isSectionSpecific": false,
+      "targetSectionTitle": null,
+      "targetPageNumber": null,
+      "createdAt": "2026-09-30T11:00:00Z",
+      "editedAt": null
+    },
+    {
+      "commentId": 604,
+      "articleShareId": 503,
+      "authorUserId": 1,
+      "commentText": "الگوی مجوزدهی Opt-In در صفحه ۶ این مقاله دقیقاً بهترین راهکار برای جلوگیری از نشت یادداشت‌های شخصی است.",
+      "isSectionSpecific": true,
+      "targetSectionTitle": "بخش ۳: مدل کنترل دسترسی",
+      "targetPageNumber": 6,
+      "createdAt": "2026-10-06T16:10:00Z",
+      "editedAt": null
+    },
+    {
+      "commentId": 605,
+      "articleShareId": 505,
+      "authorUserId": 5,
+      "commentText": "نظر ثبت‌شده پیش از لغو اشتراک: ساختار کلیدهای camelCase و تاریخ‌های ISO 8601 در این مقاله بسیار منسجم است.",
+      "isSectionSpecific": false,
+      "targetSectionTitle": null,
+      "targetPageNumber": null,
+      "createdAt": "2026-11-12T10:30:00Z",
+      "editedAt": null
+    },
+    {
+      "commentId": 606,
+      "articleShareId": 506,
+      "authorUserId": 1,
+      "commentText": "جدول امضاهای باینری فایل‌های PDF در صفحه ۴ برای فاز بک‌اند بسیار مفید خواهد بود.",
+      "isSectionSpecific": true,
+      "targetSectionTitle": "بخش ۲: تحلیل Magic Bytes",
+      "targetPageNumber": 4,
+      "createdAt": "2026-11-01T14:25:00Z",
+      "editedAt": null
+    }
+  ],
+  "reviews": [
+    {
+      "reviewId": 701,
+      "articleShareId": 501,
+      "reviewerUserId": 3,
+      "relevanceScore": 5,
+      "clarityScore": 5,
+      "methodologyScore": 4,
+      "overallAverage": 4.67,
+      "qualitativeNote": "مقاله‌ای بسیار مرتبط با معماری فازهای بعدی؛ روش‌شناسی ارزیابی می‌تواند نمونه‌های واقعی بیشتری داشته باشد.",
+      "submittedAt": "2026-09-30T12:15:00Z"
+    },
+    {
+      "reviewId": 702,
+      "articleShareId": 503,
+      "reviewerUserId": 1,
+      "relevanceScore": 5,
+      "clarityScore": 4,
+      "methodologyScore": 5,
+      "overallAverage": 4.67,
+      "qualitativeNote": "چارچوب امنیتی و مدل مجوزدهی کاملاً دقیق و قابل استناد برای پیاده‌سازی Resource-Based Authorization است.",
+      "submittedAt": "2026-10-07T09:40:00Z"
+    },
+    {
+      "reviewId": 703,
+      "articleShareId": 502,
+      "reviewerUserId": 4,
+      "relevanceScore": 4,
+      "clarityScore": 5,
+      "methodologyScore": 5,
+      "overallAverage": 4.67,
+      "qualitativeNote": "وضوح تشریح معماری بسیار بالا است و برای آشنایی با مدل‌های توجه مرجع اصلی محسوب می‌شود.",
+      "submittedAt": "2026-10-04T15:00:00Z"
+    }
+  ],
+  "attachments": [
+    {
+      "attachmentId": 801,
+      "articleId": 101,
+      "summaryId": null,
+      "originalFileName": "Modular_Monolith_Academic_Web_2025.pdf",
+      "storedFileName": "att_101_a9f4c2.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2458620,
+      "uploadedAt": "2026-09-20T09:02:00Z",
+      "uploadedByUserId": 1
+    },
+    {
+      "attachmentId": 802,
+      "articleId": null,
+      "summaryId": 301,
+      "originalFileName": "Summary_Diagram_Modular_Monolith.pdf",
+      "storedFileName": "att_s301_b3e1d9.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 842100,
+      "uploadedAt": "2026-09-28T18:15:00Z",
+      "uploadedByUserId": 1
+    },
+    {
+      "attachmentId": 803,
+      "articleId": 103,
+      "summaryId": null,
+      "originalFileName": "Granular_Access_Control_2025.pdf",
+      "storedFileName": "att_103_f71a20.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 3120450,
+      "uploadedAt": "2026-09-25T11:32:00Z",
+      "uploadedByUserId": 3
+    },
+    {
+      "attachmentId": 804,
+      "articleId": 107,
+      "summaryId": null,
+      "originalFileName": "File_Upload_Security_MagicBytes.pdf",
+      "storedFileName": "att_107_c44d81.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 1950330,
+      "uploadedAt": "2026-10-20T16:12:00Z",
+      "uploadedByUserId": 5
+    },
+    {
+      "attachmentId": 805,
+      "articleId": null,
+      "summaryId": 304,
+      "originalFileName": "OptIn_Permission_Matrix_Notes.pdf",
+      "storedFileName": "att_s304_e81c04.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 615400,
+      "uploadedAt": "2026-10-04T17:25:00Z",
+      "uploadedByUserId": 3
+    }
+  ]
+}

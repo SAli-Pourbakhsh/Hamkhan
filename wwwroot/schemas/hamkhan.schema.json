@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hamkhan.qut.ac.ir/schemas/hamkhan.schema.json",
+  "title": "HAMKHAN Data Contract Schema (Phase 2 Final)",
+  "description": "Strict JSON Schema Draft 2020-12 defining the 11 canonical entities of the HAMKHAN Collaborative Research Reading Platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "users",
+    "articles",
+    "categories",
+    "articleCategories",
+    "userArticles",
+    "summaries",
+    "personalNotes",
+    "articleShares",
+    "comments",
+    "reviews",
+    "attachments"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "users": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "fullName",
+          "email",
+          "role",
+          "academicAffiliation",
+          "isActive",
+          "createdAt"
+        ],
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fullName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 150
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "Researcher",
+              "Administrator"
+            ]
+          },
+          "academicAffiliation": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "categoryId",
+          "name",
+          "slug",
+          "description",
+          "isActive"
+        ],
+        "properties": {
+          "categoryId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 400
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "articleId",
+          "title",
+          "authors",
+          "publicationYear",
+          "doi",
+          "venueOrJournal",
+          "abstractText",
+          "keywords",
+          "externalAccessUrl",
+          "createdByUserId"
+        ],
+        "properties": {
+          "articleId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 400
+          },
+          "authors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "publicationYear": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "doi": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "venueOrJournal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "abstractText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalAccessUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdByUserId": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "articleCategories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "articleId",
+          "categoryId",
+          "assignedAt"
+        ],
+        "properties": {
+          "articleId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "categoryId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "assignedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "userArticles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userArticleId",
+          "userId",
+          "articleId",
+          "readingStatus",
+          "addedAt",
+          "startedReadingAt",
+          "completedReadingAt",
+          "personalPriority"
+        ],
+        "properties": {
+          "userArticleId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "userId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "articleId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "readingStatus": {
+            "type": "string",
+            "enum": [
+              "TO_READ",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "addedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "startedReadingAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "completedReadingAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "personalPriority": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "NORMAL",
+              "HIGH"
+            ]
+          }
+        }
+      }
+    },
+    "summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "summaryId",
+          "userArticleId",
+          "summaryTitle",
+          "contentText",
+          "keyFindings",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "summaryId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "userArticleId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "summaryTitle": {
+            "type": "string",
+            "minLength": 2
+          },
+          "contentText": {
+            "type": "string",
+            "minLength": 5
+          },
+          "keyFindings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "personalNotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "personalNoteId",
+          "userArticleId",
+          "noteText",
+          "pageReference",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "personalNoteId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "userArticleId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "noteText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pageReference": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "articleShares": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "articleShareId",
+          "userArticleId",
+          "recipientUserId",
+          "canViewMetadata",
+          "canViewArticleFile",
+          "canViewSummary",
+          "canComment",
+          "canViewReadingProgress",
+          "isActive",
+          "sharedAt",
+          "revokedAt"
+        ],
+        "properties": {
+          "articleShareId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "userArticleId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "recipientUserId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "canViewMetadata": {
+            "type": "boolean"
+          },
+          "canViewArticleFile": {
+            "type": "boolean"
+          },
+          "canViewSummary": {
+            "type": "boolean"
+          },
+          "canComment": {
+            "type": "boolean"
+          },
+          "canViewReadingProgress": {
+            "type": "boolean"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "sharedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revokedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "commentId",
+          "articleShareId",
+          "authorUserId",
+          "commentText",
+          "isSectionSpecific",
+          "targetSectionTitle",
+          "targetPageNumber",
+          "createdAt",
+          "editedAt"
+        ],
+        "properties": {
+          "commentId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "articleShareId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "authorUserId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "commentText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isSectionSpecific": {
+            "type": "boolean"
+          },
+          "targetSectionTitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targetPageNumber": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "editedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reviewId",
+          "articleShareId",
+          "reviewerUserId",
+          "relevanceScore",
+          "clarityScore",
+          "methodologyScore",
+          "overallAverage",
+          "qualitativeNote",
+          "submittedAt"
+        ],
+        "properties": {
+          "reviewId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "articleShareId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reviewerUserId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "relevanceScore": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "clarityScore": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "methodologyScore": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "overallAverage": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "qualitativeNote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attachmentId",
+          "articleId",
+          "summaryId",
+          "originalFileName",
+          "storedFileName",
+          "contentType",
+          "fileSizeBytes",
+          "uploadedAt",
+          "uploadedByUserId"
+        ],
+        "properties": {
+          "attachmentId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "articleId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "summaryId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "originalFileName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "storedFileName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "fileSizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20971520
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uploadedByUserId": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}
