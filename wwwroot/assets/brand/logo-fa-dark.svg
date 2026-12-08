@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101B2D"/>
+      <stop offset="100%" stop-color="#0F5961"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="48" height="48" rx="12" fill="url(#g1)" stroke="#69D1D2" stroke-width="1.5"/>
+  <path d="M13 17C13 15.3 14.3 14 16 14H25C26.7 14 28 15.3 28 17V39C28 37.9 27.1 37 26 37H16C14.3 37 13 35.7 13 34V17Z" stroke="#EAF2F6" stroke-width="2"/>
+  <path d="M43 17C43 15.3 41.7 14 40 14H31C29.3 14 28 15.3 28 17V39C28 37.9 28.9 37 30 37H40C41.7 37 43 35.7 43 34V17Z" stroke="#EAF2F6" stroke-width="2"/>
+  <path d="M20 23C23 20 33 20 36 23" stroke="#69D1D2" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="20" cy="24" r="3" fill="#69D1D2"/>
+  <circle cx="36" cy="24" r="3" fill="#EAF2F6"/>
+  <text x="64" y="29" fill="#EAF2F6" font-family="'Vazirmatn', 'Noto Sans Arabic', sans-serif" font-size="22" font-weight="800">هم‌خوان</text>
+  <text x="64" y="46" fill="#69D1D2" font-family="'DejaVu Sans', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">HAMKHAN PLATFORM</text>
+</svg>

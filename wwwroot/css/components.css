@@ -1,0 +1,568 @@
+/* ==========================================================================
+   HAMKHAN UI Components — Cards, Tables, Forms, Modals, Toasts, Charts
+   ========================================================================== */
+
+/* Breadcrumbs & Page Header */
+.hk-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.hk-page-title {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.hk-page-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.hk-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  list-style: none;
+  padding: 0;
+}
+
+.hk-breadcrumb li::after {
+  content: "/";
+  margin-right: 0.45rem;
+  opacity: 0.5;
+}
+
+.hk-breadcrumb li:last-child::after {
+  content: "";
+}
+
+/* Cards */
+.hk-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem 1.35rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hk-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hk-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* KPI Stat Cards */
+.hk-kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 3px solid var(--hk-teal);
+}
+
+.hk-kpi-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hk-kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.hk-kpi-meta {
+  font-size: 0.8rem;
+  color: var(--hk-teal);
+  font-weight: 600;
+}
+
+/* Buttons */
+.hk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hk-btn-primary {
+  background: var(--hk-teal);
+  color: var(--text-on-teal);
+}
+
+.hk-btn-primary:hover {
+  background: var(--hk-teal-hover);
+  color: #FFFFFF;
+}
+
+.hk-btn-secondary {
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.hk-btn-secondary:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--hk-teal);
+  color: var(--text-primary);
+}
+
+.hk-btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.hk-btn-outline:hover {
+  border-color: var(--hk-teal);
+  color: var(--hk-teal);
+}
+
+.hk-btn-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+  border-color: transparent;
+}
+
+.hk-btn-danger:hover {
+  filter: brightness(0.95);
+}
+
+.hk-btn-sm {
+  padding: 0.35rem 0.72rem;
+  font-size: 0.82rem;
+}
+
+.hk-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hk-icon-btn:hover {
+  border-color: var(--hk-teal);
+  color: var(--hk-teal);
+}
+
+/* Badges & Status Pills */
+.hk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-to-read { background: var(--status-to-read-bg); color: var(--status-to-read-fg); }
+.badge-in-progress { background: var(--status-in-progress-bg); color: var(--status-in-progress-fg); }
+.badge-completed { background: var(--status-completed-bg); color: var(--status-completed-fg); }
+.badge-danger { background: var(--status-danger-bg); color: var(--status-danger-fg); }
+.badge-private { background: var(--status-private-bg); color: var(--status-private-fg); }
+.badge-teal { background: var(--hk-cyan-soft); color: var(--hk-teal); }
+[data-theme="dark"] .badge-teal { color: var(--hk-cyan); }
+
+/* Forms & Inputs */
+.hk-form-group {
+  margin-bottom: 1rem;
+}
+
+.hk-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.38rem;
+}
+
+.hk-input,
+.hk-select,
+.hk-textarea {
+  width: 100%;
+  padding: 0.58rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hk-input:focus,
+.hk-select:focus,
+.hk-textarea:focus {
+  border-color: var(--hk-teal);
+  box-shadow: 0 0 0 3px var(--hk-cyan-soft);
+  outline: none;
+}
+
+.hk-input.is-invalid,
+.hk-select.is-invalid,
+.hk-textarea.is-invalid {
+  border-color: #DC2626;
+}
+
+.hk-field-error {
+  font-size: 0.8rem;
+  color: #DC2626;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.hk-field-hint {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Switch Toggle (for 5 Share Permissions) */
+.hk-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+}
+
+.hk-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.hk-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.hk-switch-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.hk-switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  right: 3px;
+  bottom: 3px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  transition: transform 180ms ease;
+}
+
+.hk-switch input:checked + .hk-switch-slider {
+  background: var(--hk-teal);
+}
+
+.hk-switch input:checked + .hk-switch-slider::before {
+  transform: translateX(-20px);
+}
+
+/* Tables */
+.hk-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.hk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+
+.hk-table th {
+  background: var(--bg-table-head);
+  color: var(--text-table-head);
+  font-weight: 700;
+  text-align: right;
+  padding: 0.78rem 0.9rem;
+  white-space: nowrap;
+}
+
+.hk-table td {
+  padding: 0.75rem 0.9rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.hk-table tbody tr:nth-child(even) {
+  background: var(--bg-table-stripe);
+}
+
+.hk-table tbody tr:hover {
+  background: var(--bg-surface-hover);
+}
+
+/* Modals */
+.hk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 31, 0.65);
+  z-index: 1080;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.hk-modal-backdrop.show {
+  display: flex;
+}
+
+.hk-modal {
+  background: var(--bg-modal);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding: 1.35rem 1.5rem;
+}
+
+/* Dropdowns & Theme Switcher */
+.hk-theme-switcher {
+  display: inline-flex;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.hk-theme-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hk-theme-btn.active {
+  background: var(--hk-teal);
+  color: #FFFFFF;
+}
+
+/* Toast Notifications */
+.hk-toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 1095;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 360px;
+}
+
+.hk-toast {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-right: 4px solid var(--hk-teal);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-md);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hk-toast.toast-success { border-right-color: #16A34A; }
+.hk-toast.toast-error { border-right-color: #DC2626; }
+.hk-toast.toast-warning { border-right-color: #D97706; }
+
+/* Alert Banner */
+.hk-alert {
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.hk-alert-info { background: var(--hk-cyan-soft); border-color: var(--hk-teal); color: var(--text-primary); }
+.hk-alert-warning { background: var(--status-in-progress-bg); color: var(--status-in-progress-fg); }
+.hk-alert-danger { background: var(--status-danger-bg); color: var(--status-danger-fg); }
+.hk-alert-private { background: var(--status-private-bg); color: var(--status-private-fg); border-color: rgba(139, 92, 246, 0.4); }
+
+/* Empty State & Progress Bar */
+.hk-empty-state {
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  color: var(--text-muted);
+  background: var(--bg-surface-alt);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+}
+
+.hk-progress {
+  height: 10px;
+  background: var(--bg-surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.hk-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--hk-teal), var(--hk-cyan));
+  border-radius: 999px;
+  transition: width 300ms ease;
+}
+
+/* Pagination */
+.hk-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+}
+
+.hk-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hk-page-btn.active {
+  background: var(--hk-teal);
+  color: #FFFFFF;
+  border-color: var(--hk-teal);
+}
+
+/* Avatar */
+.hk-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--hk-midnight), var(--hk-teal));
+  color: #EAF2F6;
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--hk-cyan);
+}
+
+/* Charts (SVG + CSS Bars) */
+.hk-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.86rem;
+}
+
+.hk-bar-label {
+  width: 150px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hk-bar-track {
+  flex: 1;
+  height: 14px;
+  background: var(--bg-surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hk-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--hk-teal), var(--hk-cyan));
+  border-radius: 999px;
+}
+
+.hk-bar-val {
+  width: 48px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-primary);
+}

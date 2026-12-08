@@ -1,0 +1,83 @@
+/* ==========================================================================
+   HAMKHAN Responsive Rules (1440px, 1024px, 768px, 390px)
+   ========================================================================== */
+
+.hk-mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .hk-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hk-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .hk-sidebar {
+    transform: translateX(100%);
+  }
+  .hk-sidebar.open {
+    transform: translateX(0);
+  }
+  .hk-main-wrap {
+    margin-right: 0;
+  }
+  .hk-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .hk-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hk-auth-page {
+    grid-template-columns: 1fr;
+  }
+  .hk-auth-brand-panel {
+    display: none;
+  }
+  .hk-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hk-content {
+    padding: 1rem 0.9rem 2rem;
+  }
+  .hk-header {
+    padding: 0 0.85rem;
+  }
+  .hk-grid-2,
+  .hk-grid-3,
+  .hk-grid-4,
+  .hk-grid-auto {
+    grid-template-columns: 1fr;
+  }
+  .hk-hero h1 {
+    font-size: 1.75rem;
+  }
+  .hk-page-title {
+    font-size: 1.25rem;
+  }
+  .hk-bar-label {
+    width: 105px;
+    font-size: 0.78rem;
+  }
+  .hk-landing-nav-links {
+    display: none !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .hk-theme-btn span.lbl {
+    display: none;
+  }
+  .hk-auth-form-panel {
+    padding: 1rem;
+  }
+  .hk-auth-card {
+    padding: 1.25rem;
+  }
+}

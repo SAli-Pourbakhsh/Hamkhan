@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="bgCard" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101B2D"/>
+      <stop offset="60%" stop-color="#172840"/>
+      <stop offset="100%" stop-color="#0F5961"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#69D1D2"/>
+      <stop offset="100%" stop-color="#0F5961"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Frame -->
+  <rect width="640" height="440" rx="24" fill="url(#bgCard)"/>
+  <circle cx="560" cy="70" r="110" fill="#69D1D2" fill-opacity="0.08"/>
+  <circle cx="80" cy="380" r="130" fill="#0F5961" fill-opacity="0.22"/>
+
+  <!-- Subtle Scholarly Network Lines -->
+  <path d="M110 110 L260 155 L460 115 L540 245 L390 350 L170 315 Z" stroke="#69D1D2" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <circle cx="110" cy="110" r="6" fill="#69D1D2"/>
+  <circle cx="460" cy="115" r="5" fill="#69D1D2"/>
+  <circle cx="540" cy="245" r="7" fill="#69D1D2" fill-opacity="0.7"/>
+
+  <!-- Main Open Academic Article Card -->
+  <rect x="76" y="64" width="350" height="270" rx="16" fill="#0D1626" stroke="#69D1D2" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Window Header -->
+  <rect x="76" y="64" width="350" height="36" rx="16" fill="#172840"/>
+  <circle cx="102" cy="82" r="5" fill="#69D1D2"/>
+  <circle cx="120" cy="82" r="5" fill="#0F5961"/>
+  <circle cx="138" cy="82" r="5" fill="#64748B"/>
+  <rect x="276" y="75" width="128" height="14" rx="7" fill="#0F5961" fill-opacity="0.6"/>
+
+  <!-- Two-Column Paper Layout inside Card -->
+  <!-- Right Column (Article Text Lines) -->
+  <rect x="256" y="118" width="146" height="12" rx="4" fill="#EAF2F6" fill-opacity="0.9"/>
+  <rect x="292" y="138" width="110" height="8" rx="4" fill="#69D1D2" fill-opacity="0.75"/>
+  <rect x="256" y="160" width="146" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="272" y="174" width="130" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="262" y="188" width="140" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="284" y="202" width="118" height="6" rx="3" fill="#94A3B8" fill-opacity="0.35"/>
+
+  <!-- Highlighted Section Block -->
+  <rect x="256" y="222" width="146" height="44" rx="8" fill="#0F5961" fill-opacity="0.35" stroke="#69D1D2" stroke-width="1"/>
+  <rect x="270" y="234" width="118" height="7" rx="3.5" fill="#69D1D2"/>
+  <rect x="286" y="248" width="102" height="6" rx="3" fill="#EAF2F6" fill-opacity="0.7"/>
+
+  <!-- Left Column (Structured Summary & Progress) -->
+  <rect x="96" y="118" width="140" height="92" rx="10" fill="#172840" stroke="#334155" stroke-width="1"/>
+  <circle cx="166" cy="154" r="24" stroke="#1E293B" stroke-width="6"/>
+  <path d="M166 130 A24 24 0 1 1 144 164" stroke="#69D1D2" stroke-width="6" stroke-linecap="round"/>
+  <rect x="132" y="190" width="68" height="8" rx="4" fill="#EAF2F6" fill-opacity="0.8"/>
+
+  <!-- Private Note Lock Pill -->
+  <rect x="96" y="224" width="140" height="42" rx="10" fill="#1E293B" stroke="#64748B" stroke-dasharray="4 3"/>
+  <circle cx="216" cy="245" r="10" fill="#0F5961"/>
+  <path d="M213 245V242.5C213 241.1 214.1 240 215.5 240H216.5C217.9 240 219 241.1 219 242.5V245" stroke="#EAF2F6" stroke-width="1.5"/>
+  <rect x="211.5" y="245" width="9" height="6" rx="1.5" fill="#69D1D2"/>
+  <rect x="110" y="241" width="84" height="8" rx="4" fill="#CBD5E1" fill-opacity="0.7"/>
+
+  <!-- Bottom Bar inside Card -->
+  <rect x="96" y="284" width="306" height="32" rx="8" fill="#172840"/>
+  <rect x="314" y="294" width="76" height="12" rx="6" fill="#0F5961"/>
+  <rect x="228" y="294" width="76" height="12" rx="6" fill="#1E3A5F"/>
+  <rect x="112" y="294" width="72" height="12" rx="6" fill="#69D1D2" fill-opacity="0.85"/>
+
+  <!-- Floating Collaboration & Permission Card (Left) -->
+  <rect x="376" y="218" width="218" height="162" rx="16" fill="#132238" stroke="#69D1D2" stroke-width="1.8"/>
+  <circle cx="556" cy="250" r="16" fill="#0F5961" stroke="#69D1D2" stroke-width="1.5"/>
+  <circle cx="528" cy="250" r="16" fill="#1E3A5F" stroke="#EAF2F6" stroke-width="1.5"/>
+  <rect x="402" y="240" width="102" height="10" rx="5" fill="#EAF2F6"/>
+  <rect x="428" y="256" width="76" height="7" rx="3.5" fill="#69D1D2"/>
+
+  <!-- Permission Toggles Representation -->
+  <rect x="398" y="284" width="174" height="22" rx="6" fill="#172840"/>
+  <rect x="406" y="290" width="24" height="10" rx="5" fill="#69D1D2"/>
+  <circle cx="425" cy="295" r="4" fill="#101B2D"/>
+  <rect x="456" y="291" width="106" height="8" rx="4" fill="#CBD5E1"/>
+
+  <rect x="398" y="314" width="174" height="22" rx="6" fill="#172840"/>
+  <rect x="406" y="320" width="24" height="10" rx="5" fill="#0F5961"/>
+  <circle cx="425" cy="325" r="4" fill="#EAF2F6"/>
+  <rect x="472" y="321" width="90" height="8" rx="4" fill="#94A3B8"/>
+
+  <rect x="398" y="344" width="174" height="22" rx="6" fill="#172840"/>
+  <rect x="406" y="350" width="24" height="10" rx="5" fill="#334155"/>
+  <circle cx="411" cy="355" r="4" fill="#94A3B8"/>
+  <rect x="464" y="351" width="98" height="8" rx="4" fill="#64748B"/>
+</svg>
