@@ -81,3 +81,34 @@
     padding: 1.25rem;
   }
 }
+
+@media (max-width: 560px) {
+  #hkQuickResetBtn,
+  #hkHeaderUserName,
+  #hkHeaderUserRole,
+  #hkHeaderRoleBadge {
+    display: none !important;
+  }
+  .hk-landing-nav-inner {
+    padding: 0.65rem 0.85rem;
+    flex-wrap: wrap;
+  }
+  .hk-landing-nav-inner img {
+    height: 32px !important;
+  }
+  .hk-header {
+    gap: 0.4rem;
+    padding: 0 0.65rem;
+  }
+  .hk-header-left,
+  .hk-header-right {
+    gap: 0.4rem;
+  }
+  .hk-hero {
+    padding: 2rem 0.9rem;
+  }
+  .hk-page-head > div {
+    min-width: 0 !important;
+    width: 100%;
+  }
+}
