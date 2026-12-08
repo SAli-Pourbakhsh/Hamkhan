@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "گزارش‌های تحلیلی ادمین";
+    ViewData["PageId"] = "PG-17";
+    ViewData["PageScript"] = "/js/pages/admin.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Admin/Overview">پنل مدیریت</a></li>
+            <li>گزارش‌های تحلیلی</li>
+        </ul>
+        <h1 class="hk-page-title">گزارش‌های تحلیلی و مدیریتی (RPT-01 تا RPT-05)</h1>
+        <p class="hk-page-subtitle">پنج گزارش تجمیعی و فیلترپذیر منطبق بر داده‌های JSON فاز دوم</p>
+    </div>
+</div>
+
+<div class="hk-card mb-3">
+    <div class="d-flex flex-wrap gap-2 mb-3" id="rptTabs">
+        <button type="button" class="hk-btn hk-btn-primary hk-btn-sm" data-rpt="RPT-01">RPT-01: روند ثبت‌نام و فعالیت</button>
+        <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" data-rpt="RPT-02">RPT-02: توزیع مقالات</button>
+        <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" data-rpt="RPT-03">RPT-03: قیف وضعیت مطالعه</button>
+        <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" data-rpt="RPT-04">RPT-04: اشتراک و مجوزها</button>
+        <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" data-rpt="RPT-05">RPT-05: بازخورد و روش‌شناسی</button>
+    </div>
+
+    <div class="hk-grid-3" style="align-items:end; border-top:1px solid var(--border-color); padding-top:0.85rem;">
+        <div>
+            <label class="hk-label" for="rptTimeFilter">فیلتر بازه زمانی</label>
+            <select id="rptTimeFilter" class="hk-select">
+                <option value="ALL">کل دوره داده‌ها</option>
+                <option value="2026-09">مهر / سپتامبر ۲۰۲۶</option>
+                <option value="2026-10">آبان / اکتبر ۲۰۲۶</option>
+                <option value="2026-11">آذر / نوامبر ۲۰۲۶</option>
+                <option value="EMPTY">بازه بدون داده (تست Empty State)</option>
+            </select>
+        </div>
+        <div>
+            <label class="hk-label" for="rptCatFilter">فیلتر دسته‌بندی علمی</label>
+            <select id="rptCatFilter" class="hk-select">
+                <option value="ALL">همه دسته‌بندی‌ها</option>
+            </select>
+        </div>
+        <div>
+            <label class="hk-label" for="rptStatusFilter">فیلتر وضعیت (مرتبط)</label>
+            <select id="rptStatusFilter" class="hk-select">
+                <option value="ALL">همه وضعیت‌ها</option>
+                <option value="ACTIVE">فقط فعال</option>
+                <option value="INACTIVE">فقط غیرفعال / لغوشده</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<section class="hk-grid-3 mb-3" id="rptKpiRow"></section>
+
+<div class="hk-grid-2">
+    <div class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title" id="rptChartTitle">نمودار تحلیلی گزارش</h2>
+        </div>
+        <div id="rptChartBox"></div>
+    </div>
+
+    <div class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title" id="rptTableTitle">جدول داده‌های گزارش</h2>
+        </div>
+        <div id="rptTableBox"></div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "داشبورد مدیریت سامانه";
+    ViewData["PageId"] = "PG-14";
+    ViewData["PageScript"] = "/js/pages/admin.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/">هم‌خوان</a></li>
+            <li>پنل مدیریت</li>
+            <li>نمای کلی</li>
+        </ul>
+        <h1 class="hk-page-title">داشبورد مدیریت سامانه هم‌خوان</h1>
+        <p class="hk-page-subtitle">شاخص‌های تجمیعی کاربران، مقالات، اشتراک‌ها و تعاملات (بدون دسترسی به یادداشت‌ها و خلاصه‌های خصوصی — BR-19)</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="/Admin/Reports" class="hk-btn hk-btn-primary">مشاهده ۵ گزارش تحلیلی</a>
+        <a href="/Admin/Users" class="hk-btn hk-btn-secondary">مدیریت کاربران</a>
+    </div>
+</div>
+
+<section class="hk-grid-4 mb-4" id="admKpiGrid"></section>
+
+<div class="hk-grid-2 mb-4">
+    <div class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title">توزیع مقالات بر حسب دسته‌بندی علمی</h2>
+            <a href="/Admin/Categories" class="hk-btn hk-btn-secondary hk-btn-sm">مدیریت دسته‌بندی‌ها</a>
+        </div>
+        <div id="admCatChart"></div>
+    </div>
+
+    <div class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title">توزیع وضعیت مطالعه در کل سامانه</h2>
+            <a href="/Admin/Reports" class="hk-btn hk-btn-secondary hk-btn-sm">قیف مطالعه (RPT-03)</a>
+        </div>
+        <div id="admStatusDonut"></div>
+    </div>
+</div>
+
+<div class="hk-card">
+    <div class="hk-card-header">
+        <h2 class="hk-card-title">خلاصه شاخص‌های کلیدی تعامل و ارزیابی</h2>
+        <span class="hk-badge badge-private">محرمانگی محتوای شخصی کاربران رعایت شده است</span>
+    </div>
+    <div id="admSummaryTable"></div>
+</div>

@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "مدیریت کاربران";
+    ViewData["PageId"] = "PG-15";
+    ViewData["PageScript"] = "/js/pages/admin.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Admin/Overview">پنل مدیریت</a></li>
+            <li>مدیریت کاربران</li>
+        </ul>
+        <h1 class="hk-page-title">مدیریت حساب‌های کاربری</h1>
+        <p class="hk-page-subtitle">جست‌وجو، فیلتر، مشاهده مشخصات و فعال/غیرفعال‌سازی حساب کاربران در داده‌های آزمایشی</p>
+    </div>
+    <a href="/Admin/Overview" class="hk-btn hk-btn-secondary">بازگشت به داشبورد ادمین</a>
+</div>
+
+<div class="hk-card mb-3">
+    <div class="hk-grid-3" style="align-items:end;">
+        <div>
+            <label class="hk-label" for="auSearch">جست‌وجوی کاربر</label>
+            <input type="search" id="auSearch" class="hk-input" placeholder="نام، ایمیل یا دانشگاه..." />
+        </div>
+        <div>
+            <label class="hk-label" for="auRoleFilter">فیلتر نقش</label>
+            <select id="auRoleFilter" class="hk-select">
+                <option value="ALL">همه نقش‌ها</option>
+                <option value="Researcher">پژوهشگر (Researcher)</option>
+                <option value="Administrator">مدیر سامانه (Administrator)</option>
+            </select>
+        </div>
+        <div>
+            <label class="hk-label" for="auStatusFilter">وضعیت حساب</label>
+            <select id="auStatusFilter" class="hk-select">
+                <option value="ALL">همه وضعیت‌ها</option>
+                <option value="ACTIVE">فعال</option>
+                <option value="INACTIVE">غیرفعال</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="hk-card">
+    <div class="hk-table-wrap">
+        <table class="hk-table">
+            <thead>
+                <tr>
+                    <th>نام کامل</th>
+                    <th>ایمیل</th>
+                    <th>وابستگی دانشگاهی</th>
+                    <th>نقش</th>
+                    <th>وضعیت</th>
+                    <th>تاریخ عضویت</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody id="auTableBody"></tbody>
+        </table>
+    </div>
+    <div id="auPagination" class="hk-pagination"></div>
+</div>

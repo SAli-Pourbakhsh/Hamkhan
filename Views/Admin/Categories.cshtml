@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "مدیریت دسته‌بندی‌ها";
+    ViewData["PageId"] = "PG-16";
+    ViewData["PageScript"] = "/js/pages/admin.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Admin/Overview">پنل مدیریت</a></li>
+            <li>مدیریت دسته‌بندی‌ها</li>
+        </ul>
+        <h1 class="hk-page-title">مدیریت دسته‌بندی‌های علمی</h1>
+        <p class="hk-page-subtitle">ایجاد، ویرایش و غیرفعال‌سازی دسته‌بندی‌های موضوعی مقالات همراه با تعداد مقالات مرتبط</p>
+    </div>
+</div>
+
+<div class="hk-grid-2" style="grid-template-columns: 0.85fr 1.15fr; align-items:start;">
+    <section class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title" id="acFormTitle">افزودن دسته‌بندی جدید</h2>
+        </div>
+        <form id="acForm">
+            <input type="hidden" id="acId" />
+            <div class="hk-form-group">
+                <label class="hk-label" for="acName">نام دسته‌بندی *</label>
+                <input type="text" id="acName" class="hk-input" placeholder="مثال: رایانش ابری و سیستم‌های توزیع‌شده" required />
+            </div>
+            <div class="hk-form-group">
+                <label class="hk-label" for="acSlug">شناسه انگلیسی (Slug) *</label>
+                <input type="text" id="acSlug" class="hk-input ltr-inline" style="width:100%; text-align:left;" placeholder="cloud-computing" required />
+            </div>
+            <div class="hk-form-group">
+                <label class="hk-label" for="acDesc">توضیحات</label>
+                <textarea id="acDesc" class="hk-textarea" rows="3" placeholder="توضیح مختصر درباره حوزه موضوعی..."></textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="hk-btn hk-btn-primary">ذخیره دسته‌بندی</button>
+                <button type="button" class="hk-btn hk-btn-secondary d-none" id="acCancelBtn">انصراف</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title">فهرست دسته‌بندی‌های سامانه</h2>
+            <input type="search" id="acSearch" class="hk-input" style="max-width:210px;" placeholder="جست‌وجو..." />
+        </div>
+        <div class="hk-table-wrap">
+            <table class="hk-table">
+                <thead>
+                    <tr>
+                        <th>نام دسته‌بندی</th>
+                        <th>Slug</th>
+                        <th>تعداد مقالات</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody id="acTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
