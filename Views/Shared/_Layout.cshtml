@@ -1,0 +1,78 @@
+@{
+    var pageTitle = ViewData["Title"]?.ToString() ?? "هم‌خوان";
+    var pageId = ViewData["PageId"]?.ToString() ?? "PG-00";
+    var pageScript = ViewData["PageScript"]?.ToString() ?? "";
+    var isLanding = pageId == "PG-01";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="system">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle | سامانه هم‌خوان (HAMKHAN)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <script>
+        (function () {
+            var saved = localStorage.getItem('hamkhan_theme') || 'system';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+<body data-page-id="@pageId">
+    @if (isLanding)
+    {
+        <div class="hk-main-wrap no-sidebar">
+            @RenderBody()
+            @await Html.PartialAsync("_Footer")
+        </div>
+    }
+    else
+    {
+        <div class="hk-shell">
+            @await Html.PartialAsync("_Sidebar")
+            <div class="hk-overlay" id="hkSidebarOverlay" aria-hidden="true"></div>
+            <div class="hk-main-wrap">
+                @await Html.PartialAsync("_Header")
+                <main class="hk-content" id="hkMainContent">
+                    @RenderBody()
+                </main>
+                @await Html.PartialAsync("_Footer")
+            </div>
+        </div>
+    }
+
+    @await Html.PartialAsync("_ToastContainer")
+
+    <div class="hk-modal-backdrop" id="hkConfirmModal" role="dialog" aria-modal="true" aria-labelledby="hkConfirmTitle">
+        <div class="hk-modal">
+            <div class="hk-card-header">
+                <h3 class="hk-card-title" id="hkConfirmTitle">تأیید عملیات</h3>
+                <button type="button" class="hk-icon-btn" id="hkConfirmClose" aria-label="بستن">✕</button>
+            </div>
+            <p id="hkConfirmMessage" class="text-secondary mb-4"></p>
+            <div class="d-flex justify-content-between gap-2">
+                <button type="button" class="hk-btn hk-btn-secondary" id="hkConfirmCancel">انصراف</button>
+                <button type="button" class="hk-btn hk-btn-danger" id="hkConfirmOk">تأیید و ادامه</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script src="/js/components/ui-controls.js"></script>
+    <script src="/js/components/charts.js"></script>
+    <script src="/js/validation.js"></script>
+    <script src="/js/services/mock-data-service.js"></script>
+    <script src="/js/mock-auth.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script src="/js/app.js"></script>
+    @if (!string.IsNullOrEmpty(pageScript))
+    {
+        <script src="@pageScript"></script>
+    }
+</body>
+</html>
