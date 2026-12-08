@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "کتابخانه شخصی";
+    ViewData["PageId"] = "PG-05";
+    ViewData["PageScript"] = "/js/pages/researcher.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li>کتابخانه شخصی</li>
+        </ul>
+        <h1 class="hk-page-title">فهرست مطالعه و کتابخانه شخصی من</h1>
+        <p class="hk-page-subtitle">مدیریت وضعیت مطالعه مستقل هر مقاله، اولویت مطالعه و ورود مستقیم به فضای خلاصه‌نویسی</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="/Researcher/AddEditArticle" class="hk-btn hk-btn-primary">+ افزودن مقاله جدید</a>
+        <a href="/Researcher/ArticleExplorer" class="hk-btn hk-btn-secondary">یافتن مقاله در کاوشگر</a>
+    </div>
+</div>
+
+<div class="hk-card mb-3">
+    <div class="hk-grid-3" style="align-items:end;">
+        <div>
+            <label class="hk-label" for="rlSearchInput">جست‌وجو در کتابخانه شخصی</label>
+            <input type="search" id="rlSearchInput" class="hk-input" placeholder="عنوان مقاله، نویسنده یا DOI..." />
+        </div>
+        <div>
+            <label class="hk-label" for="rlStatusFilter">فیلتر وضعیت مطالعه</label>
+            <select id="rlStatusFilter" class="hk-select">
+                <option value="ALL">همه وضعیت‌ها</option>
+                <option value="TO_READ">در صف مطالعه (TO_READ)</option>
+                <option value="IN_PROGRESS">در حال مطالعه (IN_PROGRESS)</option>
+                <option value="COMPLETED">تکمیل‌شده (COMPLETED)</option>
+            </select>
+        </div>
+        <div class="d-flex justify-content-between align-items-center gap-2">
+            <span class="text-muted" style="font-size:0.84rem;" id="rlCountBadge">۰ مقاله</span>
+            <div class="d-flex gap-1">
+                <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" id="rlViewCards">نمایش کارت</button>
+                <button type="button" class="hk-btn hk-btn-outline hk-btn-sm" id="rlViewTable">نمایش جدول</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hk-alert hk-alert-info">
+    <strong>قانون انتقال وضعیت (BR-07):</strong> انتقال مستقیم از «در صف مطالعه» به «تکمیل‌شده» مجاز نیست؛ ابتدا مقاله را به حالت «در حال مطالعه» ببرید. همچنین حذف مدخل از فهرست شخصی، مقاله مرجع را از سامانه حذف نمی‌کند (BR-18).
+</div>
+
+<div id="rlContainer"></div>

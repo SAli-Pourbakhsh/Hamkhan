@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "فضای خلاصه‌نویسی و یادداشت شخصی";
+    ViewData["PageId"] = "PG-09";
+    ViewData["PageScript"] = "/js/pages/researcher.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li><a href="/Researcher/ReadingList">کتابخانه شخصی</a></li>
+            <li>فضای کار مطالعه</li>
+        </ul>
+        <h1 class="hk-page-title">فضای کار مطالعه، خلاصه‌نویسی و یادداشت خصوصی</h1>
+        <p class="hk-page-subtitle">تفکیک کامل میان «خلاصه قابل اشتراک (با مجوز)» و «یادداشت‌های کاملاً محرمانه شخصی»</p>
+    </div>
+    <div style="min-width:260px;">
+        <label class="hk-label" for="wsArticleSelect">انتخاب مقاله از کتابخانه شخصی:</label>
+        <select id="wsArticleSelect" class="hk-select"></select>
+    </div>
+</div>
+
+<div id="wsHeaderCard" class="hk-card mb-3"></div>
+
+<div class="hk-workspace-grid">
+    <!-- Pane 1: Summary (Shareable ONLY if owner grants CanViewSummary) -->
+    <section class="hk-card">
+        <div class="hk-card-header">
+            <div>
+                <h2 class="hk-card-title">بخش اول: خلاصه علمی مقاله (Summary)</h2>
+                <span class="text-muted" style="font-size:0.8rem;">به‌صورت پیش‌فرض خصوصی؛ فقط با فعال‌سازی CanViewSummary قابل مشاهده برای گیرنده است.</span>
+            </div>
+            <span class="hk-badge badge-teal">حداکثر ۱ خلاصه برای هر مدخل</span>
+        </div>
+
+        <form id="wsSummaryForm">
+            <div class="hk-form-group">
+                <label class="hk-label" for="wsSumTitle">عنوان خلاصه *</label>
+                <input type="text" id="wsSumTitle" class="hk-input" placeholder="عنوان تحلیلی خلاصه..." required />
+            </div>
+            <div class="hk-form-group">
+                <label class="hk-label" for="wsSumContent">متن کامل خلاصه *</label>
+                <textarea id="wsSumContent" class="hk-textarea" rows="5" placeholder="خلاصه ساختاریافته مقاله را بنویسید..." required></textarea>
+            </div>
+            <div class="hk-form-group">
+                <label class="hk-label" for="wsSumFindings">یافته‌های کلیدی (هر یافته در یک خط)</label>
+                <textarea id="wsSumFindings" class="hk-textarea" rows="3" placeholder="یافته اول&#10;یافته دوم"></textarea>
+            </div>
+            <div class="hk-form-group">
+                <label class="hk-label" for="wsSumFile">ضمیمه فایل تکمیلی خلاصه (PDF — حداکثر ۲۰MB)</label>
+                <input type="file" id="wsSumFile" class="hk-input" accept=".pdf,application/pdf" />
+                <div id="wsSumAttachments" class="mt-2"></div>
+            </div>
+            <div class="d-flex justify-content-between gap-2">
+                <button type="button" class="hk-btn hk-btn-danger hk-btn-sm" id="wsDeleteSummaryBtn">حذف خلاصه</button>
+                <button type="submit" class="hk-btn hk-btn-primary">ذخیره خلاصه مقاله</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Pane 2: Strictly Private Personal Notes (BR-09) -->
+    <section class="hk-card">
+        <div class="hk-card-header">
+            <div>
+                <h2 class="hk-card-title">بخش دوم: یادداشت‌های شخصی (Personal Notes)</h2>
+            </div>
+            <span class="hk-badge badge-private">🔒 کاملاً محرمانه و خصوصی</span>
+        </div>
+
+        <div class="hk-alert hk-alert-private" style="font-size:0.84rem;">
+            <strong>تضمین حریم خصوصی (قانون BR-09):</strong> یادداشت‌های این بخش صرفاً متعلق به شماست و تحت هیچ شرایطی در صفحات اشتراک‌گذاری، کارتابل گیرندگان یا پنل ادمین نمایش داده نمی‌شود.
+        </div>
+
+        <form id="wsNoteForm" class="mb-3">
+            <input type="hidden" id="wsNoteId" />
+            <div class="hk-form-group">
+                <label class="hk-label" for="wsNoteText">متن یادداشت شخصی *</label>
+                <textarea id="wsNoteText" class="hk-textarea" rows="3" placeholder="نکات شخصی، سؤالات پژوهشی یا یادآوری حین مطالعه..." required></textarea>
+            </div>
+            <div class="d-flex align-items-end justify-content-between gap-2">
+                <div style="width:140px;">
+                    <label class="hk-label" for="wsNotePage">شماره صفحه مرجع</label>
+                    <input type="number" id="wsNotePage" class="hk-input ltr-inline" style="width:100%;" min="1" placeholder="مثلاً 7" />
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm d-none" id="wsCancelNoteEdit">انصراف</button>
+                    <button type="submit" class="hk-btn hk-btn-primary hk-btn-sm" id="wsSaveNoteBtn">+ ثبت یادداشت خصوصی</button>
+                </div>
+            </div>
+        </form>
+
+        <div id="wsNotesList"></div>
+    </section>
+</div>

@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "جست‌وجو و کاوش مقالات";
+    ViewData["PageId"] = "PG-06";
+    ViewData["PageScript"] = "/js/pages/researcher.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li>کاوش مقالات</li>
+        </ul>
+        <h1 class="hk-page-title">جست‌وجو و کاوش مقالات علمی</h1>
+        <p class="hk-page-subtitle">جست‌وجوی زنده در عنوان، نویسندگان، DOI، چکیده و کلیدواژه‌ها با فیلتر دسته‌بندی، سال و وضعیت</p>
+    </div>
+    <a href="/Researcher/AddEditArticle" class="hk-btn hk-btn-primary">+ ثبت مقاله در مخزن</a>
+</div>
+
+<div class="hk-card mb-3">
+    <div class="hk-grid-4" style="align-items:end;">
+        <div>
+            <label class="hk-label" for="expQuery">عبارت جست‌وجو</label>
+            <input type="search" id="expQuery" class="hk-input" placeholder="عنوان، نویسنده، DOI یا کلیدواژه..." />
+        </div>
+        <div>
+            <label class="hk-label" for="expCategory">دسته‌بندی علمی</label>
+            <select id="expCategory" class="hk-select">
+                <option value="ALL">همه دسته‌بندی‌ها</option>
+            </select>
+        </div>
+        <div>
+            <label class="hk-label" for="expYear">سال انتشار</label>
+            <select id="expYear" class="hk-select">
+                <option value="ALL">همه سال‌ها</option>
+            </select>
+        </div>
+        <div>
+            <label class="hk-label" for="expStatus">وضعیت در کتابخانه من</label>
+            <select id="expStatus" class="hk-select">
+                <option value="ALL">همه مقالات</option>
+                <option value="NOT_ADDED">افزوده‌نشده به کتابخانه</option>
+                <option value="TO_READ">در صف مطالعه</option>
+                <option value="IN_PROGRESS">در حال مطالعه</option>
+                <option value="COMPLETED">تکمیل‌شده</option>
+            </select>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-2" style="border-top:1px solid var(--border-color);">
+        <span class="text-muted" style="font-size:0.86rem;" id="expResultCount">۰ نتیجه یافت شد</span>
+        <div class="d-flex align-items-center gap-2">
+            <label for="expSort" style="font-size:0.84rem;" class="text-muted">مرتب‌سازی:</label>
+            <select id="expSort" class="hk-select" style="width:auto;">
+                <option value="year_desc">جدیدترین سال انتشار</option>
+                <option value="year_asc">قدیمی‌ترین سال انتشار</option>
+                <option value="title_asc">الفبایی عنوان</option>
+            </select>
+            <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" id="expClearBtn">پاک‌سازی فیلترها</button>
+        </div>
+    </div>
+</div>
+
+<div id="expGrid" class="hk-grid-auto"></div>
+<div id="expPagination" class="hk-pagination"></div>

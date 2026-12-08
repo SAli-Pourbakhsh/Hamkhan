@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "جزئیات مقاله";
+    ViewData["PageId"] = "PG-07";
+    ViewData["PageScript"] = "/js/pages/researcher.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li><a href="/Researcher/ArticleExplorer">کاوش مقالات</a></li>
+            <li>جزئیات مقاله</li>
+        </ul>
+        <h1 class="hk-page-title" id="detTitle">جزئیات مقاله علمی</h1>
+        <p class="hk-page-subtitle" id="detMetaSub"></p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap" id="detActionBar">
+        <a href="/Researcher/ArticleExplorer" class="hk-btn hk-btn-secondary">بازگشت به نتایج</a>
+    </div>
+</div>
+
+<div id="detShareNotice" class="d-none"></div>
+
+<div class="hk-grid-2" style="grid-template-columns: 1.35fr 0.65fr;">
+    <div class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title">اطلاعات کتاب‌شناختی و چکیده</h2>
+            <span class="hk-badge badge-teal" id="detYearBadge"></span>
+        </div>
+        <div id="detBody"></div>
+    </div>
+
+    <div class="d-flex flex-direction-column gap-3" style="flex-direction:column;">
+        <div class="hk-card" id="detFilesCard">
+            <div class="hk-card-header">
+                <h2 class="hk-card-title">فایل مقاله و پیوست‌ها</h2>
+            </div>
+            <div id="detFilesList"></div>
+        </div>
+
+        <div class="hk-card" id="detExtraCard">
+            <div class="hk-card-header">
+                <h2 class="hk-card-title">وضعیت و دسترسی‌های مرتبط</h2>
+            </div>
+            <div id="detExtraContent"></div>
+        </div>
+    </div>
+</div>

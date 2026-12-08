@@ -1,0 +1,104 @@
+@{
+    ViewData["Title"] = "افزودن / ویرایش مقاله";
+    ViewData["PageId"] = "PG-08";
+    ViewData["PageScript"] = "/js/pages/researcher.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li><a href="/Researcher/ReadingList">کتابخانه شخصی</a></li>
+            <li id="aeBreadcrumbTitle">ثبت مقاله جدید</li>
+        </ul>
+        <h1 class="hk-page-title" id="aePageTitle">ثبت مقاله جدید در سامانه هم‌خوان</h1>
+        <p class="hk-page-subtitle">بررسی خودکار یکتایی شناسه DOI و هشدار تشابه برای مقالات بدون DOI</p>
+    </div>
+    <a href="/Researcher/ReadingList" class="hk-btn hk-btn-secondary">بازگشت به کتابخانه</a>
+</div>
+
+<div id="aeDoiAlert" class="d-none"></div>
+<div id="aeSimilarityAlert" class="d-none"></div>
+
+<form id="articleForm" class="hk-card" novalidate>
+    <input type="hidden" id="aeArticleId" />
+
+    <div class="hk-grid-2">
+        <div class="hk-form-group">
+            <label class="hk-label" for="aeTitle">عنوان کامل مقاله *</label>
+            <input type="text" id="aeTitle" class="hk-input" placeholder="عنوان علمی مقاله را وارد کنید..." required />
+            <span class="hk-field-error" id="errAeTitle"></span>
+        </div>
+
+        <div class="hk-form-group">
+            <label class="hk-label" for="aeVenue">مجله یا کنفرانس محل انتشار</label>
+            <input type="text" id="aeVenue" class="hk-input" placeholder="مثال: Computers & Security" />
+        </div>
+    </div>
+
+    <div class="hk-grid-3">
+        <div class="hk-form-group">
+            <label class="hk-label" for="aeYear">سال انتشار *</label>
+            <input type="number" id="aeYear" class="hk-input ltr-inline" style="width:100%;" min="1950" max="2030" value="2026" required />
+            <span class="hk-field-error" id="errAeYear"></span>
+        </div>
+
+        <div class="hk-form-group">
+            <label class="hk-label" for="aeDoi">شناسه DOI (اختیاری — در صورت ورود یکتا است)</label>
+            <input type="text" id="aeDoi" class="hk-input ltr-inline" style="width:100%; text-align:left;" placeholder="10.1109/SEW.2025.10142" />
+            <span class="hk-field-hint">در صورت تکراری بودن DOI، مقاله موجود جهت افزودن به کتابخانه پیشنهاد می‌شود.</span>
+        </div>
+
+        <div class="hk-form-group">
+            <label class="hk-label" for="aePriority">اولویت مطالعه شخصی</label>
+            <select id="aePriority" class="hk-select">
+                <option value="NORMAL">عادی (NORMAL)</option>
+                <option value="HIGH">بالا (HIGH)</option>
+                <option value="LOW">پایین (LOW)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="hk-grid-2">
+        <div class="hk-form-group">
+            <label class="hk-label" for="aeAuthors">نویسندگان (با ویرگول «،» یا «,» جدا کنید) *</label>
+            <input type="text" id="aeAuthors" class="hk-input" placeholder="دکتر رضا محمدی، الهام کاظمی" required />
+            <span class="hk-field-error" id="errAeAuthors"></span>
+        </div>
+
+        <div class="hk-form-group">
+            <label class="hk-label" for="aeKeywords">کلیدواژه‌ها (با ویرگول «،» یا «,» جدا کنید)</label>
+            <input type="text" id="aeKeywords" class="hk-input" placeholder="ASP.NET Core، معماری وب، امنیت" />
+        </div>
+    </div>
+
+    <div class="hk-form-group">
+        <label class="hk-label">دسته‌بندی‌های علمی (انتخاب یک یا چند مورد) *</label>
+        <div id="aeCategoriesBox" class="d-flex flex-wrap gap-2"></div>
+        <span class="hk-field-error" id="errAeCategories"></span>
+    </div>
+
+    <div class="hk-form-group">
+        <label class="hk-label" for="aeAbstract">چکیده مقاله</label>
+        <textarea id="aeAbstract" class="hk-textarea" rows="3" placeholder="چکیده علمی مقاله را وارد کنید..."></textarea>
+    </div>
+
+    <div class="hk-grid-2">
+        <div class="hk-form-group">
+            <label class="hk-label" for="aeExternalUrl">لینک دسترسی خارجی (اختیاری)</label>
+            <input type="url" id="aeExternalUrl" class="hk-input ltr-inline" style="width:100%; text-align:left;" placeholder="https://doi.org/..." />
+        </div>
+
+        <div class="hk-form-group">
+            <label class="hk-label" for="aePdfFile">آپلود فایل PDF مقاله (حداکثر ۲۰ مگابایت — آزمایشی)</label>
+            <input type="file" id="aePdfFile" class="hk-input" accept=".pdf,application/pdf" />
+            <span class="hk-field-hint" id="aeFilePreview">اعتبارسنجی امنیتی نهایی و Magic Bytes در فاز Backend اجرا می‌شود.</span>
+            <span class="hk-field-error" id="errAeFile"></span>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3 pt-3" style="border-top:1px solid var(--border-color);">
+        <a href="/Researcher/ReadingList" class="hk-btn hk-btn-secondary">انصراف</a>
+        <button type="submit" class="hk-btn hk-btn-primary" id="aeSubmitBtn">ذخیره مقاله در هم‌خوان</button>
+    </div>
+</form>
