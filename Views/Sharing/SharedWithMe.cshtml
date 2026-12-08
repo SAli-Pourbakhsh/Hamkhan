@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "مقالات اشتراکی با من";
+    ViewData["PageId"] = "PG-11";
+    ViewData["PageScript"] = "/js/pages/sharing-profile.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li>مقالات اشتراکی با من</li>
+        </ul>
+        <h1 class="hk-page-title">کارتابل مقالات به‌اشتراک‌گذاشته‌شده با من</h1>
+        <p class="hk-page-subtitle">مشاهده محتوای مجاز بر اساس ۵ مجوز تعیین‌شده توسط صاحب مقاله (بدون هرگونه دسترسی به یادداشت‌های خصوصی)</p>
+    </div>
+    <a href="/Sharing/ManageShares" class="hk-btn hk-btn-secondary">مدیریت اشتراک‌های ارسالی من</a>
+</div>
+
+<div class="hk-card mb-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex gap-2">
+            <button type="button" class="hk-btn hk-btn-primary hk-btn-sm" id="swmFilterActive">اشتراک‌های فعال</button>
+            <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" id="swmFilterAll">همه (فعال و لغوشده)</button>
+        </div>
+        <span class="text-muted" style="font-size:0.84rem;" id="swmCount">۰ اشتراک</span>
+    </div>
+</div>
+
+<div id="swmContainer" class="hk-grid-2"></div>

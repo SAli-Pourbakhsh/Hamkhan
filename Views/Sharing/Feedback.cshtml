@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "نظرات و ارزیابی علمی";
+    ViewData["PageId"] = "PG-12";
+    ViewData["PageScript"] = "/js/pages/sharing-profile.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li><a href="/Sharing/SharedWithMe">اشتراک‌ها</a></li>
+            <li>نظرات و ارزیابی</li>
+        </ul>
+        <h1 class="hk-page-title">نظرات، بازخورد بخش‌محور و ارزیابی سه‌معیاره</h1>
+        <p class="hk-page-subtitle">تبادل بازخورد علمی روی کل مقاله یا بخش مشخص آن، همراه با فرم ارزیابی ساختاریافته ۱ تا ۵</p>
+    </div>
+    <div style="min-width:290px;">
+        <label class="hk-label" for="fbShareSelect">انتخاب اشتراک مرتبط:</label>
+        <select id="fbShareSelect" class="hk-select"></select>
+    </div>
+</div>
+
+<div id="fbShareBanner" class="mb-3"></div>
+
+<div class="hk-workspace-grid">
+    <!-- Comments Thread & Form -->
+    <section class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title">زنجیره نظرات کلی و بخش‌محور</h2>
+            <span class="hk-badge badge-teal" id="fbCommentCount">۰ نظر</span>
+        </div>
+
+        <div id="fbCommentsList" class="mb-3"></div>
+
+        <div id="fbCommentFormWrap">
+            <form id="fbCommentForm" style="border-top:1px solid var(--border-color); padding-top:1rem;">
+                <div class="hk-form-group">
+                    <label class="d-flex align-items-center gap-2" style="cursor:pointer; font-weight:700; font-size:0.88rem;">
+                        <input type="checkbox" id="fbIsSection" />
+                        <span>ثبت نظر روی بخش مشخصی از مقاله (قابلیت امتیازی — BR-16)</span>
+                    </label>
+                </div>
+
+                <div id="fbSectionFields" class="hk-grid-2 d-none mb-2">
+                    <div class="hk-form-group mb-0">
+                        <label class="hk-label" for="fbSectionTitle">عنوان بخش مقاله *</label>
+                        <input type="text" id="fbSectionTitle" class="hk-input" placeholder="مثال: بخش ۳: روش‌شناسی" />
+                    </div>
+                    <div class="hk-form-group mb-0">
+                        <label class="hk-label" for="fbPageNum">شماره صفحه *</label>
+                        <input type="number" id="fbPageNum" class="hk-input ltr-inline" style="width:100%;" min="1" placeholder="مثلاً 6" />
+                    </div>
+                </div>
+
+                <div class="hk-form-group">
+                    <label class="hk-label" for="fbCommentText">متن نظر یا بازخورد علمی *</label>
+                    <textarea id="fbCommentText" class="hk-textarea" rows="3" placeholder="دیدگاه تحلیلی خود را بنویسید..." required></textarea>
+                </div>
+                <button type="submit" class="hk-btn hk-btn-primary">ثبت نظر</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Structured 3-Criteria Review (Relevance, Clarity, Methodology) -->
+    <section class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title">ارزیابی ساختاریافته سه‌معیاره</h2>
+            <span class="hk-badge badge-in-progress">مقیاس ۱ تا ۵</span>
+        </div>
+
+        <div id="fbReviewContent"></div>
+    </section>
+</div>

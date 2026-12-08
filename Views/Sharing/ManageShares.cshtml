@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "مدیریت اشتراک‌گذاری‌ها";
+    ViewData["PageId"] = "PG-10";
+    ViewData["PageScript"] = "/js/pages/sharing-profile.js";
+}
+
+<div class="hk-page-head">
+    <div>
+        <ul class="hk-breadcrumb">
+            <li><a href="/Researcher/Dashboard">داشبورد</a></li>
+            <li>مدیریت اشتراک‌گذاری‌ها</li>
+        </ul>
+        <h1 class="hk-page-title">مدیریت اشتراک‌گذاری‌های صاحب مقاله</h1>
+        <p class="hk-page-subtitle">اعطای پنج مجوز مستقل (Opt-In) و کنترل کامل روی اشتراک‌های فعال و لغوشده</p>
+    </div>
+    <a href="/Sharing/SharedWithMe" class="hk-btn hk-btn-secondary">مشاهده کارتابل اشتراک‌های دریافتی</a>
+</div>
+
+<div class="hk-grid-2 mb-4" style="grid-template-columns: 0.95fr 1.05fr; align-items:start;">
+    <section class="hk-card">
+        <div class="hk-card-header">
+            <h2 class="hk-card-title">ایجاد اشتراک‌گذاری جدید</h2>
+            <span class="hk-badge badge-teal">قانون BR-10</span>
+        </div>
+
+        <div class="hk-alert hk-alert-info" style="font-size:0.84rem;">
+            مطابق قانون <strong>BR-10</strong>، مجوز <code>CanViewMetadata</code> به‌صورت پیش‌فرض فعال و چهار مجوز دیگر به‌صورت پیش‌فرض غیرفعال هستند. یادداشت‌های شخصی شما هرگز به اشتراک گذاشته نمی‌شوند.
+        </div>
+
+        <form id="createShareForm">
+            <div class="hk-form-group">
+                <label class="hk-label" for="shUserArticle">انتخاب مدخل مقاله از کتابخانه شخصی *</label>
+                <select id="shUserArticle" class="hk-select" required></select>
+            </div>
+
+            <div class="hk-form-group">
+                <label class="hk-label" for="shRecipient">انتخاب پژوهشگر گیرنده اشتراک *</label>
+                <select id="shRecipient" class="hk-select" required></select>
+            </div>
+
+            <div class="hk-form-group">
+                <label class="hk-label">تنظیم ۵ مجوز مستقل اشتراک‌گذاری:</label>
+
+                <div class="hk-switch-row">
+                    <div>
+                        <div class="fw-bold" style="font-size:0.88rem;">مشاهده فراداده مقاله (<span class="ltr-inline">CanViewMetadata</span>)</div>
+                        <div class="text-muted" style="font-size:0.78rem;">عنوان، نویسندگان، سال، چکیده و DOI (پیش‌فرض فعال)</div>
+                    </div>
+                    <label class="hk-switch"><input type="checkbox" id="permMetadata" checked /><span class="hk-switch-slider"></span></label>
+                </div>
+
+                <div class="hk-switch-row">
+                    <div>
+                        <div class="fw-bold" style="font-size:0.88rem;">مشاهده و دانلود فایل مقاله (<span class="ltr-inline">CanViewArticleFile</span>)</div>
+                        <div class="text-muted" style="font-size:0.78rem;">دسترسی به فایل PDF پیوست‌شده مقاله (پیش‌فرض غیرفعال)</div>
+                    </div>
+                    <label class="hk-switch"><input type="checkbox" id="permFile" /><span class="hk-switch-slider"></span></label>
+                </div>
+
+                <div class="hk-switch-row">
+                    <div>
+                        <div class="fw-bold" style="font-size:0.88rem;">مشاهده خلاصه صاحب مقاله (<span class="ltr-inline">CanViewSummary</span>)</div>
+                        <div class="text-muted" style="font-size:0.78rem;">فقط‌خواندنی؛ یادداشت‌های خصوصی همچنان مخفی می‌مانند (پیش‌فرض غیرفعال)</div>
+                    </div>
+                    <label class="hk-switch"><input type="checkbox" id="permSummary" /><span class="hk-switch-slider"></span></label>
+                </div>
+
+                <div class="hk-switch-row">
+                    <div>
+                        <div class="fw-bold" style="font-size:0.88rem;">ثبت نظر و ارزیابی علمی (<span class="ltr-inline">CanComment</span>)</div>
+                        <div class="text-muted" style="font-size:0.78rem;">امکان ثبت نظر کلی، بخش‌محور و ارزیابی ۳معیاره (پیش‌فرض غیرفعال)</div>
+                    </div>
+                    <label class="hk-switch"><input type="checkbox" id="permComment" /><span class="hk-switch-slider"></span></label>
+                </div>
+
+                <div class="hk-switch-row">
+                    <div>
+                        <div class="fw-bold" style="font-size:0.88rem;">مشاهده وضعیت پیشرفت مطالعه (<span class="ltr-inline">CanViewReadingProgress</span>)</div>
+                        <div class="text-muted" style="font-size:0.78rem;">تنها نمایش وضعیت مطالعه شما، بدون نمایش یادداشت خصوصی (پیش‌فرض غیرفعال)</div>
+                    </div>
+                    <label class="hk-switch"><input type="checkbox" id="permProgress" /><span class="hk-switch-slider"></span></label>
+                </div>
+            </div>
+
+            <button type="submit" class="hk-btn hk-btn-primary w-100">ایجاد اشتراک کنترل‌شده</button>
+        </form>
+    </section>
+
+    <section class="d-flex gap-3" style="flex-direction:column;">
+        <div class="hk-card">
+            <div class="hk-card-header">
+                <h2 class="hk-card-title">اشتراک‌های فعال من</h2>
+                <span class="hk-badge badge-completed" id="shActiveCount">۰ مورد</span>
+            </div>
+            <div id="shActiveList"></div>
+        </div>
+
+        <div class="hk-card">
+            <div class="hk-card-header">
+                <h2 class="hk-card-title">سابقه اشتراک‌های لغوشده</h2>
+                <span class="hk-badge badge-danger" id="shRevokedCount">۰ مورد</span>
+            </div>
+            <div id="shRevokedList"></div>
+        </div>
+    </section>
+</div>
