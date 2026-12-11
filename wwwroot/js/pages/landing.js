@@ -1,7 +1,7 @@
 /**
  * HAMKHAN Landing Page Interactive Scroll Logo Transition (PG-01)
- * Uses IntersectionObserver + CSS opacity/transform transitions with zero header height jump
- * and full prefers-reduced-motion support.
+ * Uses IntersectionObserver + passive scroll sync + CSS opacity/transform transitions
+ * with zero header height jump and full prefers-reduced-motion support.
  */
 (function () {
     function initLandingScrollLogo() {
@@ -13,6 +13,11 @@
         function setScrolled(scrolled) {
             nav.classList.toggle('is-scrolled', scrolled);
             heroLogo.classList.toggle('is-hidden', scrolled);
+        }
+
+        function syncFromRect() {
+            const rect = sentinel.getBoundingClientRect();
+            setScrolled(rect.bottom <= 72);
         }
 
         if ('IntersectionObserver' in window) {
@@ -29,11 +34,10 @@
                 }
             );
             observer.observe(sentinel);
-        } else {
-            window.addEventListener('scroll', () => {
-                setScrolled(window.scrollY > 110);
-            }, { passive: true });
         }
+
+        window.addEventListener('scroll', syncFromRect, { passive: true });
+        syncFromRect();
     }
 
     document.addEventListener('DOMContentLoaded', initLandingScrollLogo);

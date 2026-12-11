@@ -171,7 +171,12 @@
             const title = lang === 'en' ? n.titleEn : n.titleFa;
             const body = lang === 'en' ? n.bodyEn : n.bodyFa;
             const esc = window.HamkhanUI ? HamkhanUI.escapeHtml : (s => s);
-            const dateStr = window.HamkhanUI ? HamkhanUI.formatDate(n.createdAt) : '';
+            const dateStr = (() => {
+                try {
+                    const d = new Date(n.createdAt);
+                    return d.toLocaleDateString(lang === 'en' ? 'en-US' : 'fa-IR', { month: 'short', day: 'numeric' });
+                } catch (e) { return ''; }
+            })();
             return `
                 <div class="hk-notif-item ${n.isRead ? 'read' : 'unread'}" data-notif-id="${esc(n.id)}" data-notif-href="${esc(n.href)}">
                     <div class="hk-notif-dot" aria-hidden="true"></div>

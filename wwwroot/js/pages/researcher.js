@@ -29,8 +29,8 @@ function initDashboard(user) {
 
     document.getElementById('dashKpiGrid').innerHTML = `
         <div class="hk-kpi-card"><span class="hk-kpi-label">کل مقالات شخصی</span><span class="hk-kpi-value">${HamkhanUI.toPersianDigits(total)}</span><span class="hk-kpi-meta">در کتابخانه مطالعه</span></div>
-        <div class="hk-kpi-card"><span class="hk-kpi-label">در صف مطالعه</span><span class="hk-kpi-value">${HamkhanUI.toPersianDigits(toRead)}</span><span class="hk-kpi-meta">وضعیت TO_READ</span></div>
-        <div class="hk-kpi-card"><span class="hk-kpi-label">در حال مطالعه</span><span class="hk-kpi-value">${HamkhanUI.toPersianDigits(inProg)}</span><span class="hk-kpi-meta">وضعیت IN_PROGRESS</span></div>
+        <div class="hk-kpi-card"><span class="hk-kpi-label">در صف مطالعه</span><span class="hk-kpi-value">${HamkhanUI.toPersianDigits(toRead)}</span><span class="hk-kpi-meta">آماده شروع مطالعه</span></div>
+        <div class="hk-kpi-card"><span class="hk-kpi-label">در حال مطالعه</span><span class="hk-kpi-value">${HamkhanUI.toPersianDigits(inProg)}</span><span class="hk-kpi-meta">مطالعه فعال</span></div>
         <div class="hk-kpi-card"><span class="hk-kpi-label">تکمیل‌شده</span><span class="hk-kpi-value">${HamkhanUI.toPersianDigits(completed)}</span><span class="hk-kpi-meta">${HamkhanUI.toPersianDigits(pct)}٪ نرخ تکمیل</span></div>
     `;
 
