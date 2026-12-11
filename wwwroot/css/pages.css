@@ -189,3 +189,136 @@
   padding: 1.1rem;
   text-align: center;
 }
+
+/* ==========================================================================
+   Stage 2 Additions: Landing Scroll Logo Animation & Refined Hero/Auth
+   ========================================================================== */
+
+.hk-landing-nav {
+  min-height: 68px;
+  transition: box-shadow 220ms ease, background 220ms ease;
+}
+
+.hk-landing-nav.is-scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.hk-landing-nav-inner {
+  min-height: 68px;
+}
+
+.hk-landing-header-logo {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hk-landing-header-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.hk-landing-nav.is-scrolled .hk-landing-header-logo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.hk-landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hk-hero {
+  background: linear-gradient(135deg, #091526 0%, #0F2B4C 48%, #0B5E63 100%);
+}
+
+.hk-hero-brand-stage {
+  max-width: 1180px;
+  margin: 0 auto 1.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hk-hero-brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: hkHeroLogoFadeIn 520ms ease-out both;
+}
+
+.hk-hero-brand-logo-wrap.is-hidden {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  pointer-events: none;
+}
+
+.hk-hero-brand-img {
+  height: 58px;
+  width: auto;
+  display: block;
+}
+
+@keyframes hkHeroLogoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hk-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.86rem;
+  color: #CBD5E1;
+}
+
+.hk-landing-cta-card {
+  background: linear-gradient(135deg, #0C1829 0%, #143669 52%, #0D6E6E 100%);
+  color: #EEF6FA;
+  padding: 2.5rem 1.5rem;
+}
+
+.hk-auth-form-inner {
+  width: 100%;
+  max-width: 470px;
+}
+
+.hk-auth-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-landing-header-logo,
+  .hk-hero-brand-logo-wrap {
+    transition: none !important;
+    animation: none !important;
+  }
+}

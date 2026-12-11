@@ -566,3 +566,251 @@
   font-weight: 700;
   color: var(--text-primary);
 }
+
+/* ==========================================================================
+   Stage 2 Additions: Language Switcher, Notification Center & Quick Login
+   ========================================================================== */
+
+.hk-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.hk-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  font-family: var(--font-fa);
+}
+
+.hk-lang-btn.active {
+  background: linear-gradient(135deg, var(--hk-teal), var(--hk-royal));
+  color: #FFFFFF;
+}
+
+/* Notification Center */
+.hk-notif-wrap {
+  position: relative;
+}
+
+.hk-notif-btn {
+  position: relative;
+}
+
+.hk-notif-badge {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-surface);
+  line-height: 1;
+}
+
+[dir="ltr"] .hk-notif-badge {
+  left: auto;
+  right: -5px;
+}
+
+.hk-notif-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 340px;
+  max-width: calc(100vw - 1.5rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 600;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+  overflow: hidden;
+}
+
+[dir="ltr"] .hk-notif-dropdown {
+  left: auto;
+  right: 0;
+}
+
+.hk-notif-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hk-notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface-alt);
+}
+
+.hk-notif-count {
+  display: inline-block;
+  margin-inline-start: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.hk-notif-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.hk-notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.hk-notif-item:last-child {
+  border-bottom: none;
+}
+
+.hk-notif-item:hover {
+  background: var(--bg-surface-hover);
+}
+
+.hk-notif-item.unread {
+  background: rgba(45, 212, 191, 0.08);
+}
+
+.hk-notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hk-teal);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.hk-notif-item.read .hk-notif-dot {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+}
+
+.hk-notif-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.hk-notif-item-title {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.hk-notif-item-body {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.hk-notif-item-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.hk-notif-empty {
+  padding: 1.75rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Quick Demo Login Cards */
+.hk-quick-login-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hk-quick-login-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: start;
+  font-family: var(--font-fa);
+  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.hk-quick-login-card:hover {
+  border-color: var(--hk-teal);
+  background: var(--bg-surface-hover);
+  transform: translateY(-1px);
+}
+
+.hk-avatar-sm {
+  width: 34px;
+  height: 34px;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.hk-quick-login-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hk-quick-login-name {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.hk-quick-login-email {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge-info {
+  background: rgba(29, 78, 216, 0.14);
+  color: var(--hk-royal);
+}
+
+[data-theme="dark"] .badge-info {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+}

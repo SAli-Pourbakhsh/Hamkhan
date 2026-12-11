@@ -1,47 +1,57 @@
 @{
     ViewData["Title"] = "صفحه اصلی";
     ViewData["PageId"] = "PG-01";
+    ViewData["PageScript"] = "/js/pages/landing.js";
     Layout = "_Layout";
 }
 
-<header class="hk-landing-nav">
+<header class="hk-landing-nav" id="hkLandingNav">
     <div class="hk-landing-nav-inner">
-        <a href="/" class="d-flex align-items-center gap-2">
-            <img src="/assets/brand/logo-fa-light.svg" data-brand-logo alt="لوگوی سامانه هم‌خوان" style="height:40px;" />
+        <a href="/" class="hk-landing-header-logo" id="hkLandingHeaderLogo" aria-label="صفحه اصلی هم‌خوان">
+            <img src="/assets/brand/logo-fa-light.svg" data-brand-logo="auto" alt="لوگوی سامانه هم‌خوان" />
         </a>
         <nav class="d-flex align-items-center gap-3 hk-landing-nav-links">
-            <a href="#features" class="fw-bold text-secondary">قابلیت‌ها</a>
-            <a href="#collaboration" class="fw-bold text-secondary">مطالعه مشارکتی</a>
-            <a href="#privacy" class="fw-bold text-secondary">امنیت و حریم خصوصی</a>
+            <a href="#features" class="fw-bold text-secondary" data-i18n="landing_nav_features">امکانات</a>
+            <a href="#collaboration" class="fw-bold text-secondary" data-i18n="landing_nav_workflow">مطالعه مشارکتی</a>
+            <a href="#privacy" class="fw-bold text-secondary" data-i18n="landing_nav_privacy">امنیت و حریم خصوصی</a>
         </nav>
-        <div class="d-flex align-items-center gap-2">
-            <div class="hk-theme-switcher" data-theme-switcher>
-                <button type="button" class="hk-theme-btn" data-set-theme="light">روشن</button>
-                <button type="button" class="hk-theme-btn" data-set-theme="dark">تیره</button>
-                <button type="button" class="hk-theme-btn" data-set-theme="system">سیستم</button>
+        <div class="hk-landing-nav-actions">
+            <div class="hk-lang-switcher" aria-label="تغییر زبان">
+                <button type="button" class="hk-lang-btn" data-set-lang="fa">FA</button>
+                <button type="button" class="hk-lang-btn" data-set-lang="en">EN</button>
             </div>
-            <a href="/Account/Login" class="hk-btn hk-btn-secondary hk-btn-sm">ورود</a>
-            <a href="/Account/Register" class="hk-btn hk-btn-primary hk-btn-sm">ثبت‌نام رایگان</a>
+            <div class="hk-theme-switcher" data-theme-switcher>
+                <button type="button" class="hk-theme-btn" data-set-theme="light">☀ <span class="lbl" data-i18n="theme_light">روشن</span></button>
+                <button type="button" class="hk-theme-btn" data-set-theme="dark">☾ <span class="lbl" data-i18n="theme_dark">تیره</span></button>
+                <button type="button" class="hk-theme-btn" data-set-theme="system">⚙ <span class="lbl" data-i18n="theme_system">سیستم</span></button>
+            </div>
+            <a href="/Account/Login" class="hk-btn hk-btn-secondary hk-btn-sm" data-i18n="btn_login">ورود</a>
+            <a href="/Account/Register" class="hk-btn hk-btn-primary hk-btn-sm" data-i18n="btn_register">ثبت‌نام رایگان</a>
         </div>
     </div>
 </header>
 
 <section class="hk-hero">
+    <div class="hk-hero-brand-stage" id="hkHeroLogoSentinel">
+        <div class="hk-hero-brand-logo-wrap" id="hkHeroBrandLogo">
+            <img src="/assets/brand/logo-fa-dark.svg" data-brand-logo="dark" alt="لوگوی رسمی سامانه هم‌خوان" class="hk-hero-brand-img" />
+        </div>
+    </div>
     <div class="hk-hero-inner">
         <div>
-            <span class="hk-hero-pill">بستر مطالعه مشارکتی مقالات علمی | HAMKHAN</span>
-            <h1>از مطالعه پراکنده تا کتابخانه پژوهشی منظم و هم‌اندیشی امن</h1>
-            <p>
-                سامانه <strong>هم‌خوان</strong> به دانشجویان و پژوهشگران کمک می‌کند مقالات علمی را با یکتایی شناسه DOI سازمان‌دهی کنند، وضعیت مطالعه شخصی خود را پیگیری نمایند، خلاصه‌های ساختاری و یادداشت‌های کاملاً محرمانه بنویسند و مقاله را با پنج مجوز دقیق و مستقل با استاد یا هم‌تیمی‌ها به اشتراک بگذارند.
+            <span class="hk-hero-pill" data-i18n="landing_hero_badge">پلتفرم تخصصی پژوهشگران و تیم‌های علمی</span>
+            <h1 data-i18n="landing_hero_title">مطالعه مقالات علمی، از کتابخانه شخصی تا هم‌اندیشی کنترل‌شده</h1>
+            <p data-i18n="landing_hero_desc">
+                هم‌خوان به پژوهشگران کمک می‌کند مقالات علمی را سازمان‌دهی کنند، خلاصه‌های ساختاری بنویسند، یادداشت‌های کاملاً شخصی نگه دارند و با مجوزهای دقیق پنج‌گانه، روی مقالات با استاد راهنما و هم‌تیمی‌ها تعامل علمی داشته باشند.
             </p>
             <div class="d-flex flex-wrap gap-2">
-                <a href="/Account/Register" class="hk-btn hk-btn-primary" style="padding:0.75rem 1.45rem; font-size:0.98rem;">شروع مطالعه با هم‌خوان</a>
-                <a href="/Account/Login" class="hk-btn hk-btn-outline" style="color:#EAF2F6; border-color:rgba(234,242,246,0.45); padding:0.75rem 1.3rem;">ورود آزمایشی (پژوهشگر / ادمین)</a>
+                <a href="/Account/Register" class="hk-btn hk-btn-primary" style="padding:0.75rem 1.45rem; font-size:0.98rem;" data-i18n="landing_cta_start">شروع رایگان به‌عنوان پژوهشگر</a>
+                <a href="/Account/Login" class="hk-btn hk-btn-outline" style="color:#EEF6FA; border-color:rgba(238,246,250,0.45); padding:0.75rem 1.3rem;" data-i18n="landing_cta_login">ورود به فضای کاری</a>
             </div>
-            <div class="d-flex flex-wrap gap-4 mt-4" style="font-size:0.86rem; color:#CBD5E1;">
-                <div><strong style="color:#69D1D2; font-size:1.1rem;">۵ مجوز مستقل</strong><br />اشتراک‌گذاری Opt-In</div>
-                <div><strong style="color:#69D1D2; font-size:1.1rem;">۱۰۰٪ محرمانه</strong><br />یادداشت‌های شخصی</div>
-                <div><strong style="color:#69D1D2; font-size:1.1rem;">ارزیابی ۳معیاره</strong><br />و نظر بخش‌محور</div>
+            <div class="hk-hero-metrics">
+                <div><strong style="color:#2DD4BF; font-size:1.1rem;">۵ مجوز مستقل</strong><br />اشتراک‌گذاری انتخابی</div>
+                <div><strong style="color:#38BDF8; font-size:1.1rem;">۱۰۰٪ محرمانه</strong><br />یادداشت‌های شخصی</div>
+                <div><strong style="color:#2DD4BF; font-size:1.1rem;">ارزیابی ۳معیاره</strong><br />و نظر بخش‌محور</div>
             </div>
         </div>
         <div>
@@ -54,13 +64,13 @@
     <div class="hk-section-head">
         <span class="hk-badge badge-teal mb-2">قابلیت‌های کلیدی سامانه</span>
         <h2 style="font-size:1.75rem; font-weight:800; margin:0 0 0.5rem;">همه‌چیز برای مدیریت حرفه‌ای مطالعه دانشگاهی</h2>
-        <p class="text-muted">طراحی‌شده مطابق معماری لایه‌ای ASP.NET Core MVC و مدل داده ۱۱ موجودیتی هم‌خوان</p>
+        <p class="text-muted">ابزارهای یکپارچه برای سازمان‌دهی مقالات، خلاصه‌نویسی ساختاری و همکاری پژوهشی</p>
     </div>
     <div class="hk-grid-3">
         <article class="hk-card">
             <span class="hk-badge badge-to-read mb-2">کتابخانه و کاوش</span>
             <h3 class="hk-card-title mb-2">تفکیک مقاله مرجع از کتابخانه شخصی</h3>
-            <p class="text-secondary mb-0">جلوگیری از ثبت تکراری مقالات دارای DOI و هشدار هوشمند تشابه برای مقالات بدون DOI، همراه با وضعیت مطالعه مستقل برای هر کاربر.</p>
+            <p class="text-secondary mb-0">جلوگیری از ثبت تکراری مقالات دارای شناسه DOI و هشدار هوشمند تشابه برای مقالات بدون DOI، همراه با وضعیت مطالعه مستقل برای هر کاربر.</p>
         </article>
         <article class="hk-card">
             <span class="hk-badge badge-in-progress mb-2">فضای کار مطالعه</span>
@@ -69,7 +79,7 @@
         </article>
         <article class="hk-card">
             <span class="hk-badge badge-completed mb-2">پایش و گزارش</span>
-            <h3 class="hk-card-title mb-2">داشبورد پژوهشگر و ۵ گزارش تحلیلی ادمین</h3>
+            <h3 class="hk-card-title mb-2">داشبورد پژوهشگر و گزارش‌های تحلیلی</h3>
             <p class="text-secondary mb-0">پایش درصد تکمیل مطالعه، قیف وضعیت مطالعه، الگوی مجوزهای اشتراک‌گذاری و شاخص کیفیت روش‌شناسی مقالات.</p>
         </article>
     </div>
@@ -81,7 +91,7 @@
             <span class="hk-badge badge-teal mb-2">مطالعه مشارکتی کنترل‌شده</span>
             <h3 style="font-size:1.25rem; font-weight:800; margin:0 0 0.75rem;">هم‌اندیشی با استاد و هم‌کلاسی‌ها بدون از دست دادن کنترل</h3>
             <p class="text-secondary">
-                در هم‌خوان، هنگام اشتراک‌گذاری یک مقاله از کتابخانه شخصی، به‌صورت پیش‌فرض تنها مجوز <strong>مشاهده فراداده (CanViewMetadata)</strong> فعال است و چهار مجوز فایل مقاله، خلاصه، ثبت نظر و مشاهده پیشرفت مطالعه با انتخاب آگاهانه شما فعال می‌شوند (قانون BR-10).
+                در هم‌خوان، هنگام اشتراک‌گذاری یک مقاله از کتابخانه شخصی، به‌صورت پیش‌فرض تنها مجوز <strong>مشاهده فراداده مقاله</strong> فعال است و چهار مجوز فایل مقاله، خلاصه، ثبت نظر و مشاهده پیشرفت مطالعه با انتخاب آگاهانه شما فعال می‌شوند.
             </p>
             <p class="text-secondary mb-0">
                 گیرندگان دارای مجوز می‌توانند علاوه بر نظر کلی، روی <strong>بخش و صفحه مشخصی از مقاله</strong> نظر ثبت کنند و فرم ارزیابی سه‌معیاره (ارتباط، وضوح، روش‌شناسی) را تکمیل نمایند.
@@ -91,24 +101,24 @@
             <span class="hk-badge badge-private mb-2">امنیت و حریم خصوصی</span>
             <h3 style="font-size:1.25rem; font-weight:800; margin:0 0 0.75rem;">یادداشت‌های شخصی شما همیشه محرمانه می‌مانند</h3>
             <p class="text-secondary">
-                حتی زمانی که مقاله و خلاصه خود را با دیگران به اشتراک می‌گذارید، یادداشت‌های شخصی شما تحت هیچ شرایطی در کارتابل گیرندگان یا پنل مدیریت نمایش داده نمی‌شوند (قانون BR-09).
+                حتی زمانی که مقاله و خلاصه خود را با دیگران به اشتراک می‌گذارید، یادداشت‌های شخصی شما تحت هیچ شرایطی در کارتابل گیرندگان یا پنل مدیریت نمایش داده نمی‌شوند.
             </p>
             <p class="text-secondary mb-0">
-                با لغو اشتراک در هر لحظه، دسترسی گیرنده فوراً قطع می‌شود اما تاریخچه نظرات علمی ثبت‌شده پیشین برای صاحب مدخل و نویسنده نظر به صورت فقط‌خواندنی محفوظ می‌ماند (قانون BR-14).
+                با لغو اشتراک در هر لحظه، دسترسی گیرنده فوراً قطع می‌شود اما تاریخچه نظرات علمی ثبت‌شده پیشین برای صاحب مدخل و نویسنده نظر به صورت فقط‌خواندنی محفوظ می‌ماند.
             </p>
         </div>
     </div>
 </section>
 
 <section class="hk-section" style="padding-top:0; text-align:center;">
-    <div class="hk-card" style="background:linear-gradient(135deg, #101B2D, #0F5961); color:#EAF2F6; padding:2.5rem 1.5rem;">
-        <h2 style="margin:0 0 0.75rem; font-weight:800;">آماده تجربه نسخه تعاملی فاز دوم هم‌خوان هستید؟</h2>
+    <div class="hk-card hk-landing-cta-card">
+        <h2 style="margin:0 0 0.75rem; font-weight:800;">آماده تجربه نسخه تعاملی هم‌خوان هستید؟</h2>
         <p style="color:#CBD5E1; max-width:620px; margin:0 auto 1.5rem;">
-            با یک کلیک به‌عنوان پژوهشگر یا مدیر سامانه وارد شوید و هر ۱۷ صفحه و تعاملات واقعی سمت کاربر را بر پایه داده‌های نمونه JSON بررسی کنید.
+            با یک کلیک به‌عنوان پژوهشگر یا مدیر سامانه وارد شوید و فضای مطالعه، اشتراک‌گذاری هوشمند و گزارش‌های تحلیلی را به‌صورت زنده بررسی کنید.
         </p>
         <div class="d-flex justify-content-center gap-2 flex-wrap">
-            <a href="/Account/Login" class="hk-btn hk-btn-primary" style="background:#69D1D2; color:#101B2D; font-weight:800;">ورود به سامانه</a>
-            <a href="/Account/Register" class="hk-btn hk-btn-outline" style="color:#EAF2F6; border-color:rgba(234,242,246,0.45);">ایجاد حساب پژوهشگر</a>
+            <a href="/Account/Login" class="hk-btn hk-btn-primary" style="background:#2DD4BF; color:#0C1829; font-weight:800;" data-i18n="btn_login">ورود به سامانه</a>
+            <a href="/Account/Register" class="hk-btn hk-btn-outline" style="color:#EEF6FA; border-color:rgba(238,246,250,0.45);" data-i18n="btn_register">ایجاد حساب پژوهشگر</a>
         </div>
     </div>
 </section>
