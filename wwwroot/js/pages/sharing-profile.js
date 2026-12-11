@@ -397,10 +397,8 @@ function initProfile(user) {
         window.HamkhanNotifications?.push({
             userId: user.userId,
             type: 'system',
-            titleFa: 'رمز عبور حساب تغییر یافت',
-            titleEn: 'Account password updated',
-            bodyFa: 'رمز عبور حساب کاربری شما در محیط دمو با موفقیت به‌روزرسانی شد.',
-            bodyEn: 'Your demo account password has been updated successfully.',
+            title: 'رمز عبور حساب تغییر یافت',
+            body: 'رمز عبور حساب کاربری شما با موفقیت به‌روزرسانی شد.',
             href: '/Profile'
         });
         HamkhanUI.showToast('رمز عبور با موفقیت تغییر یافت و ذخیره شد.', 'success');

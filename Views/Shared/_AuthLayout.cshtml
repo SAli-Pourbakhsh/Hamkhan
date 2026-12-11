@@ -19,9 +19,6 @@
         (function () {
             var savedTheme = localStorage.getItem('hamkhan_theme') || 'system';
             document.documentElement.setAttribute('data-theme', savedTheme);
-            var savedLang = localStorage.getItem('hamkhan_lang') === 'en' ? 'en' : 'fa';
-            document.documentElement.setAttribute('lang', savedLang);
-            document.documentElement.setAttribute('dir', savedLang === 'en' ? 'ltr' : 'rtl');
         })();
     </script>
 </head>
@@ -55,16 +52,12 @@
                     </a>
                 </div>
                 <div class="hk-auth-topbar">
-                    <a href="/" class="hk-btn hk-btn-secondary hk-btn-sm" data-i18n="btn_back_home">بازگشت به صفحه اصلی</a>
+                    <a href="/" class="hk-btn hk-btn-secondary hk-btn-sm">بازگشت به صفحه اصلی</a>
                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <div class="hk-lang-switcher" aria-label="تغییر زبان">
-                            <button type="button" class="hk-lang-btn" data-set-lang="fa">FA</button>
-                            <button type="button" class="hk-lang-btn" data-set-lang="en">EN</button>
-                        </div>
                         <div class="hk-theme-switcher" data-theme-switcher aria-label="تغییر تم">
-                            <button type="button" class="hk-theme-btn" data-set-theme="light" title="حالت روشن">☀ <span class="lbl" data-i18n="theme_light">روشن</span></button>
-                            <button type="button" class="hk-theme-btn" data-set-theme="dark" title="حالت تیره">☾ <span class="lbl" data-i18n="theme_dark">تیره</span></button>
-                            <button type="button" class="hk-theme-btn" data-set-theme="system" title="مطابق سیستم">⚙ <span class="lbl" data-i18n="theme_system">سیستم</span></button>
+                            <button type="button" class="hk-theme-btn" data-set-theme="light" title="حالت روشن">☀ <span class="lbl">روشن</span></button>
+                            <button type="button" class="hk-theme-btn" data-set-theme="dark" title="حالت تیره">☾ <span class="lbl">تیره</span></button>
+                            <button type="button" class="hk-theme-btn" data-set-theme="system" title="مطابق سیستم">⚙ <span class="lbl">سیستم</span></button>
                         </div>
                     </div>
                 </div>
@@ -76,7 +69,6 @@
     @await Html.PartialAsync("_ToastContainer")
 
     <script src="/js/theme.js"></script>
-    <script src="/js/i18n.js"></script>
     <script src="/js/components/ui-controls.js"></script>
     <script src="/js/validation.js"></script>
     <script src="/js/services/mock-data-service.js"></script>

@@ -10,16 +10,12 @@
         const roleBadge = document.getElementById('hkHeaderRoleBadge');
 
         if (user) {
-            const displayName = window.HamkhanI18n ? HamkhanI18n.formatUserName(user) : user.fullName;
-            const roleLabel = window.HamkhanI18n ? HamkhanI18n.formatRole(user.role) : (user.role === 'Administrator' ? 'مدیر سامانه' : 'پژوهشگر');
-            const wsLabel = window.HamkhanI18n
-                ? HamkhanI18n.t(user.role === 'Administrator' ? 'workspace_admin' : 'workspace_researcher')
-                : (user.role === 'Administrator' ? 'پنل مدیریت سامانه هم‌خوان' : 'فضای کاری پژوهشگر هم‌خوان');
-
+            const displayName = user.fullName || 'مهمان';
+            const isAdmin = user.role === 'Administrator';
             if (nameEl) nameEl.textContent = displayName;
-            if (roleEl) roleEl.textContent = roleLabel;
+            if (roleEl) roleEl.textContent = isAdmin ? 'مدیر سامانه' : 'پژوهشگر';
             if (avatarEl) avatarEl.textContent = displayName.trim().charAt(0);
-            if (roleBadge) roleBadge.textContent = wsLabel;
+            if (roleBadge) roleBadge.textContent = isAdmin ? 'پنل مدیریت سامانه هم‌خوان' : 'فضای کاری پژوهشگر هم‌خوان';
         }
 
         if (ctxTitle && document.title) {
@@ -36,7 +32,6 @@
         });
 
         updateHeaderUser(user);
-        document.addEventListener('hamkhan:langchange', () => updateHeaderUser(user));
 
         // Initialize interactive Notification Center
         if (window.HamkhanNotifications && user) {

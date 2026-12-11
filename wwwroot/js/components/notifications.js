@@ -1,5 +1,5 @@
 /**
- * HAMKHAN Interactive Notification Center
+ * HAMKHAN Interactive Notification Center (Persian)
  * Persisted in localStorage with unread badge, mark-as-read, mark-all-read, and live triggers.
  */
 (function () {
@@ -11,10 +11,8 @@
                 id: 'n-101',
                 userId: 1,
                 type: 'comment',
-                titleFa: 'نظر علمی جدید از رضا حسینی',
-                titleEn: 'New comment from Reza Hosseini',
-                bodyFa: 'رضا حسینی روی مقاله «Attention Is All You Need» در بخش معماری انکودر نظر ثبت کرد.',
-                bodyEn: 'Reza Hosseini commented on "Attention Is All You Need" in the Encoder Architecture section.',
+                title: 'نظر علمی جدید از رضا حسینی',
+                body: 'رضا حسینی روی مقاله «توجه تمام چیزی است که نیاز دارید» در بخش معماری انکودر نظر ثبت کرد.',
                 href: '/Sharing/Feedback',
                 createdAt: '2026-11-20T14:30:00Z',
                 isRead: false
@@ -23,10 +21,8 @@
                 id: 'n-102',
                 userId: 1,
                 type: 'review',
-                titleFa: 'ارزیابی سه‌معیاره ثبت شد',
-                titleEn: '3-Criteria Review Submitted',
-                bodyFa: 'مهدی نادری ارزیابی علمی مقاله اشتراکی شما را با میانگین ۴.۶۷ ثبت کرد.',
-                bodyEn: 'Dr. Atieh Naderi submitted a scientific review with a 4.67 average score.',
+                title: 'ارزیابی سه‌معیاره ثبت شد',
+                body: 'مهدی نادری ارزیابی علمی مقاله اشتراکی شما را با میانگین ۴.۶۷ ثبت کرد.',
                 href: '/Sharing/Feedback',
                 createdAt: '2026-11-19T10:15:00Z',
                 isRead: false
@@ -35,10 +31,8 @@
                 id: 'n-103',
                 userId: 1,
                 type: 'share',
-                titleFa: 'اشتراک‌گذاری جدید با شما',
-                titleEn: 'New Article Shared With You',
-                bodyFa: 'رضا حسینی مقاله «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks» را با شما به اشتراک گذاشت.',
-                bodyEn: 'Reza Hosseini shared "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" with you.',
+                title: 'اشتراک‌گذاری جدید با شما',
+                body: 'رضا حسینی مقاله «کنترل دسترسی مبتنی بر منبع در برنامه‌های وب چندکاربره» را با شما به اشتراک گذاشت.',
                 href: '/Sharing/SharedWithMe',
                 createdAt: '2026-11-18T16:45:00Z',
                 isRead: true
@@ -47,10 +41,8 @@
                 id: 'n-201',
                 userId: 3,
                 type: 'share',
-                titleFa: 'اشتراک‌گذاری جدید از امیررضا کاظمی',
-                titleEn: 'New Share from Amirreza Kazemi',
-                bodyFa: 'امیررضا کاظمی مقاله «Attention Is All You Need» را با مجوز مشاهده خلاصه و ثبت نظر با شما به اشتراک گذاشت.',
-                bodyEn: 'Amirreza Kazemi shared "Attention Is All You Need" with summary and commenting access.',
+                title: 'اشتراک‌گذاری جدید از امیررضا کاظمی',
+                body: 'امیررضا کاظمی مقاله «توجه تمام چیزی است که نیاز دارید» را با مجوز مشاهده خلاصه و ثبت نظر با شما به اشتراک گذاشت.',
                 href: '/Sharing/SharedWithMe',
                 createdAt: '2026-11-20T11:20:00Z',
                 isRead: false
@@ -59,10 +51,8 @@
                 id: 'n-301',
                 userId: 2,
                 type: 'system',
-                titleFa: 'گزارش هفتگی سامانه آماده است',
-                titleEn: 'Weekly Platform Report Ready',
-                bodyFa: 'آمار تجمیعی ۱۶ مقاله مرجع و تعاملات علمی هفته جاری در بخش گزارش‌های تحلیلی به‌روزرسانی شد.',
-                bodyEn: 'Aggregated stats for 16 reference articles and weekly interactions are now updated in Reports.',
+                title: 'گزارش هفتگی سامانه آماده است',
+                body: 'آمار تجمیعی ۱۶ مقاله مرجع و تعاملات علمی هفته جاری در بخش گزارش‌های تحلیلی به‌روزرسانی شد.',
                 href: '/Admin/Reports',
                 createdAt: '2026-11-20T08:00:00Z',
                 isRead: false
@@ -101,16 +91,14 @@
             .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     }
 
-    function push({ userId, type = 'system', titleFa, titleEn, bodyFa, bodyEn, href = '#' }) {
+    function push({ userId, type = 'system', title, body, href = '#' }) {
         const list = loadAll();
         list.unshift({
             id: 'n-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
             userId: Number(userId),
             type,
-            titleFa: titleFa || titleEn || 'اعلان جدید',
-            titleEn: titleEn || titleFa || 'New Notification',
-            bodyFa: bodyFa || bodyEn || '',
-            bodyEn: bodyEn || bodyFa || '',
+            title: title || 'اعلان جدید',
+            body: body || '',
             href,
             createdAt: new Date().toISOString(),
             isRead: false
@@ -146,35 +134,33 @@
         const countLbl = document.getElementById('hkNotifCountLabel');
         if (!badge || !listEl || !currentUser) return;
 
-        const lang = window.HamkhanI18n ? HamkhanI18n.getLang() : 'fa';
         const items = getForUser(currentUser.userId);
         const unread = items.filter(n => !n.isRead).length;
+        const toFa = window.HamkhanUI ? HamkhanUI.toPersianDigits : (s => String(s));
 
         if (unread > 0) {
-            badge.textContent = lang === 'fa' && window.HamkhanUI ? HamkhanUI.toPersianDigits(unread) : String(unread);
+            badge.textContent = toFa(unread);
             badge.classList.remove('d-none');
         } else {
             badge.classList.add('d-none');
         }
 
         if (countLbl) {
-            const unreadStr = lang === 'fa' && window.HamkhanUI ? HamkhanUI.toPersianDigits(unread) : String(unread);
-            countLbl.textContent = `${unreadStr} ${window.HamkhanI18n ? HamkhanI18n.t('notif_unread_suffix') : 'خوانده‌نشده'}`;
+            countLbl.textContent = `${toFa(unread)} خوانده‌نشده`;
         }
 
         if (!items.length) {
-            listEl.innerHTML = `<div class="hk-notif-empty">${window.HamkhanI18n ? HamkhanI18n.t('notif_empty') : 'اعلان جدیدی وجود ندارد.'}</div>`;
+            listEl.innerHTML = '<div class="hk-notif-empty">اعلان جدیدی وجود ندارد.</div>';
             return;
         }
 
+        const esc = window.HamkhanUI ? HamkhanUI.escapeHtml : (s => s);
         listEl.innerHTML = items.slice(0, 8).map(n => {
-            const title = lang === 'en' ? n.titleEn : n.titleFa;
-            const body = lang === 'en' ? n.bodyEn : n.bodyFa;
-            const esc = window.HamkhanUI ? HamkhanUI.escapeHtml : (s => s);
+            const title = n.title || n.titleFa || 'اعلان جدید';
+            const body = n.body || n.bodyFa || '';
             const dateStr = (() => {
                 try {
-                    const d = new Date(n.createdAt);
-                    return d.toLocaleDateString(lang === 'en' ? 'en-US' : 'fa-IR', { month: 'short', day: 'numeric' });
+                    return new Date(n.createdAt).toLocaleDateString('fa-IR', { month: 'short', day: 'numeric' });
                 } catch (e) { return ''; }
             })();
             return `
@@ -232,8 +218,6 @@
         markAllBtn?.addEventListener('click', () => {
             if (currentUser) markAllRead(currentUser.userId);
         });
-
-        document.addEventListener('hamkhan:langchange', render);
     }
 
     window.HamkhanNotifications = { init, push, markRead, markAllRead, getForUser, reset, render };

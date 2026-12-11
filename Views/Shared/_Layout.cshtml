@@ -20,9 +20,6 @@
         (function () {
             var savedTheme = localStorage.getItem('hamkhan_theme') || 'system';
             document.documentElement.setAttribute('data-theme', savedTheme);
-            var savedLang = localStorage.getItem('hamkhan_lang') === 'en' ? 'en' : 'fa';
-            document.documentElement.setAttribute('lang', savedLang);
-            document.documentElement.setAttribute('dir', savedLang === 'en' ? 'ltr' : 'rtl');
         })();
     </script>
 </head>
@@ -54,19 +51,18 @@
     <div class="hk-modal-backdrop" id="hkConfirmModal" role="dialog" aria-modal="true" aria-labelledby="hkConfirmTitle">
         <div class="hk-modal">
             <div class="hk-card-header">
-                <h3 class="hk-card-title" id="hkConfirmTitle" data-i18n="confirm_title">تأیید عملیات</h3>
+                <h3 class="hk-card-title" id="hkConfirmTitle">تأیید عملیات</h3>
                 <button type="button" class="hk-icon-btn" id="hkConfirmClose" aria-label="بستن">✕</button>
             </div>
             <p id="hkConfirmMessage" class="text-secondary mb-4"></p>
             <div class="d-flex justify-content-between gap-2">
-                <button type="button" class="hk-btn hk-btn-secondary" id="hkConfirmCancel" data-i18n="confirm_cancel">انصراف</button>
-                <button type="button" class="hk-btn hk-btn-danger" id="hkConfirmOk" data-i18n="confirm_ok">تأیید و ادامه</button>
+                <button type="button" class="hk-btn hk-btn-secondary" id="hkConfirmCancel">انصراف</button>
+                <button type="button" class="hk-btn hk-btn-danger" id="hkConfirmOk">تأیید و ادامه</button>
             </div>
         </div>
     </div>
 
     <script src="/js/theme.js"></script>
-    <script src="/js/i18n.js"></script>
     <script src="/js/components/ui-controls.js"></script>
     <script src="/js/components/notifications.js"></script>
     <script src="/js/components/charts.js"></script>

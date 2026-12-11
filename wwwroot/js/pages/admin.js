@@ -126,6 +126,91 @@ function initAdminCategories() {
     const form = document.getElementById('acForm');
     const cancelBtn = document.getElementById('acCancelBtn');
 
+    // Safe Permanent Delete Modal elements
+    const delModal = document.getElementById('acDeleteModal');
+    const delSummary = document.getElementById('acDeleteSummary');
+    const delDepsBox = document.getElementById('acDeleteDepsBox');
+    const delDepsAlert = document.getElementById('acDeleteDepsAlert');
+    const repWrap = document.getElementById('acReplacementWrap');
+    const repSelect = document.getElementById('acReplacementSelect');
+    const noRepAlert = document.getElementById('acNoReplacementAlert');
+    const delConfirmBtn = document.getElementById('acDeleteConfirmBtn');
+    const delCancelBtn = document.getElementById('acDeleteCancelBtn');
+    const delCloseBtn = document.getElementById('acDeleteCloseBtn');
+    let pendingDeleteId = null;
+
+    function closeDeleteModal() {
+        pendingDeleteId = null;
+        delModal?.classList.remove('show');
+    }
+
+    function openDeleteModal(catId) {
+        const allCats = MockDataService.getCategories();
+        const cat = allCats.find(x => x.categoryId === Number(catId));
+        if (!cat) return;
+
+        pendingDeleteId = cat.categoryId;
+        const artCount = MockDataService.getCategoryArticleCount(cat.categoryId);
+        const replacements = allCats.filter(x => x.categoryId !== cat.categoryId);
+
+        if (artCount === 0) {
+            delSummary.innerHTML = `آیا از حذف دائمی دسته‌بندی <strong>«${HamkhanUI.escapeHtml(cat.name)}»</strong> اطمینان دارید؟ هیچ مقاله‌ای به این دسته‌بندی متصل نیست و این عملیات قابل بازگشت نخواهد بود.`;
+            delDepsBox.classList.add('d-none');
+            delConfirmBtn.disabled = false;
+            delConfirmBtn.textContent = 'تأیید و حذف دائمی';
+        } else {
+            delSummary.innerHTML = `دسته‌بندی <strong>«${HamkhanUI.escapeHtml(cat.name)}»</strong> دارای مقاله وابسته است و امکان حذف مستقیم بدون تعیین تکلیف مقالات وجود ندارد.`;
+            delDepsBox.classList.remove('d-none');
+            delDepsAlert.innerHTML = `تعداد <strong>${HamkhanUI.toPersianDigits(artCount)} مقاله</strong> به دسته‌بندی «${HamkhanUI.escapeHtml(cat.name)}» متصل است.`;
+
+            if (replacements.length > 0) {
+                repWrap.classList.remove('d-none');
+                noRepAlert.classList.add('d-none');
+                repSelect.innerHTML = replacements.map(r =>
+                    `<option value="${r.categoryId}">${HamkhanUI.escapeHtml(r.name)}${r.isActive ? '' : ' (غیرفعال)'}</option>`
+                ).join('');
+                delConfirmBtn.disabled = false;
+                delConfirmBtn.textContent = 'انتقال مقالات و حذف دائمی';
+            } else {
+                repWrap.classList.add('d-none');
+                noRepAlert.classList.remove('d-none');
+                repSelect.innerHTML = '';
+                delConfirmBtn.disabled = true;
+                delConfirmBtn.textContent = 'ابتدا دسته‌بندی جدید بسازید';
+            }
+        }
+
+        delModal?.classList.add('show');
+    }
+
+    delCloseBtn?.addEventListener('click', closeDeleteModal);
+    delCancelBtn?.addEventListener('click', closeDeleteModal);
+    delModal?.addEventListener('click', (e) => { if (e.target === delModal) closeDeleteModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && delModal?.classList.contains('show')) closeDeleteModal(); });
+
+    delConfirmBtn?.addEventListener('click', () => {
+        if (!pendingDeleteId) return;
+        const repVal = repSelect && !repWrap.classList.contains('d-none') ? Number(repSelect.value) : null;
+        const res = MockDataService.deleteCategory(pendingDeleteId, repVal);
+        if (!res.ok) {
+            HamkhanUI.showToast(res.error, 'error');
+            return;
+        }
+        if (Number(document.getElementById('acId').value) === pendingDeleteId) {
+            resetForm();
+        }
+        closeDeleteModal();
+        render();
+        if (res.movedCount > 0) {
+            HamkhanUI.showToast(
+                `دسته‌بندی «${res.deletedName}» حذف شد و ${HamkhanUI.toPersianDigits(res.movedCount)} مقاله به «${res.replacementName}» منتقل گردید.`,
+                'success'
+            );
+        } else {
+            HamkhanUI.showToast(`دسته‌بندی «${res.deletedName}» به‌صورت دائمی حذف شد.`, 'success');
+        }
+    });
+
     function resetForm() {
         document.getElementById('acId').value = '';
         document.getElementById('acName').value = '';
@@ -149,9 +234,10 @@ function initAdminCategories() {
                 <td>${HamkhanUI.toPersianDigits(artCount)} مقاله</td>
                 <td><span class="hk-badge ${c.isActive ? 'badge-completed' : 'badge-danger'}">${c.isActive ? 'فعال' : 'غیرفعال'}</span></td>
                 <td>
-                    <div class="d-flex gap-1">
+                    <div class="d-flex gap-1 flex-wrap">
                         <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm ac-edit" data-id="${c.categoryId}">ویرایش</button>
-                        <button type="button" class="hk-btn hk-btn-danger hk-btn-sm ac-toggle" data-id="${c.categoryId}">${c.isActive ? 'غیرفعال' : 'فعال'}</button>
+                        <button type="button" class="hk-btn hk-btn-outline hk-btn-sm ac-toggle" data-id="${c.categoryId}">${c.isActive ? 'غیرفعال' : 'فعال'}</button>
+                        <button type="button" class="hk-btn hk-btn-danger hk-btn-sm ac-delete" data-id="${c.categoryId}" aria-label="حذف دسته‌بندی ${HamkhanUI.escapeHtml(c.name)}">حذف</button>
                     </div>
                 </td>
             </tr>`;
@@ -175,6 +261,12 @@ function initAdminCategories() {
                 MockDataService.toggleCategoryActive(btn.getAttribute('data-id'));
                 HamkhanUI.showToast('وضعیت دسته‌بندی تغییر کرد.', 'success');
                 render();
+            });
+        });
+
+        tbody.querySelectorAll('.ac-delete').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openDeleteModal(btn.getAttribute('data-id'));
             });
         });
     }

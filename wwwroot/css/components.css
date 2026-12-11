@@ -571,34 +571,6 @@
    Stage 2 Additions: Language Switcher, Notification Center & Quick Login
    ========================================================================== */
 
-.hk-lang-switcher {
-  display: inline-flex;
-  align-items: center;
-  background: var(--bg-surface-alt);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  padding: 2px;
-  gap: 2px;
-}
-
-.hk-lang-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 0.28rem 0.55rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
-  font-family: var(--font-fa);
-}
-
-.hk-lang-btn.active {
-  background: linear-gradient(135deg, var(--hk-teal), var(--hk-royal));
-  color: #FFFFFF;
-}
-
 /* Notification Center */
 .hk-notif-wrap {
   position: relative;
@@ -627,11 +599,6 @@
   line-height: 1;
 }
 
-[dir="ltr"] .hk-notif-badge {
-  left: auto;
-  right: -5px;
-}
-
 .hk-notif-dropdown {
   position: absolute;
   top: calc(100% + 10px);
@@ -648,11 +615,6 @@
   transform: translateY(-6px);
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
   overflow: hidden;
-}
-
-[dir="ltr"] .hk-notif-dropdown {
-  left: auto;
-  right: 0;
 }
 
 .hk-notif-dropdown.open {

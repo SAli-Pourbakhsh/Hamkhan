@@ -13,19 +13,6 @@ document.addEventListener('hamkhan:ready', () => {
         });
     });
 
-    // Update quick-login display names on language switch
-    function syncQuickLoginNames() {
-        document.querySelectorAll('[data-quick-name]').forEach(el => {
-            const uid = Number(el.getAttribute('data-quick-name'));
-            const u = MockDataService.getUserById(uid);
-            if (u && window.HamkhanI18n) {
-                el.textContent = HamkhanI18n.formatUserName(u);
-            }
-        });
-    }
-    syncQuickLoginNames();
-    document.addEventListener('hamkhan:langchange', syncQuickLoginNames);
-
     // ---- PG-02: Register ----
     const regForm = document.getElementById('registerForm');
     if (regForm) {
@@ -102,7 +89,7 @@ document.addEventListener('hamkhan:ready', () => {
                 HamkhanUI.showToast(res.error, 'error');
                 return;
             }
-            const displayName = window.HamkhanI18n ? HamkhanI18n.formatUserName(res.user) : res.user.fullName;
+            const displayName = res.user.fullName;
             HamkhanUI.showToast(`خوش آمدید، ${displayName}`, 'success');
             setTimeout(() => redirectByRole(res.user), 400);
         });

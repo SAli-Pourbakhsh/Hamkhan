@@ -143,6 +143,70 @@
         return { ok: true, data: clone(cat) };
     }
 
+    function getCategoryArticleCount(categoryId) {
+        const cid = Number(categoryId);
+        return db.articleCategories.filter(ac => ac.categoryId === cid).length;
+    }
+
+    function deleteCategory(categoryId, replacementCategoryId = null) {
+        const cid = Number(categoryId);
+        const catIndex = db.categories.findIndex(c => c.categoryId === cid);
+        if (catIndex === -1) return { ok: false, error: 'دسته‌بندی موردنظر یافت نشد.' };
+
+        const cat = db.categories[catIndex];
+        const linkedRows = db.articleCategories.filter(ac => ac.categoryId === cid);
+        const otherCategories = db.categories.filter(c => c.categoryId !== cid);
+
+        let movedCount = 0;
+        let replacementName = null;
+
+        if (linkedRows.length > 0) {
+            if (otherCategories.length === 0) {
+                return {
+                    ok: false,
+                    code: 'NO_REPLACEMENT_AVAILABLE',
+                    error: 'هیچ دسته‌بندی جایگزینی وجود ندارد. لطفاً ابتدا یک دسته‌بندی جدید ایجاد کنید.'
+                };
+            }
+            const repId = Number(replacementCategoryId);
+            const repCat = otherCategories.find(c => c.categoryId === repId);
+            if (!repCat) {
+                return {
+                    ok: false,
+                    code: 'REPLACEMENT_REQUIRED',
+                    linkedCount: linkedRows.length,
+                    error: 'برای حذف این دسته‌بندی، انتخاب یک دسته‌بندی جایگزین جهت انتقال مقالات وابسته الزامی است.'
+                };
+            }
+            replacementName = repCat.name;
+
+            // Safely reassign linked articles to replacementCategoryId without creating duplicates
+            const updatedRelations = [];
+            const seenPairs = new Set();
+            for (const ac of db.articleCategories) {
+                const targetCatId = ac.categoryId === cid ? repId : ac.categoryId;
+                if (ac.categoryId === cid) movedCount += 1;
+                const pairKey = `${ac.articleId}:${targetCatId}`;
+                if (!seenPairs.has(pairKey)) {
+                    seenPairs.add(pairKey);
+                    updatedRelations.push({ articleId: ac.articleId, categoryId: targetCatId });
+                }
+            }
+            db.articleCategories = updatedRelations;
+        }
+
+        // Permanently remove the category from db.categories
+        db.categories.splice(catIndex, 1);
+        save();
+        return {
+            ok: true,
+            deletedCategoryId: cid,
+            deletedName: cat.name,
+            movedCount,
+            replacementName
+        };
+    }
+
     // ---- Articles & UserArticles ----
     function getArticles() { return clone(db.articles); }
     function getArticleById(articleId) { return db.articles.find(a => a.articleId === Number(articleId)) || null; }
@@ -576,7 +640,7 @@
     window.MockDataService = {
         init, resetDemoData, getDb, exportJson,
         getUsers, getUserById, getUserByEmail, registerUser, updateUserProfile, toggleUserActive,
-        getCategories, getArticleCategories, saveCategory, toggleCategoryActive,
+        getCategories, getArticleCategories, saveCategory, toggleCategoryActive, getCategoryArticleCount, deleteCategory,
         getArticles, getArticleById, findArticleByDoi, saveArticle,
         getUserArticles, getUserArticleById, addToReadingList, updateReadingStatus, removeUserArticle,
         getSummaryByUserArticle, saveSummary, deleteSummary,

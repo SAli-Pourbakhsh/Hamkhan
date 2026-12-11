@@ -11,7 +11,7 @@
             <li>مدیریت دسته‌بندی‌ها</li>
         </ul>
         <h1 class="hk-page-title">مدیریت دسته‌بندی‌های علمی</h1>
-        <p class="hk-page-subtitle">ایجاد، ویرایش و غیرفعال‌سازی دسته‌بندی‌های موضوعی مقالات همراه با تعداد مقالات مرتبط</p>
+        <p class="hk-page-subtitle">ایجاد، ویرایش، فعال/غیرفعال‌سازی و حذف ایمن دسته‌بندی‌های موضوعی مقالات همراه با مدیریت وابستگی‌ها</p>
     </div>
 </div>
 
@@ -27,7 +27,7 @@
                 <input type="text" id="acName" class="hk-input" placeholder="مثال: رایانش ابری و سیستم‌های توزیع‌شده" required />
             </div>
             <div class="hk-form-group">
-                <label class="hk-label" for="acSlug">شناسه انگلیسی (Slug) *</label>
+                <label class="hk-label" for="acSlug">شناسه نشانی (Slug) *</label>
                 <input type="text" id="acSlug" class="hk-input ltr-inline" style="width:100%; text-align:left;" placeholder="cloud-computing" required />
             </div>
             <div class="hk-form-group">
@@ -51,7 +51,7 @@
                 <thead>
                     <tr>
                         <th>نام دسته‌بندی</th>
-                        <th>Slug</th>
+                        <th>شناسه نشانی</th>
                         <th>تعداد مقالات</th>
                         <th>وضعیت</th>
                         <th>عملیات</th>
@@ -61,4 +61,35 @@
             </table>
         </div>
     </section>
+</div>
+
+<!-- Safe Permanent Category Delete Modal -->
+<div class="hk-modal-backdrop" id="acDeleteModal" role="dialog" aria-modal="true" aria-labelledby="acDeleteModalTitle">
+    <div class="hk-modal" style="max-width:480px;">
+        <div class="hk-card-header">
+            <h3 class="hk-card-title" id="acDeleteModalTitle">حذف دائمی دسته‌بندی</h3>
+            <button type="button" class="hk-icon-btn" id="acDeleteCloseBtn" aria-label="بستن">✕</button>
+        </div>
+
+        <p id="acDeleteSummary" class="text-secondary mb-3"></p>
+
+        <div id="acDeleteDepsBox" class="d-none">
+            <div class="hk-alert hk-alert-warning mb-3" id="acDeleteDepsAlert"></div>
+
+            <div id="acReplacementWrap" class="hk-form-group">
+                <label class="hk-label" for="acReplacementSelect">انتخاب دسته‌بندی جایگزین برای انتقال مقالات *</label>
+                <select id="acReplacementSelect" class="hk-select"></select>
+                <span class="hk-field-hint">پیش از حذف نهایی، تمام مقالات وابسته به دسته‌بندی جایگزین منتقل می‌شوند تا هیچ مقاله‌ای بدون دسته‌بندی یا با ارجاع نامعتبر باقی نماند.</span>
+            </div>
+
+            <div id="acNoReplacementAlert" class="hk-alert hk-alert-danger d-none mb-3">
+                در حال حاضر هیچ دسته‌بندی دیگری برای انتقال مقالات وجود ندارد. لطفاً ابتدا از فرم سمت راست یک دسته‌بندی جدید ایجاد کنید و سپس برای حذف این دسته‌بندی اقدام نمایید.
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between gap-2 mt-4">
+            <button type="button" class="hk-btn hk-btn-secondary" id="acDeleteCancelBtn">انصراف</button>
+            <button type="button" class="hk-btn hk-btn-danger" id="acDeleteConfirmBtn">تأیید و حذف دائمی</button>
+        </div>
+    </div>
 </div>

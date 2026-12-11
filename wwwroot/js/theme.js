@@ -19,10 +19,17 @@
             btn.classList.toggle('active', btn.getAttribute('data-set-theme') === theme);
         });
 
-        // Swap light/dark brand logos if marked
-        const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        // Swap Persian light/dark brand logos according to surface & theme
+        const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.querySelectorAll('[data-brand-logo]').forEach(img => {
-            img.src = isDark ? '/assets/brand/logo-fa-dark.svg' : '/assets/brand/logo-fa-light.svg';
+            const modeAttr = img.getAttribute('data-brand-logo');
+            if (modeAttr === 'dark') {
+                img.src = '/assets/brand/logo-fa-dark.svg';
+            } else if (modeAttr === 'light') {
+                img.src = '/assets/brand/logo-fa-light.svg';
+            } else {
+                img.src = isDark ? '/assets/brand/logo-fa-dark.svg' : '/assets/brand/logo-fa-light.svg';
+            }
         });
     }
 
@@ -33,9 +40,11 @@
             if (!btn) return;
             applyTheme(btn.getAttribute('data-set-theme'));
         });
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-            if (getTheme() === 'system') applyTheme('system');
-        });
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                if (getTheme() === 'system') applyTheme('system');
+            });
+        }
     }
 
     window.HamkhanTheme = { getTheme, applyTheme, initTheme };
