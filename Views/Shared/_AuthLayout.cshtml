@@ -49,6 +49,11 @@
 
         <main class="hk-auth-form-panel">
             <div class="hk-auth-form-inner">
+                <div class="hk-auth-mobile-brand">
+                    <a href="/" aria-label="صفحه اصلی هم‌خوان">
+                        <img src="/assets/brand/logo-fa-light.svg" data-brand-logo="auto" alt="لوگوی هم‌خوان" style="height:36px;" />
+                    </a>
+                </div>
                 <div class="hk-auth-topbar">
                     <a href="/" class="hk-btn hk-btn-secondary hk-btn-sm" data-i18n="btn_back_home">بازگشت به صفحه اصلی</a>
                     <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -56,10 +61,10 @@
                             <button type="button" class="hk-lang-btn" data-set-lang="fa">FA</button>
                             <button type="button" class="hk-lang-btn" data-set-lang="en">EN</button>
                         </div>
-                        <div class="hk-theme-switcher" data-theme-switcher>
-                            <button type="button" class="hk-theme-btn" data-set-theme="light" data-i18n="theme_light">روشن</button>
-                            <button type="button" class="hk-theme-btn" data-set-theme="dark" data-i18n="theme_dark">تیره</button>
-                            <button type="button" class="hk-theme-btn" data-set-theme="system" data-i18n="theme_system">سیستم</button>
+                        <div class="hk-theme-switcher" data-theme-switcher aria-label="تغییر تم">
+                            <button type="button" class="hk-theme-btn" data-set-theme="light" title="حالت روشن">☀ <span class="lbl" data-i18n="theme_light">روشن</span></button>
+                            <button type="button" class="hk-theme-btn" data-set-theme="dark" title="حالت تیره">☾ <span class="lbl" data-i18n="theme_dark">تیره</span></button>
+                            <button type="button" class="hk-theme-btn" data-set-theme="system" title="مطابق سیستم">⚙ <span class="lbl" data-i18n="theme_system">سیستم</span></button>
                         </div>
                     </div>
                 </div>

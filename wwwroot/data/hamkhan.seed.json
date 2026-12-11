@@ -13,7 +13,7 @@
     {
       "userId": 2,
       "fullName": "مهدی نادری",
-      "email": "mehdi.naderi@example.com",
+      "email": "admin@example.com",
       "role": "Administrator",
       "academicAffiliation": "دانشگاه صنعتی قم — عضو هیئت علمی مهندسی کامپیوتر",
       "isActive": true,
@@ -22,7 +22,7 @@
     {
       "userId": 3,
       "fullName": "رضا حسینی",
-      "email": "r.hosseini@example.com",
+      "email": "reza.hosseini@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه صنعتی قم — کارشناسی مهندسی کامپیوتر",
       "isActive": true,
@@ -31,7 +31,7 @@
     {
       "userId": 4,
       "fullName": "سارا رضایی‌نژاد",
-      "email": "s.rezaeinejad@ut.ac.ir",
+      "email": "researcher1@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه تهران — پژوهشگاه هوش مصنوعی",
       "isActive": true,
@@ -40,7 +40,7 @@
     {
       "userId": 5,
       "fullName": "امیرحسین مرادی",
-      "email": "a.moradi@sharif.edu",
+      "email": "researcher2@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه صنعتی شریف — آزمایشگاه شبکه‌های کامپیوتری",
       "isActive": true,
@@ -49,7 +49,7 @@
     {
       "userId": 6,
       "fullName": "نیلوفر حیدری",
-      "email": "n.heidari@example.com",
+      "email": "researcher3@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه صنعتی قم — آزمایشگاه داده‌کاوی",
       "isActive": false,

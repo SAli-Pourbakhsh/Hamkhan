@@ -9,9 +9,9 @@
         1: 'Amirreza Kazemi',
         2: 'Dr. Atieh Naderi',
         3: 'Reza Hosseini',
-        4: 'Dr. Maryam Rezaei',
-        5: 'Sara Ahmadi',
-        6: 'Amirhossein Naderi'
+        4: 'Sara Rezaeinejad',
+        5: 'Amirhossein Moradi',
+        6: 'Negin Heidari'
     };
 
     const DICT = {

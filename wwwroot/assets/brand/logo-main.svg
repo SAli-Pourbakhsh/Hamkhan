@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="HAMKHAN هم‌خوان">
+  <defs>
+    <linearGradient id="main_emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14968A"/>
+      <stop offset="100%" stop-color="#0A5C58"/>
+    </linearGradient>
+    <linearGradient id="main_royal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#133378"/>
+    </linearGradient>
+    <linearGradient id="main_bridge" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0F7C75"/>
+      <stop offset="50%" stop-color="#1B55B5"/>
+      <stop offset="100%" stop-color="#1E4ED8"/>
+    </linearGradient>
+    <linearGradient id="main_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC178"/>
+      <stop offset="100%" stop-color="#B89242"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2,2) scale(0.94)">
+    <!-- Left Architectural Pillar (Deep Emerald-Teal) with upper/lower precision chamfers -->
+    <path d="M10 11 C10 8.8 11.8 7 14 7 L21 7 C22.1 7 23 7.9 23 9 L23 26.5 L16 32 L23 37.5 L23 55 C23 56.1 22.1 57 21 57 L14 57 C11.8 57 10 55.2 10 53 Z" fill="url(#main_emerald)"/>
+    <!-- Right Architectural Pillar (Deep Royal Blue) mirrored -->
+    <path d="M54 11 C54 8.8 52.2 7 50 7 L43 7 C41.9 7 41 7.9 41 9 L41 26.5 L48 32 L41 37.5 L41 55 C41 56.1 41.9 57 43 57 L50 57 C52.2 57 54 55.2 54 53 Z" fill="url(#main_royal)"/>
+    <!-- Upper & Lower Convergence Chevrons framing the Negative-Space Diamond -->
+    <path d="M23 23.5 L32 16.5 L41 23.5 L41 29 L32 22 L23 29 Z" fill="url(#main_bridge)" opacity="0.95"/>
+    <path d="M23 40.5 L32 47.5 L41 40.5 L41 35 L32 42 L23 35 Z" fill="url(#main_bridge)" opacity="0.95"/>
+    <!-- Precision Matte-Gold Core Nexus Facet suspended in Negative Space -->
+    <polygon points="32,26.8 37.2,32 32,37.2 26.8,32" fill="url(#main_gold)"/>
+  </g>
+  <text x="72" y="34" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="800" letter-spacing="2.2" fill="#0F172A">HAMKHAN</text>
+  <rect x="72" y="41" width="26" height="2" rx="1" fill="#C9A959"/>
+  <text x="104" y="47" font-family="'Vazirmatn', 'Noto Sans Arabic', Tahoma, sans-serif" font-size="11.5" font-weight="600" fill="#475569">هم‌خوان | RESEARCH NEXUS</text>
+</svg>
