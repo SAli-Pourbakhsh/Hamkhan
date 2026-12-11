@@ -3,10 +3,12 @@
    Tested across 1440px, 1024px, 768px, 390px, and 375px (0px overflow)
    ========================================================================== */
 
-html,
+html {
+  max-width: 100%;
+}
+
 body {
   max-width: 100%;
-  overflow-x: clip;
 }
 
 .hk-shell,
@@ -248,5 +250,100 @@ input[type="file"] {
   }
   .hk-user-box {
     display: none !important;
+  }
+}
+
+/* ---- Stage 2 Final Polish: Mobile Auth Brand & Uncrowded Topbars ---- */
+.hk-auth-mobile-brand {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .hk-auth-mobile-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.85rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hk-auth-topbar {
+    gap: 0.45rem;
+    padding: 0.15rem 0;
+  }
+  .hk-auth-topbar .hk-btn-sm {
+    padding: 0.34rem 0.62rem;
+    font-size: 0.78rem;
+  }
+  .hk-landing-nav-inner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .hk-landing-nav-actions {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+  }
+  .hk-landing-nav-actions .hk-btn-sm {
+    white-space: nowrap;
+    padding: 0.34rem 0.52rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 395px) {
+  .hk-landing-nav-actions .hk-btn-secondary {
+    display: none;
+  }
+}
+
+/* ---- True Root-Cause Overflow Prevention (without breaking window scroll/sticky) ---- */
+.hk-shell,
+.hk-main-wrap,
+.hk-auth-page,
+.hk-auth-form-panel,
+.hk-auth-form-inner,
+.hk-auth-card,
+.hk-article-card {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.hk-card,
+.hk-article-card,
+.hk-card p,
+.hk-card a,
+.hk-card code,
+.hk-page-head,
+.hk-page-title,
+.hk-page-subtitle,
+.hk-badge {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.hk-select {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .hk-shell,
+  .hk-main-wrap,
+  .hk-auth-page {
+    overflow-x: clip;
+  }
+  .hk-page-head .d-flex,
+  .hk-card-header,
+  .hk-form-group .d-flex {
+    flex-wrap: wrap;
+  }
+  .hk-auth-form-panel {
+    padding: 0.75rem 0.65rem;
+  }
+  .hk-auth-card {
+    padding: 1rem 0.9rem;
   }
 }

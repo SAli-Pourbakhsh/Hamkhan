@@ -20,7 +20,6 @@ body {
   color: var(--text-primary);
   line-height: 1.7;
   min-height: 100vh;
-  overflow-x: hidden;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
