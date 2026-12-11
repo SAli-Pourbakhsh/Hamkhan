@@ -124,7 +124,7 @@ function initReadingList(user) {
                         </h3>
                         <div class="text-muted" style="font-size:0.82rem;">${HamkhanUI.escapeHtml((item.article?.authors || []).join('، '))} (${HamkhanUI.toPersianDigits(item.article?.publicationYear)})</div>
                         <div class="mt-2">
-                            <label class="hk-label" style="font-size:0.78rem;">تغییر وضعیت مطالعه (BR-07):</label>
+                            <label class="hk-label" style="font-size:0.78rem;">تغییر وضعیت مطالعه:</label>
                             <select class="hk-select rl-status-select" data-ua-id="${item.userArticleId}">
                                 <option value="TO_READ" ${item.readingStatus === 'TO_READ' ? 'selected' : ''}>در صف مطالعه (TO_READ)</option>
                                 <option value="IN_PROGRESS" ${item.readingStatus === 'IN_PROGRESS' ? 'selected' : ''}>در حال مطالعه (IN_PROGRESS)</option>
@@ -210,7 +210,7 @@ function initArticleExplorer(user) {
     const pagEl = document.getElementById('expPagination');
     const countEl = document.getElementById('expResultCount');
     let currentPage = 1;
-    const PAGE_SIZE = 6;
+    const PAGE_SIZE = 8;
 
     // Populate filter dropdowns
     MockDataService.getCategories().filter(c => c.isActive).forEach(c => {
@@ -467,7 +467,7 @@ function initAddEditArticle(user) {
             const existing = MockDataService.findArticleByDoi(doi, editId);
             if (existing) {
                 doiAlert.className = 'hk-alert hk-alert-danger';
-                doiAlert.innerHTML = `<strong>DOI تکراری شناسایی شد (قانون BR-03):</strong> مقاله «${HamkhanUI.escapeHtml(existing.title)}» قبلاً ثبت شده است. <button type="button" class="hk-btn hk-btn-primary hk-btn-sm" id="aeUseExistingBtn" style="margin-right:8px;">افزودن مقاله موجود به کتابخانه من</button>`;
+                doiAlert.innerHTML = `<strong>این شناسه DOI قبلاً ثبت شده است:</strong> مقاله «${HamkhanUI.escapeHtml(existing.title)}» قبلاً ثبت شده است. <button type="button" class="hk-btn hk-btn-primary hk-btn-sm" id="aeUseExistingBtn" style="margin-right:8px;">افزودن مقاله موجود به کتابخانه من</button>`;
                 document.getElementById('aeUseExistingBtn')?.addEventListener('click', () => {
                     const res = MockDataService.addToReadingList(user.userId, existing.articleId);
                     HamkhanUI.showToast(res.ok ? 'مقاله موجود به کتابخانه شخصی شما اضافه شد.' : res.error, res.ok ? 'success' : 'warning');
@@ -482,7 +482,7 @@ function initAddEditArticle(user) {
             const similar = HamkhanValidation.findSimilarNoDoiArticles(MockDataService.getArticles(), titleInput.value, firstAuthor, yearInput.value, editId);
             if (similar.length > 0) {
                 simAlert.className = 'hk-alert hk-alert-warning';
-                simAlert.innerHTML = `<strong>هشدار تشابه برای مقاله فاقد DOI (قانون BR-04):</strong> مقاله مشابه «${HamkhanUI.escapeHtml(similar[0].title)}» (${HamkhanUI.toPersianDigits(similar[0].publicationYear)}) در سامانه وجود دارد. در صورت اطمینان از متفاوت بودن مقاله، می‌توانید ثبت را ادامه دهید.`;
+                simAlert.innerHTML = `<strong>مقاله مشابه در سامانه یافت شد:</strong> مقاله مشابه «${HamkhanUI.escapeHtml(similar[0].title)}» (${HamkhanUI.toPersianDigits(similar[0].publicationYear)}) در سامانه وجود دارد. در صورت اطمینان از متفاوت بودن مقاله، می‌توانید ثبت را ادامه دهید.`;
             } else {
                 simAlert.className = 'd-none';
             }

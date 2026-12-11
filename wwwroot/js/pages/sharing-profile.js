@@ -74,7 +74,7 @@ function initManageShares(user) {
 
         actEl.querySelectorAll('.sh-revoke-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
-                const ok = await HamkhanUI.confirmAction('لغو اشتراک مقاله', 'با لغو اشتراک، دسترسی گیرنده فوراً قطع می‌شود اما نظرات ثبت‌شده پیشین به صورت فقط‌خواندنی محفوظ می‌مانند (BR-14). ادامه می‌دهید؟');
+                const ok = await HamkhanUI.confirmAction('لغو اشتراک مقاله', 'با لغو اشتراک، دسترسی گیرنده فوراً قطع می‌شود اما نظرات ثبت‌شده پیشین به صورت فقط‌خواندنی محفوظ می‌مانند. ادامه می‌دهید؟');
                 if (!ok) return;
                 const res = MockDataService.revokeShare(btn.getAttribute('data-id'), user.userId);
                 if (res.ok) { HamkhanUI.showToast('اشتراک با موفقیت لغو شد و سابقه نظرات حفظ گردید.', 'success'); render(); }
@@ -205,7 +205,7 @@ function initFeedback(user) {
                 <strong>مقاله:</strong> ${HamkhanUI.escapeHtml(sh.article?.title)} |
                 <strong>صاحب مدخل:</strong> ${HamkhanUI.escapeHtml(sh.owner?.fullName)} |
                 <strong>گیرنده:</strong> ${HamkhanUI.escapeHtml(sh.recipient?.fullName)} |
-                <strong>وضعیت اشتراک:</strong> ${sh.isActive ? 'فعال' : 'لغوشده (نمایش نظرات فقط‌خواندنی طبق BR-14)'}
+                <strong>وضعیت اشتراک:</strong> ${sh.isActive ? 'فعال' : 'لغوشده (تاریخچه نظرات به صورت فقط‌خواندنی محفوظ است)'}
             </div>`;
 
         // Comments
@@ -366,11 +366,44 @@ function initProfile(user) {
 
     document.getElementById('profPwdForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        const oldPwd = document.getElementById('profOldPwd').value;
         const nw = document.getElementById('profNewPwd').value;
-        if (nw.length < 8) { HamkhanUI.showToast('رمز عبور جدید باید حداقل ۸ کاراکتر باشد.', 'error'); return; }
+        const cf = document.getElementById('profConfirmPwd')?.value ?? nw;
+        const alertEl = document.getElementById('profPwdAlert');
+
+        if (nw.length < 8) {
+            if (alertEl) { alertEl.className = 'hk-alert hk-alert-danger'; alertEl.textContent = 'رمز عبور جدید باید حداقل ۸ کاراکتر باشد.'; }
+            HamkhanUI.showToast('رمز عبور جدید باید حداقل ۸ کاراکتر باشد.', 'error');
+            return;
+        }
+        if (nw !== cf) {
+            if (alertEl) { alertEl.className = 'hk-alert hk-alert-danger'; alertEl.textContent = 'رمز عبور جدید و تکرار آن یکسان نیستند.'; }
+            HamkhanUI.showToast('رمز عبور جدید و تکرار آن یکسان نیستند.', 'error');
+            return;
+        }
+        const res = MockAuth.changePassword(user.email, oldPwd, nw);
+        if (!res.ok) {
+            if (alertEl) { alertEl.className = 'hk-alert hk-alert-danger'; alertEl.textContent = res.error; }
+            HamkhanUI.showToast(res.error, 'error');
+            return;
+        }
         document.getElementById('profOldPwd').value = '';
         document.getElementById('profNewPwd').value = '';
-        HamkhanUI.showToast('تغییر رمز عبور به صورت نمایشی در فاز Frontend شبیه‌سازی شد.', 'success');
+        if (document.getElementById('profConfirmPwd')) document.getElementById('profConfirmPwd').value = '';
+        if (alertEl) {
+            alertEl.className = 'hk-alert hk-alert-info';
+            alertEl.textContent = 'رمز عبور شما با موفقیت تغییر یافت. از این پس هنگام ورود باید رمز عبور جدید را وارد کنید.';
+        }
+        window.HamkhanNotifications?.push({
+            userId: user.userId,
+            type: 'system',
+            titleFa: 'رمز عبور حساب تغییر یافت',
+            titleEn: 'Account password updated',
+            bodyFa: 'رمز عبور حساب کاربری شما در محیط دمو با موفقیت به‌روزرسانی شد.',
+            bodyEn: 'Your demo account password has been updated successfully.',
+            href: '/Profile'
+        });
+        HamkhanUI.showToast('رمز عبور با موفقیت تغییر یافت و ذخیره شد.', 'success');
     });
 
     document.getElementById('profExportJsonBtn').addEventListener('click', () => {
@@ -387,6 +420,8 @@ function initProfile(user) {
     document.getElementById('profResetDemoBtn').addEventListener('click', async () => {
         const ok = await HamkhanUI.confirmAction('بازنشانی داده‌های نمونه', 'آیا داده‌های آزمایشی به وضعیت اولیه hamkhan.seed.json بازگردانده شوند؟');
         if (ok) {
+            MockAuth.resetPasswords?.();
+            window.HamkhanNotifications?.reset();
             await MockDataService.resetDemoData(true);
             setTimeout(() => window.location.reload(), 350);
         }

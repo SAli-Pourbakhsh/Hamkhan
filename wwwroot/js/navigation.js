@@ -1,7 +1,32 @@
 /**
- * HAMKHAN Navigation, Active Link Highlighting, Role Guards & Mobile Drawer
+ * HAMKHAN Navigation, Active Link Highlighting, Role Guards, Notifications & Mobile Drawer
  */
 (function () {
+    function updateHeaderUser(user) {
+        const nameEl = document.getElementById('hkHeaderUserName');
+        const roleEl = document.getElementById('hkHeaderUserRole');
+        const avatarEl = document.getElementById('hkHeaderAvatar');
+        const ctxTitle = document.getElementById('hkHeaderContextTitle');
+        const roleBadge = document.getElementById('hkHeaderRoleBadge');
+
+        if (user) {
+            const displayName = window.HamkhanI18n ? HamkhanI18n.formatUserName(user) : user.fullName;
+            const roleLabel = window.HamkhanI18n ? HamkhanI18n.formatRole(user.role) : (user.role === 'Administrator' ? 'مدیر سامانه' : 'پژوهشگر');
+            const wsLabel = window.HamkhanI18n
+                ? HamkhanI18n.t(user.role === 'Administrator' ? 'workspace_admin' : 'workspace_researcher')
+                : (user.role === 'Administrator' ? 'پنل مدیریت سامانه هم‌خوان' : 'فضای کاری پژوهشگر هم‌خوان');
+
+            if (nameEl) nameEl.textContent = displayName;
+            if (roleEl) roleEl.textContent = roleLabel;
+            if (avatarEl) avatarEl.textContent = displayName.trim().charAt(0);
+            if (roleBadge) roleBadge.textContent = wsLabel;
+        }
+
+        if (ctxTitle && document.title) {
+            ctxTitle.textContent = document.title.split('|')[0].trim();
+        }
+    }
+
     function initNavigation(user) {
         const pageId = document.body.getAttribute('data-page-id') || '';
 
@@ -10,21 +35,12 @@
             link.classList.toggle('active', link.getAttribute('data-nav-page') === pageId);
         });
 
-        // Header User Info
-        const nameEl = document.getElementById('hkHeaderUserName');
-        const roleEl = document.getElementById('hkHeaderUserRole');
-        const avatarEl = document.getElementById('hkHeaderAvatar');
-        const ctxTitle = document.getElementById('hkHeaderContextTitle');
-        const roleBadge = document.getElementById('hkHeaderRoleBadge');
+        updateHeaderUser(user);
+        document.addEventListener('hamkhan:langchange', () => updateHeaderUser(user));
 
-        if (user) {
-            if (nameEl) nameEl.textContent = user.fullName;
-            if (roleEl) roleEl.textContent = user.role === 'Administrator' ? 'مدیر سامانه' : 'پژوهشگر';
-            if (avatarEl) avatarEl.textContent = user.fullName.trim().charAt(0);
-            if (roleBadge) roleBadge.textContent = user.role === 'Administrator' ? 'پنل مدیریت سامانه هم‌خوان' : 'فضای کاری پژوهشگر هم‌خوان';
-        }
-        if (ctxTitle && document.title) {
-            ctxTitle.textContent = document.title.split('|')[0].trim();
+        // Initialize interactive Notification Center
+        if (window.HamkhanNotifications && user) {
+            HamkhanNotifications.init(user);
         }
 
         // Hide admin-only nav links for Researcher
@@ -40,12 +56,12 @@
             if (main) {
                 main.innerHTML = `
                     <div class="hk-card" style="max-width:560px; margin:2rem auto; text-align:center;">
-                        <span class="hk-badge badge-danger mb-3">دسترسی غیرمجاز (403 — نمایشی)</span>
-                        <h2 class="mb-2">این بخش ویژه مدیر سامانه (Administrator) است</h2>
+                        <span class="hk-badge badge-danger mb-3">دسترسی محدود به مدیر سامانه</span>
+                        <h2 class="mb-2">این بخش ویژه مدیر سامانه است</h2>
                         <p class="text-muted mb-4">حساب فعلی شما دارای نقش «پژوهشگر» است. برای مشاهده پنل مدیریت، می‌توانید با حساب آزمایشی مدیر سامانه وارد شوید.</p>
                         <div class="d-flex justify-content-center gap-2 flex-wrap">
                             <a href="/Researcher/Dashboard" class="hk-btn hk-btn-secondary">بازگشت به داشبورد پژوهشگر</a>
-                            <button type="button" class="hk-btn hk-btn-primary" id="hkSwitchToAdminBtn">ورود آزمایشی به‌عنوان مدیر سامانه</button>
+                            <button type="button" class="hk-btn hk-btn-primary" id="hkSwitchToAdminBtn">ورود به‌عنوان مدیر سامانه</button>
                         </div>
                     </div>`;
                 document.getElementById('hkSwitchToAdminBtn')?.addEventListener('click', () => {
@@ -65,6 +81,7 @@
         function toggleDrawer(show) {
             sidebar?.classList.toggle('open', show);
             overlay?.classList.toggle('show', show);
+            document.body.style.overflow = show ? 'hidden' : '';
         }
         openBtn?.addEventListener('click', () => toggleDrawer(true));
         closeBtn?.addEventListener('click', () => toggleDrawer(false));
@@ -73,8 +90,10 @@
         // Logout & Quick Demo Reset
         document.getElementById('hkLogoutBtn')?.addEventListener('click', () => MockAuth.logout());
         document.getElementById('hkQuickResetBtn')?.addEventListener('click', async () => {
-            const ok = await HamkhanUI.confirmAction('بازنشانی داده‌های نمونه', 'آیا مایلید تمام تغییرات آزمایشی در localStorage پاک شده و داده‌های اولیه hamkhan.seed.json بارگذاری شوند؟');
+            const ok = await HamkhanUI.confirmAction('بازنشانی داده‌های نمونه', 'آیا مایلید تمام تغییرات آزمایشی به حالت اولیه بازگردانده شوند؟');
             if (ok) {
+                MockAuth.resetPasswords?.();
+                window.HamkhanNotifications?.reset();
                 await MockDataService.resetDemoData(true);
                 setTimeout(() => window.location.reload(), 350);
             }
@@ -83,5 +102,5 @@
         return true;
     }
 
-    window.HamkhanNav = { initNavigation };
+    window.HamkhanNav = { initNavigation, updateHeaderUser };
 })();

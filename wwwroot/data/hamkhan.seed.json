@@ -21,8 +21,8 @@
     },
     {
       "userId": 3,
-      "fullName": "حامد توسلی",
-      "email": "m.karimi@example.com",
+      "fullName": "رضا حسینی",
+      "email": "r.hosseini@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه صنعتی قم — کارشناسی مهندسی کامپیوتر",
       "isActive": true,
@@ -299,6 +299,126 @@
       ],
       "externalAccessUrl": null,
       "createdByUserId": 3
+    },
+    {
+      "articleId": 111,
+      "title": "طراحی سیستم‌های طراحی (Design System) مقیاس‌پذیر برای پلتفرم‌های آموزشی دوزبانه",
+      "authors": [
+        "دکتر نازنین فرهادی",
+        "رضا حسینی"
+      ],
+      "publicationYear": 2025,
+      "doi": "10.1145/3681120.3681149",
+      "venueOrJournal": "ACM Transactions on Computer-Human Interaction",
+      "abstractText": "بررسی الگوی متغیرهای CSS، پشتیبانی هم‌زمان از چیدمان راست‌به‌چپ (RTL) و چپ‌به‌راست (LTR) و مدیریت سه‌حالته تم در سامانه‌های پژوهشی وب.",
+      "keywords": [
+        "Design System",
+        "RTL/LTR",
+        "تایپوگرافی",
+        "تجربه کاربری"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1145/3681120.3681149",
+      "createdByUserId": 3
+    },
+    {
+      "articleId": 112,
+      "title": "تحلیل شبکه‌های هم‌تألیفی دانشگاهی با استفاده از الگوریتم‌های تشخیص اجتماع",
+      "authors": [
+        "سارا رضایی‌نژاد",
+        "حامد توسلی"
+      ],
+      "publicationYear": 2024,
+      "doi": "10.1016/j.joi.2024.101522",
+      "venueOrJournal": "Journal of Informetrics",
+      "abstractText": "مدل‌سازی همکاری میان پژوهشگران در قالب گراف وزنی و ارزیابی الگوریتم‌های Louvain و Leiden برای کشف خوشه‌های پژوهشی.",
+      "keywords": [
+        "گراف همکاری",
+        "داده‌کاوی",
+        "علم‌سنجی",
+        "تشخیص اجتماع"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1016/j.joi.2024.101522",
+      "createdByUserId": 4
+    },
+    {
+      "articleId": 113,
+      "title": "امنیت نشست‌های کاربری و پیشگیری از CSRF و XSS در برنامه‌های ASP.NET Core MVC",
+      "authors": [
+        "مهدی نادری",
+        "امیرحسین مرادی"
+      ],
+      "publicationYear": 2026,
+      "doi": "10.1109/SPW.2026.20411",
+      "venueOrJournal": "IEEE Security & Privacy Workshops",
+      "abstractText": "ارزیابی راهکارهای AntiForgeryToken، سیاست‌های CSP و رمزگذاری کوکی‌های احراز هویت در سامانه‌های تحت وب مبتنی بر .NET 10.",
+      "keywords": [
+        "امنیت وب",
+        "ASP.NET Core",
+        "CSRF",
+        "XSS"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1109/SPW.2026.20411",
+      "createdByUserId": 5
+    },
+    {
+      "articleId": 114,
+      "title": "بازیابی معنایی مقالات علمی فارسی با مدل‌های برداری چندزبانه",
+      "authors": [
+        "دکتر مجید شفیعی",
+        "الهام رادمنش"
+      ],
+      "publicationYear": 2025,
+      "doi": "10.1007/s10579-025-09741-2",
+      "venueOrJournal": "Language Resources and Evaluation",
+      "abstractText": "مقایسه روش‌های جست‌وجوی کلیدواژه‌ای BM25 با جست‌وجوی معنایی برداری در کتابخانه‌های دیجیتال دانشگاهی فارسی و انگلیسی.",
+      "keywords": [
+        "NLP فارسی",
+        "بازیابی اطلاعات",
+        "مدل برداری",
+        "جست‌وجو"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1007/s10579-025-09741-2",
+      "createdByUserId": 1
+    },
+    {
+      "articleId": 115,
+      "title": "الگوهای تست خودکار رابط کاربری و بررسی واکنش‌گرایی در مرورگرهای مدرن",
+      "authors": [
+        "کیوان طاهری",
+        "سپیده محمودی"
+      ],
+      "publicationYear": 2025,
+      "doi": "10.1016/j.jss.2025.112098",
+      "venueOrJournal": "Journal of Systems and Software",
+      "abstractText": "چارچوب ارزیابی خودکار چیدمان موبایل، کشف سرریز افقی و پایش خطاهای کنسول در برنامه‌های وب واکنش‌گرا با ابزارهای اتوماسیون مرورگر.",
+      "keywords": [
+        "تست رابط کاربری",
+        "واکنش‌گرایی",
+        "QA",
+        "مهندسی نرم‌افزار"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1016/j.jss.2025.112098",
+      "createdByUserId": 1
+    },
+    {
+      "articleId": 116,
+      "title": "پایش پیشرفت مطالعه دانشجویان تحصیلات تکمیلی از طریق داشبوردهای تحلیلی سبک",
+      "authors": [
+        "دکتر مریم حسینی",
+        "رضا حسینی"
+      ],
+      "publicationYear": 2024,
+      "doi": "10.1016/j.caeai.2024.100231",
+      "venueOrJournal": "Computers and Education: Artificial Intelligence",
+      "abstractText": "بررسی تأثیر مصورسازی قیف مطالعه و بازخورد همتایان بر افزایش نرخ تکمیل مقالات پژوهشی در درس‌های سمینار دانشگاهی.",
+      "keywords": [
+        "تحلیل یادگیری",
+        "داشبورد",
+        "مطالعه مشارکتی",
+        "HCI"
+      ],
+      "externalAccessUrl": "https://doi.org/10.1016/j.caeai.2024.100231",
+      "createdByUserId": 3
     }
   ],
   "articleCategories": [
@@ -376,6 +496,51 @@
       "articleId": 110,
       "categoryId": 6,
       "assignedAt": "2026-11-09T11:20:00Z"
+    },
+    {
+      "articleId": 111,
+      "categoryId": 6,
+      "assignedAt": "2026-11-12T09:00:00Z"
+    },
+    {
+      "articleId": 111,
+      "categoryId": 2,
+      "assignedAt": "2026-11-12T09:00:00Z"
+    },
+    {
+      "articleId": 112,
+      "categoryId": 4,
+      "assignedAt": "2026-11-14T10:30:00Z"
+    },
+    {
+      "articleId": 113,
+      "categoryId": 3,
+      "assignedAt": "2026-11-16T11:00:00Z"
+    },
+    {
+      "articleId": 113,
+      "categoryId": 2,
+      "assignedAt": "2026-11-16T11:00:00Z"
+    },
+    {
+      "articleId": 114,
+      "categoryId": 5,
+      "assignedAt": "2026-11-19T14:20:00Z"
+    },
+    {
+      "articleId": 114,
+      "categoryId": 1,
+      "assignedAt": "2026-11-19T14:20:00Z"
+    },
+    {
+      "articleId": 115,
+      "categoryId": 2,
+      "assignedAt": "2026-11-22T15:10:00Z"
+    },
+    {
+      "articleId": 116,
+      "categoryId": 6,
+      "assignedAt": "2026-11-25T16:45:00Z"
     }
   ],
   "userArticles": [
@@ -508,6 +673,26 @@
       "startedReadingAt": "2026-10-02T14:00:00Z",
       "completedReadingAt": null,
       "personalPriority": "NORMAL"
+    },
+    {
+      "userArticleId": 214,
+      "userId": 1,
+      "articleId": 113,
+      "readingStatus": "IN_PROGRESS",
+      "addedAt": "2026-11-17T10:00:00Z",
+      "startedReadingAt": "2026-11-18T11:00:00Z",
+      "completedReadingAt": null,
+      "personalPriority": "HIGH"
+    },
+    {
+      "userArticleId": 215,
+      "userId": 1,
+      "articleId": 115,
+      "readingStatus": "TO_READ",
+      "addedAt": "2026-11-23T09:30:00Z",
+      "startedReadingAt": null,
+      "completedReadingAt": null,
+      "personalPriority": "NORMAL"
     }
   ],
   "summaries": [
@@ -621,7 +806,7 @@
     {
       "personalNoteId": 405,
       "userArticleId": 207,
-      "noteText": "بخش مدل مجوزدهی پنج‌گانه در این مقاله دقیقاً منطبق بر قانون BR-10 است.",
+      "noteText": "بخش مدل مجوزدهی پنج‌گانه در این مقاله دقیقاً منطبق بر سیاست مجوزدهی پیش‌فرض است.",
       "pageReference": 5,
       "createdAt": "2026-09-29T10:05:00Z",
       "updatedAt": "2026-09-29T10:05:00Z"

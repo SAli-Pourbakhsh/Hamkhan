@@ -1,37 +1,36 @@
 <aside class="hk-sidebar" id="hkSidebar" aria-label="منوی اصلی سامانه">
     <div class="hk-sidebar-brand">
         <a href="/" aria-label="صفحه اصلی هم‌خوان">
-            <img src="/assets/brand/logo-fa-dark.svg" alt="هم‌خوان" />
+            <img src="/assets/brand/logo-fa-dark.svg" data-brand-logo="dark" alt="هم‌خوان" />
         </a>
         <button type="button" class="hk-icon-btn hk-mobile-menu-btn" id="hkSidebarCloseBtn" style="background:transparent; color:#EAF2F6; border-color:rgba(234,242,246,0.2);" aria-label="بستن منو">✕</button>
     </div>
 
     <nav class="hk-sidebar-nav" id="hkSidebarNav">
-        <!-- Populated and highlighted dynamically by navigation.js based on active role (Researcher / Administrator) -->
-        <div class="hk-nav-section-label">ناوبری پژوهشگر</div>
-        <a class="hk-nav-link" href="/Researcher/Dashboard" data-nav-page="PG-04"><span>داشبورد پژوهشگر</span></a>
-        <a class="hk-nav-link" href="/Researcher/ReadingList" data-nav-page="PG-05"><span>کتابخانه شخصی</span></a>
-        <a class="hk-nav-link" href="/Researcher/ArticleExplorer" data-nav-page="PG-06"><span>جست‌وجوی مقالات</span></a>
-        <a class="hk-nav-link" href="/Researcher/AddEditArticle" data-nav-page="PG-08"><span>افزودن / مدیریت مقاله</span></a>
-        <a class="hk-nav-link" href="/Researcher/Workspace" data-nav-page="PG-09"><span>فضای خلاصه‌نویسی و یادداشت</span></a>
+        <div class="hk-nav-section-label" data-i18n="nav_researcher_section">فضای پژوهشگر</div>
+        <a class="hk-nav-link" href="/Researcher/Dashboard" data-nav-page="PG-04"><span data-i18n="nav_dashboard">داشبورد پژوهشگر</span></a>
+        <a class="hk-nav-link" href="/Researcher/ReadingList" data-nav-page="PG-05"><span data-i18n="nav_reading_list">کتابخانه شخصی</span></a>
+        <a class="hk-nav-link" href="/Researcher/ArticleExplorer" data-nav-page="PG-06"><span data-i18n="nav_explorer">جست‌وجوی مقالات</span></a>
+        <a class="hk-nav-link" href="/Researcher/AddEditArticle" data-nav-page="PG-08"><span data-i18n="nav_add_article">افزودن / مدیریت مقاله</span></a>
+        <a class="hk-nav-link" href="/Researcher/Workspace" data-nav-page="PG-09"><span data-i18n="nav_workspace">فضای خلاصه‌نویسی و یادداشت</span></a>
 
-        <div class="hk-nav-section-label">اشتراک‌گذاری و بازخورد</div>
-        <a class="hk-nav-link" href="/Sharing/ManageShares" data-nav-page="PG-10"><span>مدیریت اشتراک‌گذاری‌ها</span></a>
-        <a class="hk-nav-link" href="/Sharing/SharedWithMe" data-nav-page="PG-11"><span>مقالات اشتراکی با من</span></a>
-        <a class="hk-nav-link" href="/Sharing/Feedback" data-nav-page="PG-12"><span>نظرات و ارزیابی علمی</span></a>
+        <div class="hk-nav-section-label" data-i18n="nav_sharing_section">اشتراک‌گذاری و تعامل</div>
+        <a class="hk-nav-link" href="/Sharing/ManageShares" data-nav-page="PG-10"><span data-i18n="nav_manage_shares">مدیریت اشتراک‌گذاری‌ها</span></a>
+        <a class="hk-nav-link" href="/Sharing/SharedWithMe" data-nav-page="PG-11"><span data-i18n="nav_shared_with_me">مقالات اشتراکی با من</span></a>
+        <a class="hk-nav-link" href="/Sharing/Feedback" data-nav-page="PG-12"><span data-i18n="nav_feedback">نظرات و ارزیابی علمی</span></a>
 
-        <div class="hk-nav-section-label" data-admin-only>پنل مدیریت (ادمین)</div>
-        <a class="hk-nav-link" href="/Admin/Overview" data-nav-page="PG-14" data-admin-only><span>داشبورد مدیریت</span></a>
-        <a class="hk-nav-link" href="/Admin/Users" data-nav-page="PG-15" data-admin-only><span>مدیریت کاربران</span></a>
-        <a class="hk-nav-link" href="/Admin/Categories" data-nav-page="PG-16" data-admin-only><span>مدیریت دسته‌بندی‌ها</span></a>
-        <a class="hk-nav-link" href="/Admin/Reports" data-nav-page="PG-17" data-admin-only><span>گزارش‌های تحلیلی (۵ گزارش)</span></a>
+        <div class="hk-nav-section-label" data-admin-only data-i18n="nav_admin_section">پنل مدیریت سامانه</div>
+        <a class="hk-nav-link" href="/Admin/Overview" data-nav-page="PG-14" data-admin-only><span data-i18n="nav_admin_overview">داشبورد مدیریت</span></a>
+        <a class="hk-nav-link" href="/Admin/Users" data-nav-page="PG-15" data-admin-only><span data-i18n="nav_admin_users">مدیریت کاربران</span></a>
+        <a class="hk-nav-link" href="/Admin/Categories" data-nav-page="PG-16" data-admin-only><span data-i18n="nav_admin_categories">مدیریت دسته‌بندی‌ها</span></a>
+        <a class="hk-nav-link" href="/Admin/Reports" data-nav-page="PG-17" data-admin-only><span data-i18n="nav_admin_reports">گزارش‌های تحلیلی</span></a>
 
-        <div class="hk-nav-section-label">حساب کاربری</div>
-        <a class="hk-nav-link" href="/Profile" data-nav-page="PG-13"><span>پروفایل و تنظیمات</span></a>
+        <div class="hk-nav-section-label" data-i18n="nav_account_section">حساب کاربری</div>
+        <a class="hk-nav-link" href="/Profile" data-nav-page="PG-13"><span data-i18n="nav_profile">پروفایل و تنظیمات</span></a>
     </nav>
 
     <div class="hk-sidebar-footer">
         <div class="fw-bold" style="color:#EAF2F6;">هم‌خوان | HAMKHAN</div>
-        <div>فاز دوم (Frontend — .NET 10 MVC)</div>
+        <div data-i18n="brand_tagline">پلتفرم مدیریت و مطالعه مشارکتی مقالات علمی</div>
     </div>
 </aside>

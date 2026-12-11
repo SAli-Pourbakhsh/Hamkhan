@@ -63,7 +63,7 @@
 
     function registerUser({ fullName, email, academicAffiliation }) {
         if (getUserByEmail(email)) {
-            return { ok: false, error: 'این ایمیل قبلاً در سامانه ثبت شده است (قانون BR-02).' };
+            return { ok: false, error: 'این ایمیل قبلاً در سامانه ثبت شده است.' };
         }
         const user = {
             userId: nextId(db.users, 'userId'),
@@ -268,7 +268,7 @@
         if (!HamkhanValidation.canTransitionStatus(ua.readingStatus, newStatus)) {
             return {
                 ok: false,
-                error: 'انتقال مستقیم از «در صف مطالعه» به «تکمیل‌شده» مجاز نیست (قانون BR-07). ابتدا وضعیت را به «در حال مطالعه» تغییر دهید.'
+                error: 'انتقال مستقیم از «در صف مطالعه» به «تکمیل‌شده» مجاز نیست. لطفاً ابتدا وضعیت را به «در حال مطالعه» تغییر دهید.'
             };
         }
         const now = new Date().toISOString();
@@ -435,11 +435,11 @@
         const ua = getUserArticleById(userArticleId);
         if (!ua) return { ok: false, error: 'مدخل مقاله یافت نشد.' };
         if (ua.userId === Number(recipientUserId)) {
-            return { ok: false, error: 'اشتراک‌گذاری مقاله با خود فرد مجاز نیست (قانون BR-11).' };
+            return { ok: false, error: 'امکان اشتراک‌گذاری مقاله با حساب خودتان وجود ندارد.' };
         }
         const dup = db.articleShares.find(s => s.userArticleId === Number(userArticleId) && s.recipientUserId === Number(recipientUserId) && s.isActive);
         if (dup) {
-            return { ok: false, error: 'هم‌اکنون یک اشتراک فعال برای این مدخل و این گیرنده وجود دارد (قانون BR-12).' };
+            return { ok: false, error: 'هم‌اکنون یک اشتراک فعال برای این مقاله با این گیرنده وجود دارد.' };
         }
         const share = {
             articleShareId: nextId(db.articleShares, 'articleShareId'),
@@ -481,7 +481,7 @@
     function addComment({ articleShareId, authorUserId, commentText, isSectionSpecific, targetSectionTitle, targetPageNumber }) {
         const sh = db.articleShares.find(s => s.articleShareId === Number(articleShareId));
         if (!sh) return { ok: false, error: 'اشتراک یافت نشد.' };
-        if (!sh.isActive) return { ok: false, error: 'این اشتراک لغو شده است و امکان ثبت نظر جدید وجود ندارد (قانون BR-14).' };
+        if (!sh.isActive) return { ok: false, error: 'این اشتراک لغو شده است و امکان ثبت نظر جدید وجود ندارد.' };
         const ua = getUserArticleById(sh.userArticleId);
         const isOwner = ua && ua.userId === Number(authorUserId);
         const isRecipientWithPerm = sh.recipientUserId === Number(authorUserId) && sh.canComment;
@@ -489,7 +489,7 @@
             return { ok: false, error: 'شما مجوز ثبت نظر روی این اشتراک را ندارید.' };
         }
         if (isSectionSpecific && (!targetSectionTitle || !targetSectionTitle.trim() || !targetPageNumber || Number(targetPageNumber) < 1)) {
-            return { ok: false, error: 'برای نظر بخش‌محور، درج عنوان بخش و شماره صفحه معتبر الزامی است (قانون BR-16).' };
+            return { ok: false, error: 'برای نظر بخش‌محور، وارد کردن عنوان بخش و شماره صفحه معتبر الزامی است.' };
         }
         const comment = {
             commentId: nextId(db.comments, 'commentId'),
@@ -510,7 +510,7 @@
     function updateComment(commentId, authorUserId, newText) {
         const c = db.comments.find(x => x.commentId === Number(commentId));
         if (!c) return { ok: false, error: 'نظر یافت نشد.' };
-        if (c.authorUserId !== Number(authorUserId)) return { ok: false, error: 'فقط نویسنده نظر می‌تواند نظر خود را ویرایش کند (قانون BR-15).' };
+        if (c.authorUserId !== Number(authorUserId)) return { ok: false, error: 'فقط نویسنده نظر می‌تواند آن را ویرایش کند.' };
         const sh = db.articleShares.find(s => s.articleShareId === c.articleShareId);
         if (!sh || !sh.isActive) return { ok: false, error: 'پس از لغو اشتراک، نظرات فقط‌خواندنی هستند.' };
         c.commentText = newText.trim();
@@ -522,7 +522,7 @@
     function deleteComment(commentId, authorUserId) {
         const c = db.comments.find(x => x.commentId === Number(commentId));
         if (!c) return { ok: false, error: 'نظر یافت نشد.' };
-        if (c.authorUserId !== Number(authorUserId)) return { ok: false, error: 'فقط نویسنده نظر می‌تواند نظر خود را حذف کند (قانون BR-15).' };
+        if (c.authorUserId !== Number(authorUserId)) return { ok: false, error: 'فقط نویسنده نظر می‌تواند آن را حذف کند.' };
         const sh = db.articleShares.find(s => s.articleShareId === c.articleShareId);
         if (!sh || !sh.isActive) return { ok: false, error: 'پس از لغو اشتراک، نظرات قبلی به صورت فقط‌خواندنی حفظ می‌شوند.' };
         db.comments = db.comments.filter(x => x.commentId !== Number(commentId));
@@ -542,7 +542,7 @@
             return { ok: false, error: 'ارزیابی فقط برای گیرنده اشتراک دارای مجوز نظر مجاز است.' };
         }
         if (db.reviews.some(r => r.articleShareId === Number(articleShareId))) {
-            return { ok: false, error: 'برای هر اشتراک حداکثر یک ارزیابی ساختاریافته مجاز است (قانون BR-17).' };
+            return { ok: false, error: 'برای هر اشتراک تنها یک ارزیابی علمی می‌توان ثبت کرد.' };
         }
         const r1 = Number(relevanceScore), r2 = Number(clarityScore), r3 = Number(methodologyScore);
         if ([r1, r2, r3].some(v => v < 1 || v > 5 || !Number.isInteger(v))) {

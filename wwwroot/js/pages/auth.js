@@ -13,6 +13,19 @@ document.addEventListener('hamkhan:ready', () => {
         });
     });
 
+    // Update quick-login display names on language switch
+    function syncQuickLoginNames() {
+        document.querySelectorAll('[data-quick-name]').forEach(el => {
+            const uid = Number(el.getAttribute('data-quick-name'));
+            const u = MockDataService.getUserById(uid);
+            if (u && window.HamkhanI18n) {
+                el.textContent = HamkhanI18n.formatUserName(u);
+            }
+        });
+    }
+    syncQuickLoginNames();
+    document.addEventListener('hamkhan:langchange', syncQuickLoginNames);
+
     // ---- PG-02: Register ----
     const regForm = document.getElementById('registerForm');
     if (regForm) {
@@ -55,6 +68,7 @@ document.addEventListener('hamkhan:ready', () => {
                 HamkhanUI.showToast(result.error, 'error');
                 return;
             }
+            MockAuth.setPassword(result.data.email, pwd);
             MockAuth.loginAsEmail(result.data.email);
             alertBox.className = 'hk-alert hk-alert-info';
             alertBox.textContent = 'ثبت‌نام با موفقیت انجام شد! در حال انتقال به داشبورد پژوهشگر...';
@@ -78,28 +92,27 @@ document.addEventListener('hamkhan:ready', () => {
             const pwd = document.getElementById('loginPassword').value;
 
             document.getElementById('errLoginEmail').textContent = !HamkhanValidation.isValidEmail(email) ? 'ایمیل معتبر وارد کنید.' : '';
-            document.getElementById('errLoginPassword').textContent = pwd.length < 4 ? 'رمز عبور آزمایشی باید حداقل ۴ کاراکتر باشد.' : '';
+            document.getElementById('errLoginPassword').textContent = pwd.length < 4 ? 'رمز عبور باید حداقل ۴ کاراکتر باشد.' : '';
             if (!HamkhanValidation.isValidEmail(email) || pwd.length < 4) return;
 
-            const res = MockAuth.loginAsEmail(email);
+            const res = MockAuth.loginWithPassword(email, pwd);
             if (!res.ok) {
                 alertBox.className = 'hk-alert hk-alert-danger';
                 alertBox.textContent = res.error;
                 HamkhanUI.showToast(res.error, 'error');
                 return;
             }
-            HamkhanUI.showToast(`خوش آمدید، ${res.user.fullName}`, 'success');
+            const displayName = window.HamkhanI18n ? HamkhanI18n.formatUserName(res.user) : res.user.fullName;
+            HamkhanUI.showToast(`خوش آمدید، ${displayName}`, 'success');
             setTimeout(() => redirectByRole(res.user), 400);
         });
 
-        document.getElementById('btnDemoResearcher')?.addEventListener('click', () => {
-            const res = MockAuth.loginAsDemoRole('Researcher');
-            if (res.ok) redirectByRole(res.user);
-        });
-
-        document.getElementById('btnDemoAdmin')?.addEventListener('click', () => {
-            const res = MockAuth.loginAsDemoRole('Administrator');
-            if (res.ok) redirectByRole(res.user);
+        document.querySelectorAll('[data-quick-login-user]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const uid = Number(btn.getAttribute('data-quick-login-user'));
+                const res = MockAuth.loginAsUserId(uid);
+                if (res.ok) redirectByRole(res.user);
+            });
         });
     }
 });

@@ -7,9 +7,9 @@
 
 <div class="hk-auth-card">
     <div class="mb-3">
-        <span class="hk-badge badge-teal mb-2">حساب کاربری جدید (نقش پیش‌فرض: پژوهشگر)</span>
-        <h1 style="font-size:1.45rem; font-weight:800; margin:0;">ثبت‌نام در سامانه هم‌خوان</h1>
-        <p class="text-muted mt-1 mb-0" style="font-size:0.86rem;">ثبت‌نام در این فاز به‌صورت شبیه‌سازی سمت کاربر روی داده‌های نمونه JSON انجام می‌شود.</p>
+        <span class="hk-badge badge-teal mb-2">حساب پژوهشگری جدید</span>
+        <h1 style="font-size:1.45rem; font-weight:800; margin:0;" data-i18n="register_title">ثبت‌نام پژوهشگر جدید</h1>
+        <p class="text-muted mt-1 mb-0" style="font-size:0.86rem;" data-i18n="register_subtitle">حساب پژوهشگری خود را در کمتر از یک دقیقه بسازید و کتابخانه علمی خود را مدیریت کنید.</p>
     </div>
 
     <div id="registerAlert" class="d-none"></div>
@@ -17,26 +17,26 @@
     <form id="registerForm" novalidate>
         <div class="hk-form-group">
             <label class="hk-label" for="regFullName">نام و نام خانوادگی</label>
-            <input type="text" id="regFullName" class="hk-input" placeholder="مثال: امیررضا کاظمی" required />
+            <input type="text" id="regFullName" class="hk-input" placeholder="نام و نام خانوادگی خود را وارد کنید" required />
             <span class="hk-field-error" id="errRegFullName"></span>
         </div>
 
         <div class="hk-form-group">
             <label class="hk-label" for="regEmail">ایمیل دانشگاهی یا شخصی</label>
-            <input type="email" id="regEmail" class="hk-input ltr-inline" style="width:100%; text-align:left;" placeholder="name@example.com" required />
+            <input type="email" id="regEmail" class="hk-input ltr-inline" style="width:100%; text-align:left;" placeholder="name@university.ac.ir" required />
             <span class="hk-field-error" id="errRegEmail"></span>
         </div>
 
         <div class="hk-form-group">
             <label class="hk-label" for="regAffiliation">وابستگی علمی یا دانشگاهی</label>
-            <input type="text" id="regAffiliation" class="hk-input" placeholder="مثال: دانشگاه صنعتی قم — مهندسی کامپیوتر" required />
+            <input type="text" id="regAffiliation" class="hk-input" placeholder="نام دانشگاه، دانشکده یا گروه پژوهشی" required />
             <span class="hk-field-error" id="errRegAffiliation"></span>
         </div>
 
         <div class="hk-form-group">
             <label class="hk-label" for="regPassword">رمز عبور</label>
             <div class="d-flex gap-2">
-                <input type="password" id="regPassword" class="hk-input" placeholder="حداقل ۸ کاراکتر شامل عدد و حروف" required />
+                <input type="password" id="regPassword" class="hk-input" placeholder="حداقل ۸ کاراکتر شامل حروف و عدد" required />
                 <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" data-toggle-pwd="regPassword">نمایش</button>
             </div>
             <div class="hk-progress mt-2"><div class="hk-progress-bar" id="pwdStrengthBar" style="width:0%;"></div></div>
@@ -46,7 +46,7 @@
 
         <div class="hk-form-group">
             <label class="hk-label" for="regConfirmPassword">تکرار رمز عبور</label>
-            <input type="password" id="regConfirmPassword" class="hk-input" placeholder="تکرار مجدد رمز عبور" required />
+            <input type="password" id="regConfirmPassword" class="hk-input" placeholder="رمز عبور را مجدداً وارد کنید" required />
             <span class="hk-field-error" id="errRegConfirmPassword"></span>
         </div>
 

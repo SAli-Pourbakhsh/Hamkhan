@@ -7,31 +7,56 @@
                 <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
         </button>
-        <div>
-            <div id="hkHeaderContextTitle" class="fw-bold" style="font-size:0.95rem;">سامانه هم‌خوان</div>
-            <div id="hkHeaderRoleBadge" class="text-muted" style="font-size:0.78rem;">محیط کاربری</div>
+        <div class="hk-header-title-wrap">
+            <div id="hkHeaderContextTitle" class="fw-bold hk-header-title">سامانه هم‌خوان</div>
+            <div id="hkHeaderRoleBadge" class="text-muted hk-header-subtitle">محیط کاربری</div>
         </div>
     </div>
 
     <div class="hk-header-left">
-        <div class="hk-theme-switcher" data-theme-switcher aria-label="تغییر تم نمایش">
-            <button type="button" class="hk-theme-btn" data-set-theme="light" title="حالت روشن">☀ <span class="lbl">روشن</span></button>
-            <button type="button" class="hk-theme-btn" data-set-theme="dark" title="حالت تیره">☾ <span class="lbl">تیره</span></button>
-            <button type="button" class="hk-theme-btn" data-set-theme="system" title="مطابق سیستم">⚙ <span class="lbl">سیستم</span></button>
+        <div class="hk-lang-switcher" aria-label="تغییر زبان رابط کاربری">
+            <button type="button" class="hk-lang-btn" data-set-lang="fa" title="فارسی">FA</button>
+            <button type="button" class="hk-lang-btn" data-set-lang="en" title="English">EN</button>
         </div>
 
-        <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" id="hkQuickResetBtn" title="بازنشانی داده‌های نمونه">
+        <div class="hk-theme-switcher" data-theme-switcher aria-label="تغییر تم نمایش">
+            <button type="button" class="hk-theme-btn" data-set-theme="light" title="حالت روشن">☀ <span class="lbl" data-i18n="theme_light">روشن</span></button>
+            <button type="button" class="hk-theme-btn" data-set-theme="dark" title="حالت تیره">☾ <span class="lbl" data-i18n="theme_dark">تیره</span></button>
+            <button type="button" class="hk-theme-btn" data-set-theme="system" title="مطابق سیستم">⚙ <span class="lbl" data-i18n="theme_system">سیستم</span></button>
+        </div>
+
+        <div class="hk-notif-wrap">
+            <button type="button" class="hk-icon-btn hk-notif-btn" id="hkNotifBtn" aria-label="مرکز اعلان‌ها" aria-expanded="false" aria-controls="hkNotifDropdown">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="hk-notif-badge d-none" id="hkNotifBadge">0</span>
+            </button>
+            <div class="hk-notif-dropdown" id="hkNotifDropdown" role="region" aria-label="لیست اعلان‌ها">
+                <div class="hk-notif-header">
+                    <div>
+                        <strong data-i18n="notif_title">اعلان‌ها</strong>
+                        <span class="hk-notif-count" id="hkNotifCountLabel">۰ خوانده‌نشده</span>
+                    </div>
+                    <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm" id="hkNotifMarkAllBtn" data-i18n="notif_mark_all">خواندن همه</button>
+                </div>
+                <div class="hk-notif-list" id="hkNotifList"></div>
+            </div>
+        </div>
+
+        <button type="button" class="hk-btn hk-btn-secondary hk-btn-sm hk-reset-btn" id="hkQuickResetBtn" title="بازنشانی داده‌های نمونه" data-i18n="btn_reset_demo">
             بازنشانی دمو
         </button>
 
-        <div class="d-flex align-items-center gap-2" id="hkHeaderUserBox">
+        <div class="d-flex align-items-center gap-2 hk-user-box" id="hkHeaderUserBox">
             <div class="hk-avatar" id="hkHeaderAvatar">س</div>
-            <div style="line-height:1.25;">
+            <div class="hk-user-meta">
                 <div class="fw-bold" style="font-size:0.84rem;" id="hkHeaderUserName">مهمان</div>
                 <div class="text-muted" style="font-size:0.74rem;" id="hkHeaderUserRole">پژوهشگر</div>
             </div>
         </div>
 
-        <button type="button" class="hk-btn hk-btn-outline hk-btn-sm" id="hkLogoutBtn">خروج</button>
+        <button type="button" class="hk-btn hk-btn-outline hk-btn-sm" id="hkLogoutBtn" data-i18n="btn_logout">خروج</button>
     </div>
 </header>
