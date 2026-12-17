@@ -4,7 +4,7 @@
  * Designed as an isolated repository facade so Phase 3+ ASP.NET Core MVC + EF Core can replace it without rewriting Views.
  */
 (function () {
-    const STORAGE_KEY = 'hamkhan_phase2_db_v1';
+    const STORAGE_KEY = 'hamkhan_phase2_db_v2';
     let db = null;
 
     function clone(obj) {

@@ -3,7 +3,7 @@
  * Persisted in localStorage with unread badge, mark-as-read, mark-all-read, and live triggers.
  */
 (function () {
-    const STORAGE_KEY = 'hamkhan_notifications_v1';
+    const STORAGE_KEY = 'hamkhan_notifications_v2';
 
     function getSeedNotifications() {
         return [

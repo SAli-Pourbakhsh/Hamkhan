@@ -13,7 +13,7 @@
     {
       "userId": 2,
       "fullName": "مهدی نادری",
-      "email": "admin@example.com",
+      "email": "mehdi.naderi@example.com",
       "role": "Administrator",
       "academicAffiliation": "دانشگاه صنعتی قم — عضو هیئت علمی مهندسی کامپیوتر",
       "isActive": true,
@@ -31,7 +31,7 @@
     {
       "userId": 4,
       "fullName": "سارا رضایی‌نژاد",
-      "email": "researcher1@example.com",
+      "email": "sara.rezaei@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه تهران — پژوهشگاه هوش مصنوعی",
       "isActive": true,
@@ -40,7 +40,7 @@
     {
       "userId": 5,
       "fullName": "امیرحسین مرادی",
-      "email": "researcher2@example.com",
+      "email": "amir.moradi@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه صنعتی شریف — آزمایشگاه شبکه‌های کامپیوتری",
       "isActive": true,
@@ -49,7 +49,7 @@
     {
       "userId": 6,
       "fullName": "نیلوفر حیدری",
-      "email": "researcher3@example.com",
+      "email": "niloofar.heidari@example.com",
       "role": "Researcher",
       "academicAffiliation": "دانشگاه صنعتی قم — آزمایشگاه داده‌کاوی",
       "isActive": false,
@@ -146,7 +146,7 @@
       "articleId": 103,
       "title": "کنترل دسترسی مبتنی بر منبع در برنامه‌های وب چندکاربره با حفظ حریم خصوصی داده‌ها",
       "authors": [
-        "مهدی نادری",
+        "دکتر بهرام صالحی",
         "حسین شریفی"
       ],
       "publicationYear": 2025,
@@ -344,7 +344,7 @@
       "articleId": 113,
       "title": "امنیت نشست‌های کاربری و پیشگیری از CSRF و XSS در برنامه‌های ASP.NET Core MVC",
       "authors": [
-        "مهدی نادری",
+        "دکتر بهرام صالحی",
         "امیرحسین مرادی"
       ],
       "publicationYear": 2026,
