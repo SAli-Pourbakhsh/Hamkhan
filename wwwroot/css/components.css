@@ -408,7 +408,8 @@
   cursor: pointer;
 }
 
-.hk-theme-btn.active {
+.hk-theme-btn.active,
+[data-theme="dark"] .hk-theme-btn.active {
   background: var(--hk-teal);
   color: #FFFFFF;
 }

@@ -189,7 +189,7 @@
                 const pairKey = `${ac.articleId}:${targetCatId}`;
                 if (!seenPairs.has(pairKey)) {
                     seenPairs.add(pairKey);
-                    updatedRelations.push({ articleId: ac.articleId, categoryId: targetCatId });
+                    updatedRelations.push({ articleId: ac.articleId, categoryId: targetCatId, assignedAt: ac.assignedAt || new Date().toISOString() });
                 }
             }
             db.articleCategories = updatedRelations;
@@ -346,11 +346,30 @@
 
     function removeUserArticle(userArticleId) {
         // BR-18: Removing a UserArticle must NOT delete the canonical Article entity!
-        const idx = db.userArticles.findIndex(ua => ua.userArticleId === Number(userArticleId));
+        const uaId = Number(userArticleId);
+        const idx = db.userArticles.findIndex(ua => ua.userArticleId === uaId);
         if (idx === -1) return { ok: false, error: 'مدخل یافت نشد.' };
+        const now = new Date().toISOString();
+
+        // Collect summary IDs being removed so linked summary attachments are cleaned up
+        const removedSummaryIds = new Set(
+            db.summaries.filter(s => s.userArticleId === uaId).map(s => s.summaryId)
+        );
         db.userArticles.splice(idx, 1);
-        db.summaries = db.summaries.filter(s => s.userArticleId !== Number(userArticleId));
-        db.personalNotes = db.personalNotes.filter(n => n.userArticleId !== Number(userArticleId));
+        db.summaries = db.summaries.filter(s => s.userArticleId !== uaId);
+        db.personalNotes = db.personalNotes.filter(n => n.userArticleId !== uaId);
+        if (removedSummaryIds.size > 0) {
+            db.attachments = db.attachments.filter(a => !removedSummaryIds.has(a.summaryId));
+        }
+
+        // Revoke active shares linked to the removed UserArticle while preserving history
+        db.articleShares.forEach(sh => {
+            if (sh.userArticleId === uaId && sh.isActive) {
+                sh.isActive = false;
+                sh.revokedAt = now;
+            }
+        });
+
         save();
         return { ok: true };
     }
@@ -473,6 +492,7 @@
     }
 
     function enrichShare(sh) {
+        if (!sh) return null;
         const ua = getUserArticleById(sh.userArticleId);
         const owner = ua ? getUserById(ua.userId) : null;
         const recipient = getUserById(sh.recipientUserId);

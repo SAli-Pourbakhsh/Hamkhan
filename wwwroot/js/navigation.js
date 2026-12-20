@@ -38,10 +38,13 @@
             HamkhanNotifications.init(user);
         }
 
-        // Hide admin-only nav links for Researcher
-        const isAdmin = user && user.role === 'Administrator';
+        // Apply role-based sidebar visibility (Profile remains visible for both roles)
+        const isAdmin = Boolean(user && user.role === 'Administrator');
         document.querySelectorAll('[data-admin-only]').forEach(el => {
             el.classList.toggle('d-none', !isAdmin);
+        });
+        document.querySelectorAll('[data-researcher-only]').forEach(el => {
+            el.classList.toggle('d-none', isAdmin);
         });
 
         // Guard admin routes when logged in as Researcher
