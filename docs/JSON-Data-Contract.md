@@ -31,7 +31,7 @@
 ### ۲.۱. `users`
 - `userId` (`integer`, PK)
 - `fullName` (`string`, نام کامل)
-- `email` (`string`, ایمیل یکتا — حساب اصلی پژوهشگر: `amirreza.kazemi@example.com`؛ حساب‌های نمونه آزمایشی با دامنه رزروشده `@example.com` مانند `reza.hosseini@example.com` و `admin@example.com`)
+- `email` (`string`, ایمیل یکتا — حساب اصلی پژوهشگر: `amirreza.kazemi@example.com`؛ حساب‌های نمونه آزمایشی با دامنه رزروشده `@example.com` مانند `reza.hosseini@example.com` و `mehdi.naderi@example.com`)
 - `role` (`enum`: `"Researcher" | "Administrator"`)
 - `academicAffiliation` (`string`, وابستگی دانشگاهی/علمی)
 - `isActive` (`boolean`)
@@ -61,7 +61,7 @@
 - `userId` (`integer`, FK → `users`), `articleId` (`integer`, FK → `articles`)
 - `readingStatus` (`enum`: `"TO_READ" | "IN_PROGRESS" | "COMPLETED"`) — انتقال مستقیم `TO_READ → COMPLETED` مجاز نیست.
 - `addedAt`, `startedReadingAt` (`string | null`), `completedReadingAt` (`string | null`)
-- `personalPriority` (`enum`: `"LOW" | "MEDIUM" | "HIGH"`)
+- `personalPriority` (`enum`: `"LOW" | "NORMAL" | "HIGH"`)
 - *تفکیک کلیدی:* حذف `UserArticle` هرگز موجودیت مرجع `Article` را حذف نمی‌کند.
 
 ### ۲.۶. `summaries` و `personalNotes`

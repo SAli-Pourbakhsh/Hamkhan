@@ -17,13 +17,13 @@
 
 | ماژول فعلی (فاز ۲) | جایگزین در فاز ۳+ (Backend) | مسیر پیشنهادی Endpoint | الزام امنیتی و کسب‌وکار |
 |---|---|---|---|
-| `MockAuth.loginWithPassword` / `registerUser` | `ASP.NET Core Identity` (`SignInManager`, `UserManager`) | `POST /Account/Login`, `POST /Account/Register` | هش PBKDF2/Argon2، کوکی HttpOnly، حذف `localStorage` رمزها |
+| `MockAuth.loginWithPassword` / `registerUser` | `ASP.NET Core Identity` (`SignInManager`, `UserManager`) | `POST /Account/Login`, `POST /Account/Register` | هش PBKDF2/PBKDF2، کوکی HttpOnly، حذف `localStorage` رمزها |
 | `MockAuth.changePassword` | `UserManager.ChangePasswordAsync` | `POST /Profile/ChangePassword` | بررسی رمز فعلی سمت سرور و ابطال سشن‌های قبلی |
-| `MockDataService.getArticles` / `saveArticle` | `ArticleService` + `ApplicationDbContext.Articles` | `GET /api/articles`, `POST/PUT /api/articles` | قید `UNIQUE` روی `DOI` در SQL Server، بررسی تشابه بدون DOI |
+| `MockDataService.getArticles` / `saveArticle` | `ArticleService` + `HamkhanDbContext.Articles` | `GET /api/articles`, `POST/PUT /api/articles` | قید `UNIQUE` روی `DOI` در SQL Server، بررسی تشابه بدون DOI |
 | `MockDataService.getUserArticles` / `updateReadingStatus` | `ReadingListService` + `UserArticles` | `GET/POST/PATCH/DELETE /api/reading-list` | ماشین حالت وضعیت مطالعه و منع حذف `Article` هنگام حذف `UserArticle` |
-| `MockDataService.getPersonalNotes` / `addPersonalNote` | `PersonalNoteService` | `GET/POST/DELETE /api/notes/{userArticleId}` | فیلتر اجباری `UserId == CurrentUserId` (ممنوعیت دسترسی گیرنده و ادمین) |
+| `MockDataService.getPersonalNotes` / `savePersonalNote` | `PersonalNoteService` | `GET/POST/DELETE /api/notes/{userArticleId}` | فیلتر اجباری `UserId == CurrentUserId` (ممنوعیت دسترسی گیرنده و ادمین) |
 | `MockDataService.createShare` / `revokeShare` | `SharingService` + `IAuthorizationService` | `POST /api/shares`, `POST /api/shares/{id}/revoke` | ۵ مجوز Opt-In، منع خوداشتراکی و اشتراک تکراری فعال، حفظ نظرات |
-| `MockDataService.addComment` / `upsertReview` | `FeedbackService` | `POST /api/shares/{id}/comments`, `POST /api/shares/{id}/review` | محدودیت ویرایش/حذف به نویسنده نظر، قید `UNIQUE(ArticleShareId)` روی `Reviews` |
+| `MockDataService.addComment` / `submitReview` | `FeedbackService` | `POST /api/shares/{id}/comments`, `POST /api/shares/{id}/review` | محدودیت ویرایش/حذف به نویسنده نظر، قید `UNIQUE(ArticleShareId)` روی `Reviews` |
 | `MockDataService.deleteCategory` | `AdminCategoryService` (`[Authorize(Roles="Administrator")]`) | `DELETE /api/admin/categories/{id}?replacementId=...` | اجرای تراکنش `BeginTransactionAsync` جهت انتقال `ArticleCategories` و حذف امن |
 | `HamkhanNotifications` | `NotificationService` + جدول `Notifications` | `GET /api/notifications`, `POST /api/notifications/read-all` | ذخیره اعلان‌ها در دیتابیس و ارسال آنی (در صورت نیاز با SignalR) |
 | اعتبارسنجی PDF در `validation.js` | `FileStorageService` | `POST /api/attachments` | محدودیت ۲۰MB، بررسی Magic Bytes (`%PDF-`)، نام‌گذاری GUID |
@@ -38,13 +38,13 @@ Hamkhan.Web (ASP.NET Core MVC — .NET 10)
  ├── Views/                → ۱۷ ویوی Razor موجود از فاز دوم
  ├── wwwroot/              → CSS، لوگوهای SVG و JS متصل به Endpointها
  ├── Services/             → منطق کسب‌وکار (ReadingList, Sharing, Feedback, Admin)
- ├── Data/                 → ApplicationDbContext (EF Core) و Migrations
+ ├── Data/                 → HamkhanDbContext (EF Core) و Migrations
  └── Domain/Entities/      → ۱۱ موجودیت هم‌نام با قرارداد JSON فاز دوم
 ```
 
 ## ۴. چک‌لیست مهاجرت گام‌به‌گام به فاز ۳
 
-1. ایجاد `ApplicationDbContext` و نگاشت ۱۱ موجودیت با Fluent API مطابق کلیدهای `hamkhan.schema.json`.
+1. ایجاد `HamkhanDbContext` و نگاشت ۱۱ موجودیت با Fluent API مطابق کلیدهای `hamkhan.schema.json`.
 2. پیکربندی `ASP.NET Core Identity` با دو نقش `Researcher` و `Administrator` و بذرپاشی (`DbSeeder`) از روی `hamkhan.seed.json`.
 3. جایگزینی فراخوانی‌های `MockDataService` در اسکریپت‌های `wwwroot/js/pages/*.js` با فراخوانی‌های `async fetch` به کنترلرهای سرور.
 4. حذف کامل کلیدهای آزمایشی `localStorage` پس از فعال‌شدن پایگاه داده SQL Server.

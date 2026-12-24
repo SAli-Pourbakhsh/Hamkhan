@@ -20,7 +20,7 @@
 ## راهنمای اجرای محلی (VS Code و .NET 10)
 
 1. پیش‌نیاز: نصب **.NET 10 SDK** و **Visual Studio Code**.
-2. پوشه `Hamkhan.Frontend` را در VS Code باز کنید و در ترمینال اجرا نمایید:
+2. پوشه `Hamkhan` را در VS Code باز کنید و در ترمینال اجرا نمایید:
    ```bash
    dotnet restore
    dotnet build
