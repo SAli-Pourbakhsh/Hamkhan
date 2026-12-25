@@ -10,6 +10,8 @@ Thumbs.db
 
 App_Data/Uploads/*
 !App_Data/Uploads/.gitkeep
+App_Data/*.json
+App_Data/*.tmp
 *.db
 *.db-shm
 *.db-wal
