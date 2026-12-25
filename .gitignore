@@ -7,3 +7,15 @@ obj/
 *.log
 .DS_Store
 Thumbs.db
+
+App_Data/Uploads/*
+!App_Data/Uploads/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+appsettings.Development.json
+*.zip
+REPORT.txt
+Quera-Submit/

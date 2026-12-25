@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Hamkhan.Frontend.Controllers;
+namespace Hamkhan.Controllers;
 
 /// <summary>
 /// Phase 2 Frontend-Only Page Router.

@@ -1,6 +1,6 @@
 # نقشه اتصال فرانت‌اند به بک‌اند (Backend Integration Map — Phase 3+)
 
-این سند مسیر اتصال مستقیم نسخه Frontend فاز دوم (`Hamkhan.Frontend`) به لایه‌های **Application Services**، **Entity Framework Core**، **SQL Server** و **ASP.NET Core Identity** را در فازهای سوم تا پنجم بدون نیاز به بازنویسی رابط کاربری مشخص می‌کند.
+این سند مسیر اتصال مستقیم نسخه Frontend فاز دوم (`Hamkhan`) به لایه‌های **Application Services**، **Entity Framework Core**، **SQL Server** و **ASP.NET Core Identity** را در فازهای سوم تا پنجم بدون نیاز به بازنویسی رابط کاربری مشخص می‌کند.
 
 ---
 
@@ -33,7 +33,7 @@
 ## ۳. نقشه لایه‌های معماری Layered Monolith در فازهای بعدی
 
 ```text
-Hamkhan.Web (ASP.NET Core MVC — .NET 10)
+Hamkhan (ASP.NET Core MVC — .NET 10)
  ├── Controllers/          → دریافت درخواست‌ها، کنترل [Authorize] و CSRF
  ├── Views/                → ۱۷ ویوی Razor موجود از فاز دوم
  ├── wwwroot/              → CSS، لوگوهای SVG و JS متصل به Endpointها
