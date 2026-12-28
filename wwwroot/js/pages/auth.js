@@ -1,5 +1,5 @@
 /**
- * Page Controller for PG-02 (Register) and PG-03 (Login)
+ * Page Controller for PG-02 (Register) and PG-03 (Login) — Phase 3 Real API
  */
 document.addEventListener('hamkhan:ready', () => {
     // Password show/hide toggles
@@ -12,6 +12,24 @@ document.addEventListener('hamkhan:ready', () => {
             btn.textContent = isPwd ? 'مخفی' : 'نمایش';
         });
     });
+
+    function getSafeReturnUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const ret = params.get('returnUrl');
+        if (ret && ret.startsWith('/') && !ret.startsWith('//')) {
+            return ret;
+        }
+        return null;
+    }
+
+    function redirectByRole(user) {
+        const ret = getSafeReturnUrl();
+        if (ret) {
+            window.location.href = ret;
+            return;
+        }
+        window.location.href = user.role === 'Administrator' ? '/Admin/Overview' : '/Researcher/Dashboard';
+    }
 
     // ---- PG-02: Register ----
     const regForm = document.getElementById('registerForm');
@@ -26,7 +44,7 @@ document.addEventListener('hamkhan:ready', () => {
             lbl.textContent = `قدرت رمز عبور: ${res.label}`;
         });
 
-        regForm.addEventListener('submit', (e) => {
+        regForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const fullName = document.getElementById('regFullName').value.trim();
             const email = document.getElementById('regEmail').value.trim();
@@ -37,7 +55,8 @@ document.addEventListener('hamkhan:ready', () => {
 
             let hasErr = false;
             const setErr = (id, msg) => {
-                document.getElementById(id).textContent = msg;
+                const el = document.getElementById(id);
+                if (el) el.textContent = msg;
                 if (msg) hasErr = true;
             };
             setErr('errRegFullName', fullName.length < 3 ? 'نام کامل باید حداقل ۳ کاراکتر باشد.' : '');
@@ -48,19 +67,33 @@ document.addEventListener('hamkhan:ready', () => {
 
             if (hasErr) return;
 
-            const result = MockDataService.registerUser({ fullName, email, academicAffiliation: affiliation });
+            const result = await ApiService.register({
+                fullName,
+                email,
+                academicAffiliation: affiliation,
+                password: pwd,
+                confirmPassword: confirmPwd
+            });
+
             if (!result.ok) {
+                if (result.fieldErrors) {
+                    const f = result.fieldErrors;
+                    if (f.fullName?.length) setErr('errRegFullName', HamkhanMessages.translateFieldError(f.fullName[0]));
+                    if (f.email?.length) setErr('errRegEmail', HamkhanMessages.translateFieldError(f.email[0]));
+                    if (f.academicAffiliation?.length) setErr('errRegAffiliation', HamkhanMessages.translateFieldError(f.academicAffiliation[0]));
+                    if (f.password?.length) setErr('errRegPassword', HamkhanMessages.translateFieldError(f.password[0]));
+                    if (f.confirmPassword?.length) setErr('errRegConfirmPassword', HamkhanMessages.translateFieldError(f.confirmPassword[0]));
+                }
                 alertBox.className = 'hk-alert hk-alert-danger';
                 alertBox.textContent = result.error;
                 HamkhanUI.showToast(result.error, 'error');
                 return;
             }
-            MockAuth.setPassword(result.data.email, pwd);
-            MockAuth.loginAsEmail(result.data.email);
+
             alertBox.className = 'hk-alert hk-alert-info';
             alertBox.textContent = 'ثبت‌نام با موفقیت انجام شد! در حال انتقال به داشبورد پژوهشگر...';
             HamkhanUI.showToast('حساب پژوهشگر با موفقیت ایجاد شد.', 'success');
-            setTimeout(() => { window.location.href = '/Researcher/Dashboard'; }, 700);
+            setTimeout(() => redirectByRole(result.data), 500);
         });
     }
 
@@ -69,11 +102,7 @@ document.addEventListener('hamkhan:ready', () => {
     if (loginForm) {
         const alertBox = document.getElementById('loginAlert');
 
-        function redirectByRole(user) {
-            window.location.href = user.role === 'Administrator' ? '/Admin/Overview' : '/Researcher/Dashboard';
-        }
-
-        loginForm.addEventListener('submit', (e) => {
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value.trim();
             const pwd = document.getElementById('loginPassword').value;
@@ -82,23 +111,31 @@ document.addEventListener('hamkhan:ready', () => {
             document.getElementById('errLoginPassword').textContent = pwd.length < 4 ? 'رمز عبور باید حداقل ۴ کاراکتر باشد.' : '';
             if (!HamkhanValidation.isValidEmail(email) || pwd.length < 4) return;
 
-            const res = MockAuth.loginWithPassword(email, pwd);
+            const res = await ApiService.login(email, pwd);
             if (!res.ok) {
                 alertBox.className = 'hk-alert hk-alert-danger';
                 alertBox.textContent = res.error;
                 HamkhanUI.showToast(res.error, 'error');
                 return;
             }
-            const displayName = res.user.fullName;
+
+            const displayName = res.data.fullName;
             HamkhanUI.showToast(`خوش آمدید، ${displayName}`, 'success');
-            setTimeout(() => redirectByRole(res.user), 400);
+            setTimeout(() => redirectByRole(res.data), 350);
         });
 
         document.querySelectorAll('[data-quick-login-user]').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 const uid = Number(btn.getAttribute('data-quick-login-user'));
-                const res = MockAuth.loginAsUserId(uid);
-                if (res.ok) redirectByRole(res.user);
+                const res = await ApiService.demoLogin(uid);
+                if (!res.ok) {
+                    alertBox.className = 'hk-alert hk-alert-danger';
+                    alertBox.textContent = res.error;
+                    HamkhanUI.showToast(res.error, 'error');
+                    return;
+                }
+                HamkhanUI.showToast(`ورود آزمایشی با حساب ${res.data.fullName} انجام شد.`, 'success');
+                setTimeout(() => redirectByRole(res.data), 300);
             });
         });
     }

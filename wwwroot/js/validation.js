@@ -36,7 +36,7 @@
         const isPdfName = file.name.toLowerCase().endsWith('.pdf');
         const isPdfMime = file.type === 'application/pdf' || file.type === '';
         if (!isPdfName || !isPdfMime) {
-            return { valid: false, message: 'تنها فایل‌های با فرمت PDF مجاز هستند (اعتبارسنجی نمایشی سمت کاربر).' };
+            return { valid: false, message: 'تنها فایل‌های با فرمت PDF مجاز هستند.' };
         }
         if (file.size > MAX_PDF_BYTES) {
             return { valid: false, message: 'حجم فایل نباید بیشتر از ۲۰ مگابایت باشد.' };

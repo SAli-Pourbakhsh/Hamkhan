@@ -1,5 +1,5 @@
 /**
- * HAMKHAN Navigation, Active Link Highlighting, Role Guards, Notifications & Mobile Drawer
+ * HAMKHAN Navigation, Active Link Highlighting, Role Guards, Notifications & Mobile Drawer (Phase 3)
  */
 (function () {
     function updateHeaderUser(user) {
@@ -33,7 +33,7 @@
 
         updateHeaderUser(user);
 
-        // Initialize interactive Notification Center
+        // Initialize server-backed Notification Center
         if (window.HamkhanNotifications && user) {
             HamkhanNotifications.init(user);
         }
@@ -47,25 +47,21 @@
             el.classList.toggle('d-none', isAdmin);
         });
 
-        // Guard admin routes when logged in as Researcher
+        // Guard admin routes when logged in as Researcher (no one-click role escalation)
         const adminPages = ['PG-14', 'PG-15', 'PG-16', 'PG-17'];
         if (adminPages.includes(pageId) && !isAdmin) {
             const main = document.getElementById('hkMainContent');
             if (main) {
                 main.innerHTML = `
                     <div class="hk-card" style="max-width:560px; margin:2rem auto; text-align:center;">
-                        <span class="hk-badge badge-danger mb-3">دسترسی محدود به مدیر سامانه</span>
+                        <span class="hk-badge badge-danger mb-3">خطای ۴۰۳ — دسترسی محدود به مدیر سامانه</span>
                         <h2 class="mb-2">این بخش ویژه مدیر سامانه است</h2>
-                        <p class="text-muted mb-4">حساب فعلی شما دارای نقش «پژوهشگر» است. برای مشاهده پنل مدیریت، می‌توانید با حساب آزمایشی مدیر سامانه وارد شوید.</p>
+                        <p class="text-muted mb-4">حساب فعلی شما دارای نقش «پژوهشگر» است. برای دسترسی به پنل مدیریت، ابتدا از حساب فعلی خارج شده و از صفحه ورود با حساب مدیر سامانه وارد شوید.</p>
                         <div class="d-flex justify-content-center gap-2 flex-wrap">
                             <a href="/Researcher/Dashboard" class="hk-btn hk-btn-secondary">بازگشت به داشبورد پژوهشگر</a>
-                            <button type="button" class="hk-btn hk-btn-primary" id="hkSwitchToAdminBtn">ورود به‌عنوان مدیر سامانه</button>
+                            <a href="/Account/Login" class="hk-btn hk-btn-primary">رفتن به صفحه ورود</a>
                         </div>
                     </div>`;
-                document.getElementById('hkSwitchToAdminBtn')?.addEventListener('click', () => {
-                    MockAuth.loginAsDemoRole('Administrator');
-                    window.location.reload();
-                });
             }
             return false;
         }
@@ -85,15 +81,23 @@
         closeBtn?.addEventListener('click', () => toggleDrawer(false));
         overlay?.addEventListener('click', () => toggleDrawer(false));
 
-        // Logout & Quick Demo Reset
-        document.getElementById('hkLogoutBtn')?.addEventListener('click', () => MockAuth.logout());
+        // Server Logout
+        document.getElementById('hkLogoutBtn')?.addEventListener('click', async () => {
+            await window.ApiService.logout();
+            window.location.href = '/Account/Login';
+        });
+
+        // Server Quick Demo Reset
         document.getElementById('hkQuickResetBtn')?.addEventListener('click', async () => {
-            const ok = await HamkhanUI.confirmAction('بازنشانی داده‌های نمونه', 'آیا مایلید تمام تغییرات آزمایشی به حالت اولیه بازگردانده شوند؟');
+            const ok = await HamkhanUI.confirmAction('بازنشانی داده‌های نمونه', 'آیا مایلید تمام تغییرات آزمایشی روی سرور به حالت اولیه بازگردانده شوند؟');
             if (ok) {
-                MockAuth.resetPasswords?.();
-                window.HamkhanNotifications?.reset();
-                await MockDataService.resetDemoData(true);
-                setTimeout(() => window.location.reload(), 350);
+                const res = await window.ApiService.resetDemoData();
+                if (res.ok) {
+                    HamkhanUI.showToast('داده‌های نمونه با موفقیت بازنشانی شدند.', 'success');
+                    setTimeout(() => window.location.reload(), 350);
+                } else {
+                    HamkhanUI.showToast(res.error, 'error');
+                }
             }
         });
 
