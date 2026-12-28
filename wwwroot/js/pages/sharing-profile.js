@@ -1,14 +1,14 @@
 /**
- * Page Controllers for Group 3: Sharing, Feedback & Profile (PG-10 to PG-13)
+ * Page Controllers for Group 3: Sharing, Feedback & Profile (PG-10 to PG-13) — Phase 3 Real API
  */
-document.addEventListener('hamkhan:ready', (e) => {
+document.addEventListener('hamkhan:ready', async (e) => {
     const { user, pageId } = e.detail;
     if (!user) return;
 
-    if (pageId === 'PG-10') initManageShares(user);
-    if (pageId === 'PG-11') initSharedWithMe(user);
-    if (pageId === 'PG-12') initFeedback(user);
-    if (pageId === 'PG-13') initProfile(user);
+    if (pageId === 'PG-10') await initManageShares(user);
+    if (pageId === 'PG-11') await initSharedWithMe(user);
+    if (pageId === 'PG-12') await initFeedback(user);
+    if (pageId === 'PG-13') await initProfile(user);
 });
 
 function renderPermBadges(sh) {
@@ -25,17 +25,26 @@ function renderPermBadges(sh) {
 }
 
 // ================= PG-10: Manage Shares =================
-function initManageShares(user) {
+async function initManageShares(user) {
     const uaSel = document.getElementById('shUserArticle');
     const recSel = document.getElementById('shRecipient');
-    const myItems = MockDataService.getUserArticles(user.userId);
-    const otherUsers = MockDataService.getUsers().filter(u => u.userId !== user.userId && u.isActive);
+
+    const [listRes, recRes] = await Promise.all([
+        ApiService.getReadingList(),
+        ApiService.getRecipients()
+    ]);
+
+    const myItems = listRes.ok && Array.isArray(listRes.data) ? listRes.data : [];
+    const otherUsers = recRes.ok && Array.isArray(recRes.data) ? recRes.data : [];
 
     uaSel.innerHTML = myItems.map(i => `<option value="${i.userArticleId}">${HamkhanUI.escapeHtml(i.article?.title)}</option>`).join('');
     recSel.innerHTML = otherUsers.map(u => `<option value="${u.userId}">${HamkhanUI.escapeHtml(u.fullName)} (${HamkhanUI.escapeHtml(u.email)})</option>`).join('');
 
-    function render() {
-        const shares = MockDataService.getOwnedShares(user.userId);
+    async function render() {
+        const res = await ApiService.getOwnedShares();
+        if (!res.ok) { HamkhanUI.showToast(res.error, 'error'); return; }
+
+        const shares = Array.isArray(res.data) ? res.data : [];
         const active = shares.filter(s => s.isActive);
         const revoked = shares.filter(s => !s.isActive);
 
@@ -47,7 +56,7 @@ function initManageShares(user) {
             <div class="p-3 mb-2" style="background:var(--bg-surface-alt); border:1px solid var(--border-color); border-radius:10px;">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                     <div>
-                        <div class="fw-bold">${HamkhanUI.escapeHtml(sh.article?.title)}</div>
+                        <div class="fw-bold">${HamkhanUI.escapeHtml(sh.article?.title || 'مقاله حذف‌شده از کتابخانه مالک')}</div>
                         <div class="text-muted" style="font-size:0.8rem;">گیرنده: <strong>${HamkhanUI.escapeHtml(sh.recipient?.fullName)}</strong> • تاریخ اشتراک: ${HamkhanUI.formatDateFa(sh.sharedAt)}</div>
                     </div>
                     <span class="hk-badge badge-completed">فعال</span>
@@ -64,7 +73,7 @@ function initManageShares(user) {
             <div class="p-3 mb-2" style="background:var(--bg-surface-alt); border:1px solid var(--border-color); border-radius:10px; opacity:0.88;">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                     <div>
-                        <div class="fw-bold">${HamkhanUI.escapeHtml(sh.article?.title)}</div>
+                        <div class="fw-bold">${HamkhanUI.escapeHtml(sh.article?.title || 'مقاله حذف‌شده از کتابخانه مالک')}</div>
                         <div class="text-muted" style="font-size:0.8rem;">گیرنده: ${HamkhanUI.escapeHtml(sh.recipient?.fullName)} • ایجاد: ${HamkhanUI.formatDateFa(sh.sharedAt)} • لغو: ${HamkhanUI.formatDateFa(sh.revokedAt)}</div>
                     </div>
                     <span class="hk-badge badge-danger">لغوشده</span>
@@ -76,15 +85,20 @@ function initManageShares(user) {
             btn.addEventListener('click', async () => {
                 const ok = await HamkhanUI.confirmAction('لغو اشتراک مقاله', 'با لغو اشتراک، دسترسی گیرنده فوراً قطع می‌شود اما نظرات ثبت‌شده پیشین به صورت فقط‌خواندنی محفوظ می‌مانند. ادامه می‌دهید؟');
                 if (!ok) return;
-                const res = MockDataService.revokeShare(btn.getAttribute('data-id'), user.userId);
-                if (res.ok) { HamkhanUI.showToast('اشتراک با موفقیت لغو شد و سابقه نظرات حفظ گردید.', 'success'); render(); }
+                const revRes = await ApiService.revokeShare(btn.getAttribute('data-id'));
+                if (revRes.ok) {
+                    HamkhanUI.showToast('اشتراک با موفقیت لغو شد و سابقه نظرات حفظ گردید.', 'success');
+                    await render();
+                } else {
+                    HamkhanUI.showToast(revRes.error, 'error');
+                }
             });
         });
     }
 
-    document.getElementById('createShareForm').addEventListener('submit', (e) => {
+    document.getElementById('createShareForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const res = MockDataService.createShare({
+        const res = await ApiService.createShare({
             userArticleId: Number(uaSel.value),
             recipientUserId: Number(recSel.value),
             canViewMetadata: document.getElementById('permMetadata').checked,
@@ -104,21 +118,23 @@ function initManageShares(user) {
         document.getElementById('permComment').checked = false;
         document.getElementById('permProgress').checked = false;
         HamkhanUI.showToast('اشتراک‌گذاری جدید با مجوزهای انتخابی ثبت شد.', 'success');
-        render();
+        await render();
     });
 
-    render();
+    await render();
 }
 
 // ================= PG-11: Shared With Me =================
-function initSharedWithMe(user) {
+async function initSharedWithMe(user) {
     let onlyActive = true;
     const container = document.getElementById('swmContainer');
     const countEl = document.getElementById('swmCount');
 
-    function render() {
-        let list = MockDataService.getReceivedShares(user.userId);
-        if (onlyActive) list = list.filter(s => s.isActive);
+    async function render() {
+        const res = await ApiService.getReceivedShares(onlyActive);
+        if (!res.ok) { HamkhanUI.showToast(res.error, 'error'); return; }
+
+        const list = Array.isArray(res.data) ? res.data : [];
         countEl.textContent = `${HamkhanUI.toPersianDigits(list.length)} اشتراک`;
 
         if (list.length === 0) {
@@ -130,7 +146,7 @@ function initSharedWithMe(user) {
             <article class="hk-card">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                     <div>
-                        <h3 class="hk-card-title">${HamkhanUI.escapeHtml(sh.article?.title)}</h3>
+                        <h3 class="hk-card-title">${HamkhanUI.escapeHtml(sh.article?.title || 'مقاله حذف‌شده از کتابخانه مالک')}</h3>
                         <div class="text-muted" style="font-size:0.82rem;">صاحب مقاله: <strong>${HamkhanUI.escapeHtml(sh.owner?.fullName)}</strong> • تاریخ اشتراک: ${HamkhanUI.formatDateFa(sh.sharedAt)}</div>
                     </div>
                     <span class="hk-badge ${sh.isActive ? 'badge-completed' : 'badge-danger'}">${sh.isActive ? 'فعال' : 'لغوشده'}</span>
@@ -151,22 +167,27 @@ function initSharedWithMe(user) {
             </article>`).join('');
 
         container.querySelectorAll('.swm-add-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const res = MockDataService.addToReadingList(user.userId, btn.getAttribute('data-art-id'));
-                HamkhanUI.showToast(res.ok ? 'مقاله با وضعیت مستقل به کتابخانه شخصی شما اضافه شد.' : res.error, res.ok ? 'success' : 'warning');
+            btn.addEventListener('click', async () => {
+                const addRes = await ApiService.addToReadingList(btn.getAttribute('data-art-id'));
+                HamkhanUI.showToast(addRes.ok ? 'مقاله با وضعیت مستقل به کتابخانه شخصی شما اضافه شد.' : addRes.error, addRes.ok ? 'success' : 'warning');
             });
         });
     }
 
     document.getElementById('swmFilterActive').addEventListener('click', () => { onlyActive = true; render(); });
     document.getElementById('swmFilterAll').addEventListener('click', () => { onlyActive = false; render(); });
-    render();
+    await render();
 }
 
 // ================= PG-12: Feedback, Comments & 3-Criteria Review =================
-function initFeedback(user) {
-    const owned = MockDataService.getOwnedShares(user.userId);
-    const received = MockDataService.getReceivedShares(user.userId);
+async function initFeedback(user) {
+    const [ownedRes, receivedRes] = await Promise.all([
+        ApiService.getOwnedShares(),
+        ApiService.getReceivedShares(false)
+    ]);
+
+    const owned = ownedRes.ok && Array.isArray(ownedRes.data) ? ownedRes.data : [];
+    const received = receivedRes.ok && Array.isArray(receivedRes.data) ? receivedRes.data : [];
     const allShares = [...owned, ...received];
     const sel = document.getElementById('fbShareSelect');
 
@@ -178,7 +199,7 @@ function initFeedback(user) {
     sel.innerHTML = allShares.map(sh => {
         const roleTag = sh.recipientUserId === user.userId ? 'دریافتی' : 'ارسالی من';
         const statusTag = sh.isActive ? 'فعال' : 'لغوشده';
-        return `<option value="${sh.articleShareId}">[${roleTag} | ${statusTag}] ${HamkhanUI.escapeHtml(sh.article?.title)}</option>`;
+        return `<option value="${sh.articleShareId}">[${roleTag} | ${statusTag}] ${HamkhanUI.escapeHtml(sh.article?.title || 'مقاله حذف‌شده از کتابخانه مالک')}</option>`;
     }).join('');
 
     const params = new URLSearchParams(window.location.search);
@@ -191,10 +212,16 @@ function initFeedback(user) {
     const secFields = document.getElementById('fbSectionFields');
     isSecCb.addEventListener('change', () => secFields.classList.toggle('d-none', !isSecCb.checked));
 
-    function render() {
+    async function render() {
         const shareId = Number(sel.value);
-        const sh = MockDataService.getShareById(shareId);
-        if (!sh) return;
+        const [shRes, commRes, revRes] = await Promise.all([
+            ApiService.getShareById(shareId),
+            ApiService.getComments(shareId),
+            ApiService.getReview(shareId)
+        ]);
+
+        if (!shRes.ok || !shRes.data) return;
+        const sh = shRes.data;
 
         const isOwner = sh.owner?.userId === user.userId;
         const isRecipient = sh.recipientUserId === user.userId;
@@ -202,14 +229,14 @@ function initFeedback(user) {
 
         document.getElementById('fbShareBanner').innerHTML = `
             <div class="hk-alert ${sh.isActive ? 'hk-alert-info' : 'hk-alert-warning'}">
-                <strong>مقاله:</strong> ${HamkhanUI.escapeHtml(sh.article?.title)} |
+                <strong>مقاله:</strong> ${HamkhanUI.escapeHtml(sh.article?.title || 'مقاله حذف‌شده از کتابخانه مالک')} |
                 <strong>صاحب مدخل:</strong> ${HamkhanUI.escapeHtml(sh.owner?.fullName)} |
                 <strong>گیرنده:</strong> ${HamkhanUI.escapeHtml(sh.recipient?.fullName)} |
                 <strong>وضعیت اشتراک:</strong> ${sh.isActive ? 'فعال' : 'لغوشده (تاریخچه نظرات به صورت فقط‌خواندنی محفوظ است)'}
             </div>`;
 
         // Comments
-        const comments = MockDataService.getCommentsForShare(shareId);
+        const comments = commRes.ok && Array.isArray(commRes.data) ? commRes.data : [];
         document.getElementById('fbCommentCount').textContent = `${HamkhanUI.toPersianDigits(comments.length)} نظر`;
         const listEl = document.getElementById('fbCommentsList');
 
@@ -236,13 +263,13 @@ function initFeedback(user) {
         document.getElementById('fbCommentFormWrap').classList.toggle('d-none', !canPostComment);
 
         listEl.querySelectorAll('.fb-edit-c').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 const c = comments.find(x => x.commentId === Number(btn.getAttribute('data-id')));
                 const updated = window.prompt('ویرایش متن نظر:', c.commentText);
                 if (updated && updated.trim()) {
-                    const res = MockDataService.updateComment(c.commentId, user.userId, updated);
+                    const res = await ApiService.updateComment(c.commentId, updated.trim());
                     HamkhanUI.showToast(res.ok ? 'نظر ویرایش شد.' : res.error, res.ok ? 'success' : 'error');
-                    render();
+                    if (res.ok) await render();
                 }
             });
         });
@@ -251,21 +278,21 @@ function initFeedback(user) {
             btn.addEventListener('click', async () => {
                 const ok = await HamkhanUI.confirmAction('حذف نظر', 'آیا این نظر حذف شود؟');
                 if (!ok) return;
-                const res = MockDataService.deleteComment(btn.getAttribute('data-id'), user.userId);
+                const res = await ApiService.deleteComment(btn.getAttribute('data-id'));
                 HamkhanUI.showToast(res.ok ? 'نظر حذف شد.' : res.error, res.ok ? 'success' : 'error');
-                render();
+                if (res.ok) await render();
             });
         });
 
         // 3-Criteria Review (Relevance, Clarity, Methodology)
-        const review = MockDataService.getReviewForShare(shareId);
+        const review = revRes.ok ? revRes.data : null;
         const revEl = document.getElementById('fbReviewContent');
 
         if (review) {
             revEl.innerHTML = `
                 <div class="hk-score-box mb-3">
                     <div style="font-size:0.84rem; color:#CBD5E1;">میانگین نهایی ارزیابی علمی</div>
-                    <div style="font-size:2.1rem; font-weight:800; color:#69D1D2;">${HamkhanUI.toPersianDigits(review.overallAverage.toFixed(2))} <span style="font-size:0.95rem; color:#EAF2F6;">از ۵</span></div>
+                    <div style="font-size:2.1rem; font-weight:800; color:#69D1D2;">${HamkhanUI.toPersianDigits(Number(review.overallAverage).toFixed(2))} <span style="font-size:0.95rem; color:#EAF2F6;">از ۵</span></div>
                     <div style="font-size:0.78rem; color:#94A3B8;">ثبت‌شده توسط ${HamkhanUI.escapeHtml(review.reviewer?.fullName)} در ${HamkhanUI.formatDateFa(review.submittedAt)}</div>
                 </div>
                 <div class="hk-bar-row"><div class="hk-bar-label">ارتباط با پژوهش</div><div class="hk-bar-track"><div class="hk-bar-fill" style="width:${review.relevanceScore * 20}%;"></div></div><div class="hk-bar-val">${HamkhanUI.toPersianDigits(review.relevanceScore)}/۵</div></div>
@@ -302,33 +329,30 @@ function initFeedback(user) {
             };
             ['revRel', 'revCla', 'revMet'].forEach(id => document.getElementById(id).addEventListener('change', calcAvg));
 
-            document.getElementById('fbReviewForm').addEventListener('submit', (ev) => {
+            document.getElementById('fbReviewForm').addEventListener('submit', async (ev) => {
                 ev.preventDefault();
-                const res = MockDataService.submitReview({
-                    articleShareId: shareId,
-                    reviewerUserId: user.userId,
-                    relevanceScore: document.getElementById('revRel').value,
-                    clarityScore: document.getElementById('revCla').value,
-                    methodologyScore: document.getElementById('revMet').value,
+                const res = await ApiService.submitReview(shareId, {
+                    relevanceScore: Number(document.getElementById('revRel').value),
+                    clarityScore: Number(document.getElementById('revCla').value),
+                    methodologyScore: Number(document.getElementById('revMet').value),
                     qualitativeNote: document.getElementById('revNote').value
                 });
                 HamkhanUI.showToast(res.ok ? 'ارزیابی سه‌معیاره با موفقیت ثبت شد.' : res.error, res.ok ? 'success' : 'error');
-                if (res.ok) render();
+                if (res.ok) await render();
             });
         } else {
             revEl.innerHTML = '<div class="hk-empty-state">ارزیابی ساختاریافته هنوز ثبت نشده است (ثبت ارزیابی تنها برای گیرنده اشتراک فعال دارای مجوز نظر مجاز است).</div>';
         }
     }
 
-    document.getElementById('fbCommentForm').addEventListener('submit', (e) => {
+    document.getElementById('fbCommentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const res = MockDataService.addComment({
-            articleShareId: Number(sel.value),
-            authorUserId: user.userId,
+        const pageNumVal = document.getElementById('fbPageNum').value;
+        const res = await ApiService.addComment(Number(sel.value), {
             commentText: document.getElementById('fbCommentText').value,
             isSectionSpecific: isSecCb.checked,
-            targetSectionTitle: document.getElementById('fbSectionTitle').value,
-            targetPageNumber: document.getElementById('fbPageNum').value
+            targetSectionTitle: document.getElementById('fbSectionTitle').value || null,
+            targetPageNumber: pageNumVal ? Number(pageNumVal) : null
         });
         if (!res.ok) { HamkhanUI.showToast(res.error, 'error'); return; }
         document.getElementById('fbCommentText').value = '';
@@ -337,34 +361,36 @@ function initFeedback(user) {
         isSecCb.checked = false;
         secFields.classList.add('d-none');
         HamkhanUI.showToast('نظر شما با موفقیت ثبت شد.', 'success');
-        render();
+        await render();
     });
 
-    sel.addEventListener('change', render);
-    render();
+    sel.addEventListener('change', () => render());
+    await render();
 }
 
 // ================= PG-13: Profile & Settings =================
-function initProfile(user) {
+async function initProfile(user) {
     document.getElementById('profFullName').value = user.fullName;
     document.getElementById('profEmail').value = user.email;
     document.getElementById('profAffiliation').value = user.academicAffiliation;
     document.getElementById('profRoleLabel').textContent = user.role === 'Administrator' ? 'مدیر سامانه (Administrator)' : 'پژوهشگر (Researcher)';
     document.getElementById('profStatusBadge').textContent = user.isActive ? 'حساب فعال' : 'غیرفعال';
 
-    document.getElementById('profileForm').addEventListener('submit', (e) => {
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const res = MockDataService.updateUserProfile(user.userId, {
+        const res = await ApiService.updateProfile({
             fullName: document.getElementById('profFullName').value,
             academicAffiliation: document.getElementById('profAffiliation').value
         });
-        if (res.ok) {
+        if (res.ok && res.data) {
             HamkhanUI.showToast('اطلاعات پروفایل به‌روزرسانی شد.', 'success');
-            document.getElementById('hkHeaderUserName').textContent = res.data.fullName;
+            if (window.HamkhanNav) HamkhanNav.updateHeaderUser(res.data);
+        } else {
+            HamkhanUI.showToast(res.error, 'error');
         }
     });
 
-    document.getElementById('profPwdForm').addEventListener('submit', (e) => {
+    document.getElementById('profPwdForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const oldPwd = document.getElementById('profOldPwd').value;
         const nw = document.getElementById('profNewPwd').value;
@@ -381,7 +407,7 @@ function initProfile(user) {
             HamkhanUI.showToast('رمز عبور جدید و تکرار آن یکسان نیستند.', 'error');
             return;
         }
-        const res = MockAuth.changePassword(user.email, oldPwd, nw);
+        const res = await ApiService.changePassword({ currentPassword: oldPwd, newPassword: nw, confirmPassword: cf });
         if (!res.ok) {
             if (alertEl) { alertEl.className = 'hk-alert hk-alert-danger'; alertEl.textContent = res.error; }
             HamkhanUI.showToast(res.error, 'error');
@@ -394,34 +420,32 @@ function initProfile(user) {
             alertEl.className = 'hk-alert hk-alert-info';
             alertEl.textContent = 'رمز عبور شما با موفقیت تغییر یافت. از این پس هنگام ورود باید رمز عبور جدید را وارد کنید.';
         }
-        window.HamkhanNotifications?.push({
-            userId: user.userId,
-            type: 'system',
-            title: 'رمز عبور حساب تغییر یافت',
-            body: 'رمز عبور حساب کاربری شما با موفقیت به‌روزرسانی شد.',
-            href: '/Profile'
-        });
+        window.HamkhanNotifications?.refresh?.();
         HamkhanUI.showToast('رمز عبور با موفقیت تغییر یافت و ذخیره شد.', 'success');
     });
 
-    document.getElementById('profExportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([MockDataService.exportJson()], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'hamkhan.export.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        HamkhanUI.showToast('فایل JSON داده‌های فعلی دانلود شد.', 'info');
-    });
+    const exportBtn = document.getElementById('profExportJsonBtn');
+    if (exportBtn) {
+        if (user.role !== 'Administrator') {
+            exportBtn.classList.add('d-none');
+        } else {
+            exportBtn.addEventListener('click', () => {
+                window.location.href = ApiService.getExportUrl();
+                HamkhanUI.showToast('در حال دریافت فایل JSON داده‌های سامانه...', 'info');
+            });
+        }
+    }
 
-    document.getElementById('profResetDemoBtn').addEventListener('click', async () => {
-        const ok = await HamkhanUI.confirmAction('بازنشانی داده‌های نمونه', 'آیا داده‌های آزمایشی به وضعیت اولیه hamkhan.seed.json بازگردانده شوند؟');
+    document.getElementById('profResetDemoBtn')?.addEventListener('click', async () => {
+        const ok = await HamkhanUI.confirmAction('بازنشانی داده‌های نمونه', 'آیا داده‌های آزمایشی روی سرور به وضعیت اولیه hamkhan.seed.json بازگردانده شوند؟');
         if (ok) {
-            MockAuth.resetPasswords?.();
-            window.HamkhanNotifications?.reset();
-            await MockDataService.resetDemoData(true);
-            setTimeout(() => window.location.reload(), 350);
+            const res = await ApiService.resetDemoData();
+            if (res.ok) {
+                HamkhanUI.showToast('داده‌های نمونه با موفقیت بازنشانی شدند.', 'success');
+                setTimeout(() => window.location.reload(), 350);
+            } else {
+                HamkhanUI.showToast(res.error, 'error');
+            }
         }
     });
 }
