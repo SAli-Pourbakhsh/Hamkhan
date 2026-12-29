@@ -1,0 +1,119 @@
+### HAMKHAN Phase 3 — Business Logic REST API Test Suite
+### Run with Visual Studio / Rider / VS Code REST Client
+### Default demo password: Hamkhan@1234
+### Demo users: 1=Researcher(active), 2=Admin(active), 3=Researcher(active), 6=Researcher(inactive)
+
+@baseUrl = http://localhost:5000
+
+### 1. System Health Check
+GET {{baseUrl}}/api/system/health
+
+### 2. Unauthenticated Access (Expected: 401 UNAUTHORIZED)
+GET {{baseUrl}}/api/reading-list
+
+### 3. Inactive User Access — BR-02 (Expected: 403 ACCOUNT_INACTIVE)
+GET {{baseUrl}}/api/auth/me
+X-Demo-User-Id: 6
+
+### 4. Login with Email & Password — SC-01
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "amirreza.kazemi@example.com",
+  "password": "Hamkhan@1234"
+}
+
+### 5. Register Duplicate Email — BR-01 (Expected: 409 DUPLICATE_EMAIL)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test Duplicate",
+  "email": "amirreza.kazemi@example.com",
+  "academicAffiliation": "Test University",
+  "password": "Password@123",
+  "confirmPassword": "Password@123"
+}
+
+### 6. Researcher Accessing Admin Endpoint — BR-19 (Expected: 403 FORBIDDEN)
+GET {{baseUrl}}/api/admin/overview
+X-Demo-User-Id: 1
+
+### 7. Article Search with Server Pagination (pageSize=10) — NFR-05
+GET {{baseUrl}}/api/articles?page=1&pageSize=10&sort=year_desc
+X-Demo-User-Id: 1
+
+### 8. Duplicate DOI Check — BR-03
+POST {{baseUrl}}/api/articles/check-duplicate
+X-Demo-User-Id: 1
+Content-Type: application/json
+
+{
+  "doi": "10.48550/arXiv.1706.03762"
+}
+
+### 9. Create Article with Duplicate DOI — BR-03 (Expected: 409 DUPLICATE_DOI)
+POST {{baseUrl}}/api/articles
+X-Demo-User-Id: 1
+Content-Type: application/json
+
+{
+  "title": "Duplicate Attention Paper",
+  "authors": ["Vaswani A."],
+  "publicationYear": 2017,
+  "doi": "10.48550/arXiv.1706.03762",
+  "categoryIds": [1],
+  "personalPriority": "NORMAL"
+}
+
+### 10. Get Reading List — SC-06
+GET {{baseUrl}}/api/reading-list
+X-Demo-User-Id: 1
+
+### 11. Workspace (Summary + Private Notes) — SC-09 / BR-09
+GET {{baseUrl}}/api/reading-list/1/workspace
+X-Demo-User-Id: 1
+
+### 12. Unauthorized Workspace Access by Another User — BR-09 (Expected: 403 FORBIDDEN)
+GET {{baseUrl}}/api/reading-list/1/workspace
+X-Demo-User-Id: 3
+
+### 13. Owned Shares — SC-11
+GET {{baseUrl}}/api/shares/owned
+X-Demo-User-Id: 1
+
+### 14. Self-Share Rejection — BR-10 (Expected: 400 SELF_SHARE_NOT_ALLOWED)
+POST {{baseUrl}}/api/shares
+X-Demo-User-Id: 1
+Content-Type: application/json
+
+{
+  "userArticleId": 1,
+  "recipientUserId": 1,
+  "canViewMetadata": true
+}
+
+### 15. Received Shares — SC-12
+GET {{baseUrl}}/api/shares/received?onlyActive=true
+X-Demo-User-Id: 3
+
+### 16. Admin Overview — SC-19
+GET {{baseUrl}}/api/admin/overview
+X-Demo-User-Id: 2
+
+### 17. Admin Self-Deactivation Rejection — BR-18 (Expected: 400 SELF_DEACTIVATION_NOT_ALLOWED)
+PUT {{baseUrl}}/api/admin/users/2/toggle-active
+X-Demo-User-Id: 2
+
+### 18. Admin Reports (RPT-01 to RPT-05) — SC-22
+GET {{baseUrl}}/api/admin/reports/RPT-03?time=ALL
+X-Demo-User-Id: 2
+
+### 19. Notifications — Server-Backed
+GET {{baseUrl}}/api/notifications
+X-Demo-User-Id: 1
+
+### 20. Reset Demo Data to Seed
+POST {{baseUrl}}/api/system/reset
+X-Demo-User-Id: 2
